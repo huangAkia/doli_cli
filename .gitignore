@@ -1,0 +1,10 @@
+# 凭据:绝不提交
+.env
+.env.*
+!.env.example
+.doli-key
+
+# 依赖 / 日志
+node_modules/
+*.log
+.DS_Store

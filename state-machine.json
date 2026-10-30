@@ -1,0 +1,2675 @@
+{
+  "thirdparties": {
+    "file": "dolibarr-class-src/societe__class__societe.class.php",
+    "statuses": {
+      "CEASED": 0,
+      "INACTIVITY": 1
+    },
+    "transitions": {
+      "__construct": [
+        "#1"
+      ],
+      "create": [
+        "#0"
+      ],
+      "update": [
+        "#0"
+      ]
+    },
+    "guards": {
+      "deprecatedProperties": {
+        "refusals": []
+      },
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "verify": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "setBankAccount": {
+        "refusals": []
+      },
+      "setPaymentTerms": {
+        "refusals": []
+      },
+      "setPaymentMethods": {
+        "refusals": []
+      },
+      "findNearest": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "set_as_client": {
+        "refusals": []
+      },
+      "setAsCustomer": {
+        "refusals": []
+      },
+      "set_remise_client": {
+        "refusals": []
+      },
+      "set_remise_supplier": {
+        "refusals": []
+      },
+      "set_remise_except": {
+        "refusals": []
+      },
+      "getAvailableDiscounts": {
+        "refusals": []
+      },
+      "getOpenCreditNotesNotYetConvertedIntoDiscount": {
+        "refusals": []
+      },
+      "getSalesRepresentatives": {
+        "refusals": []
+      },
+      "setPriceLevel": {
+        "refusals": []
+      },
+      "add_commercial": {
+        "refusals": []
+      },
+      "del_commercial": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getTypeUrl": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "thirdparty_and_contact_email_array": {
+        "refusals": []
+      },
+      "thirdparty_and_contact_phone_array": {
+        "refusals": []
+      },
+      "contact_property_array": {
+        "refusals": []
+      },
+      "contact_array": {
+        "refusals": []
+      },
+      "contact_array_objects": {
+        "refusals": []
+      },
+      "contact_get_property": {
+        "refusals": []
+      },
+      "display_rib": {
+        "refusals": []
+      },
+      "get_all_rib": {
+        "refusals": []
+      },
+      "getDefaultRib": {
+        "refusals": []
+      },
+      "get_codeclient": {
+        "refusals": []
+      },
+      "get_codefournisseur": {
+        "refusals": []
+      },
+      "codeclient_modifiable": {
+        "refusals": []
+      },
+      "codefournisseur_modifiable": {
+        "refusals": []
+      },
+      "check_codeclient": {
+        "refusals": []
+      },
+      "check_codefournisseur": {
+        "refusals": []
+      },
+      "get_codecompta": {
+        "refusals": []
+      },
+      "setParent": {
+        "refusals": []
+      },
+      "validateFamilyTree": {
+        "refusals": []
+      },
+      "getChildrenForCompany": {
+        "refusals": []
+      },
+      "id_prof_verifiable": {
+        "refusals": []
+      },
+      "id_prof_exists": {
+        "refusals": []
+      },
+      "id_prof_check": {
+        "refusals": []
+      },
+      "id_prof_url": {
+        "refusals": []
+      },
+      "has_projects": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "isACompany": {
+        "refusals": []
+      },
+      "isInEEC": {
+        "refusals": []
+      },
+      "isInSEPA": {
+        "refusals": []
+      },
+      "LoadSupplierCateg": {
+        "refusals": []
+      },
+      "AddFournisseurInCategory": {
+        "refusals": []
+      },
+      "getNbOfEMailings": {
+        "refusals": []
+      },
+      "setNoEmail": {
+        "refusals": []
+      },
+      "getNoEmail": {
+        "refusals": []
+      },
+      "create_from_member": {
+        "refusals": []
+      },
+      "setMysoc": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "useLocalTax": {
+        "refusals": []
+      },
+      "useNPR": {
+        "refusals": []
+      },
+      "useRevenueStamp": {
+        "refusals": []
+      },
+      "getLibProspLevel": {
+        "refusals": []
+      },
+      "LibProspLevel": {
+        "refusals": []
+      },
+      "getLibProspCommStatut": {
+        "refusals": []
+      },
+      "LibProspCommStatut": {
+        "refusals": []
+      },
+      "getOutstandingProposals": {
+        "refusals": []
+      },
+      "getOutstandingOrders": {
+        "refusals": []
+      },
+      "getOutstandingBills": {
+        "refusals": []
+      },
+      "getLibCustProspStatut": {
+        "refusals": []
+      },
+      "LibCustProspStatut": {
+        "refusals": []
+      },
+      "calculateVATNumberFromProperties": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "setSalesRep": {
+        "refusals": []
+      },
+      "setThirdpartyType": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "setAccountancyCode": {
+        "refusals": []
+      },
+      "fetchPartnerships": {
+        "refusals": []
+      },
+      "getContacts": {
+        "refusals": []
+      },
+      "mergeCompany": {
+        "refusals": []
+      }
+    }
+  },
+  "contacts": {
+    "file": "dolibarr-class-src/contact__class__contact.class.php",
+    "statuses": {},
+    "transitions": {
+      "__construct": [
+        "#1"
+      ],
+      "create": [
+        "#1",
+        "#0"
+      ],
+      "update": [
+        "#1",
+        "#0"
+      ],
+      "initAsSpecimen": [
+        "#1"
+      ],
+      "setstatus": [
+        "#1"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "_load_ldap_dn": {
+        "refusals": []
+      },
+      "_load_ldap_info": {
+        "refusals": []
+      },
+      "update_perso": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "findNearest": {
+        "refusals": []
+      },
+      "setGenderFromCivility": {
+        "refusals": []
+      },
+      "load_ref_elements": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "getNbOfEMailings": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getCivilityLabel": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "LibPubPriv": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "setstatus": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "fetchRoles": {
+        "refusals": []
+      },
+      "getContactRoles": {
+        "refusals": []
+      },
+      "updateRoles": {
+        "refusals": []
+      },
+      "loadCacheOfProspStatus": {
+        "refusals": []
+      },
+      "getLibProspLevel": {
+        "refusals": []
+      },
+      "libProspLevel": {
+        "refusals": []
+      },
+      "setProspectLevel": {
+        "refusals": []
+      },
+      "getLibProspCommStatut": {
+        "refusals": []
+      },
+      "libProspCommStatut": {
+        "refusals": []
+      },
+      "setNoEmail": {
+        "refusals": []
+      },
+      "getNoEmail": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "proposals": {
+    "file": "dolibarr-class-src/comm__propal__class__propal.class.php",
+    "statuses": {
+      "CANCELED": -1,
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "SIGNED": 2,
+      "NOTSIGNED": 3,
+      "BILLED": 4
+    },
+    "transitions": {
+      "valid": [
+        "STATUS_VALIDATED"
+      ],
+      "classifyBilled": [
+        "STATUS_BILLED"
+      ],
+      "setCancel": [
+        "STATUS_CANCELED"
+      ],
+      "setDraft": [
+        "STATUS_DRAFT"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "add_product": {
+        "refusals": []
+      },
+      "insert_discount": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorLineIDDoesNotMatchWithObjectID"
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "valid": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "set_date": {
+        "refusals": []
+      },
+      "set_echeance": {
+        "refusals": []
+      },
+      "set_date_livraison": {
+        "refusals": []
+      },
+      "setDeliveryDate": {
+        "refusals": []
+      },
+      "set_availability": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "set_demand_reason": {
+        "refusals": []
+      },
+      "set_ref_client": {
+        "refusals": []
+      },
+      "reopen": {
+        "refusals": []
+      },
+      "closeProposal": {
+        "refusals": []
+      },
+      "classifyBilled": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_SIGNED"
+          }
+        ]
+      },
+      "setCancel": {
+        "refusals": []
+      },
+      "setDraft": {
+        "refusals": [
+          {
+            "op": "<=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "liste_array": {
+        "refusals": []
+      },
+      "getInvoiceArrayList": {
+        "refusals": []
+      },
+      "InvoiceArrayList": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "availability": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "demand_reason": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "info": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      }
+    }
+  },
+  "orders": {
+    "file": "dolibarr-class-src/commande__class__commande.class.php",
+    "statuses": {
+      "CANCELED": -1,
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "SHIPMENTONPROCESS": 2,
+      "ACCEPTED": 2,
+      "CLOSED": 3,
+      "NO_SIGNATURE": 0,
+      "SIGNED_SENDER": 1,
+      "SIGNED_RECEIVER": 2,
+      "SIGNED_ALL": 9
+    },
+    "transitions": {
+      "valid": [
+        "STATUS_VALIDATED"
+      ],
+      "setDraft": [
+        "STATUS_DRAFT"
+      ],
+      "set_reopen": [
+        "STATUS_VALIDATED"
+      ],
+      "cloture": [
+        "STATUS_CLOSED"
+      ],
+      "cancel": [
+        "STATUS_CANCELED"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "valid": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "setDraft": {
+        "refusals": []
+      },
+      "set_reopen": {
+        "refusals": []
+      },
+      "cloture": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_CLOSED"
+          }
+        ]
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "cancel": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "createFromProposal": {
+        "refusals": []
+      },
+      "add_product": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          },
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          },
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          },
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          },
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorLineIDDoesNotMatchWithObjectID"
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "insert_discount": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "getNbOfProductsLines": {
+        "refusals": []
+      },
+      "getNbOfServicesLines": {
+        "refusals": []
+      },
+      "getNbOfShipments": {
+        "refusals": []
+      },
+      "loadExpeditions": {
+        "refusals": []
+      },
+      "countNbOfShipments": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorLineIDDoesNotMatchWithObjectID"
+      },
+      "set_remise": {
+        "refusals": []
+      },
+      "setDiscount": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "set_date": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "set_date_livraison": {
+        "refusals": []
+      },
+      "setDeliveryDate": {
+        "refusals": []
+      },
+      "liste_array": {
+        "refusals": []
+      },
+      "availability": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "demand_reason": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "set_ref_client": {
+        "refusals": []
+      },
+      "classifyBilled": {
+        "refusals": []
+      },
+      "classifyUnBilled": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "getLabelSource": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "showDelay": {
+        "refusals": []
+      }
+    }
+  },
+  "invoices": {
+    "file": "dolibarr-class-src/compta__facture__class__facture.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "CLOSED": 2,
+      "ABANDONED": 3
+    },
+    "transitions": {
+      "create": [
+        "STATUS_DRAFT"
+      ],
+      "setPaid": [
+        "STATUS_CLOSED"
+      ],
+      "validate": [
+        "STATUS_VALIDATED"
+      ],
+      "setDraft": [
+        "STATUS_DRAFT"
+      ],
+      "initAsSpecimen": [
+        "#0"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromCurrent": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "createFromOrder": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "fetchPreviousNextSituationInvoice": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "insert_discount": {
+        "refusals": []
+      },
+      "set_ref_client": {
+        "refusals": []
+      },
+      "setInputReason": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "delete": {
+        "refusals": []
+      },
+      "set_paid": {
+        "refusals": []
+      },
+      "setPaid": {
+        "refusals": []
+      },
+      "set_unpaid": {
+        "refusals": []
+      },
+      "setUnpaid": {
+        "refusals": []
+      },
+      "set_canceled": {
+        "refusals": []
+      },
+      "setCanceled": {
+        "refusals": []
+      },
+      "validate": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "updatePriceNextInvoice": {
+        "refusals": []
+      },
+      "setDraft": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "checkProgressLine": {
+        "refusals": []
+      },
+      "update_percent": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorDeleteLineNotAllowedByObjectStatus"
+      },
+      "set_remise": {
+        "refusals": []
+      },
+      "setDiscount": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "liste_array": {
+        "refusals": []
+      },
+      "list_replacable_invoices": {
+        "refusals": []
+      },
+      "list_qualified_avoir_invoices": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "getIdBillingContact": {
+        "refusals": []
+      },
+      "getIdShippingContact": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "newCycle": {
+        "refusals": []
+      },
+      "is_first": {
+        "refusals": []
+      },
+      "get_prev_sits": {
+        "refusals": []
+      },
+      "setFinal": {
+        "refusals": []
+      },
+      "is_last_in_cycle": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "isSituationInvoice": {
+        "refusals": []
+      },
+      "displayRetainedWarranty": {
+        "refusals": []
+      },
+      "getRetainedWarrantyAmount": {
+        "refusals": []
+      },
+      "setRetainedWarranty": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "#0"
+          }
+        ]
+      },
+      "setRetainedWarrantyDateLimit": {
+        "refusals": [
+          {
+            "op": ">=",
+            "state": "#0"
+          }
+        ]
+      },
+      "sendEmailsRemindersOnInvoiceDueDate": {
+        "refusals": []
+      },
+      "willBeLastOfSameType": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "members": {
+    "file": "dolibarr-class-src/adherents__class__adherent.class.php",
+    "statuses": {
+      "DRAFT": -1,
+      "VALIDATED": 1,
+      "RESILIATED": 0,
+      "EXCLUDED": -2
+    },
+    "transitions": {
+      "__construct": [
+        "STATUS_DRAFT"
+      ],
+      "validate": [
+        "STATUS_VALIDATED"
+      ],
+      "resiliate": [
+        "STATUS_RESILIATED"
+      ],
+      "exclude": [
+        "STATUS_EXCLUDED"
+      ],
+      "initAsSpecimen": [
+        "STATUS_DRAFT"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "makeSubstitution": {
+        "refusals": []
+      },
+      "getmorphylib": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "update_end_date": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "mergeMembers": {
+        "refusals": []
+      },
+      "setPassword": {
+        "refusals": []
+      },
+      "setUserId": {
+        "refusals": []
+      },
+      "setThirdPartyId": {
+        "refusals": []
+      },
+      "fetch_login": {
+        "refusals": []
+      },
+      "fetch_name": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetch_subscriptions": {
+        "refusals": []
+      },
+      "fetchPartnerships": {
+        "refusals": []
+      },
+      "subscription": {
+        "refusals": []
+      },
+      "subscriptionComplementaryActions": {
+        "refusals": []
+      },
+      "validate": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "resiliate": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_RESILIATED"
+          }
+        ]
+      },
+      "exclude": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_EXCLUDED"
+          }
+        ]
+      },
+      "add_to_abo": {
+        "refusals": []
+      },
+      "del_to_abo": {
+        "refusals": []
+      },
+      "getCivilityLabel": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "_load_ldap_dn": {
+        "refusals": []
+      },
+      "_load_ldap_info": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "getNbOfEMailings": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "sendReminderForExpiredSubscription": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "boms": {
+    "file": "dolibarr-class-src/bom__class__bom.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "CANCELED": 9
+    },
+    "transitions": {
+      "validate": [
+        "STATUS_VALIDATED"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetchLines": {
+        "refusals": []
+      },
+      "fetchLinesbytypeproduct": {
+        "refusals": []
+      },
+      "fetchAll": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "<",
+            "state": "#0"
+          }
+        ],
+        "msg": "ErrorDeleteLineNotAllowedByObjectStatus"
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "validate": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "setDraft": {
+        "refusals": [
+          {
+            "op": "<=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "cancel": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "reopen": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_CANCELED"
+          }
+        ]
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "is_photo_available": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "calculateCosts": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "getParentBomTreeRecursive": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "warehouses": {
+    "file": "dolibarr-class-src/product__stock__class__entrepot.class.php",
+    "statuses": {
+      "CLOSED": 0,
+      "OPEN_ALL": 1,
+      "OPEN_INTERNAL": 2
+    },
+    "transitions": {},
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "list_array": {
+        "refusals": []
+      },
+      "nb_different_products": {
+        "refusals": []
+      },
+      "nb_products": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "get_full_arbo": {
+        "refusals": []
+      },
+      "get_children_warehouses": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "supplierProposals": {
+    "file": "dolibarr-class-src/supplier_proposal__class__supplier_proposal.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "SIGNED": 2,
+      "NOTSIGNED": 3,
+      "CLOSE": 4
+    },
+    "transitions": {
+      "createFromClone": [
+        "#0"
+      ],
+      "valid": [
+        "STATUS_VALIDATED"
+      ],
+      "setDraft": [
+        "STATUS_DRAFT"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "add_product": {
+        "refusals": []
+      },
+      "insert_discount": {
+        "refusals": []
+      },
+      "addline": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorQtyTooLowForThisSupplier"
+      },
+      "updateline": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "#0"
+          }
+        ]
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "#0"
+          }
+        ],
+        "msg": "ErrorLineIDDoesNotMatchWithObjectID"
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "valid": {
+        "refusals": []
+      },
+      "set_date_livraison": {
+        "refusals": []
+      },
+      "setDeliveryDate": {
+        "refusals": []
+      },
+      "reopen": {
+        "refusals": []
+      },
+      "cloture": {
+        "refusals": []
+      },
+      "updateOrCreatePriceFournisseur": {
+        "refusals": []
+      },
+      "updatePriceFournisseur": {
+        "refusals": []
+      },
+      "createPriceFournisseur": {
+        "refusals": []
+      },
+      "setDraft": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "liste_array": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "insert": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "update_total": {
+        "refusals": []
+      }
+    }
+  },
+  "supplierOrders": {
+    "file": "dolibarr-class-src/fourn__class__fournisseur.commande.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "ACCEPTED": 2,
+      "ORDERSENT": 3,
+      "RECEIVED_PARTIALLY": 4,
+      "RECEIVED_COMPLETELY": 5,
+      "CANCELED": 6,
+      "CANCELED_AFTER_ORDER": 7,
+      "REFUSED": 9
+    },
+    "transitions": {
+      "valid": [
+        "STATUS_VALIDATED"
+      ],
+      "approve": [
+        "STATUS_ACCEPTED",
+        "STATUS_VALIDATED"
+      ],
+      "commande": [
+        "STATUS_ORDERSENT"
+      ],
+      "create": [
+        "STATUS_DRAFT"
+      ],
+      "createFromClone": [
+        "STATUS_DRAFT"
+      ],
+      "initAsSpecimen": [
+        "#0"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "valid": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "classifyBilled": {
+        "refusals": []
+      },
+      "classifyUnBilled": {
+        "refusals": []
+      },
+      "approve": {
+        "refusals": []
+      },
+      "refuse": {
+        "refusals": []
+      },
+      "cancel": {
+        "refusals": []
+      },
+      "commande": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "addline": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorFieldRequired"
+      },
+      "dispatchProduct": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "#0"
+          }
+        ],
+        "msg": "ErrorLineIDDoesNotMatchWithObjectID"
+      },
+      "delete": {
+        "refusals": []
+      },
+      "getDispachedLines": {
+        "refusals": []
+      },
+      "Livraison": {
+        "refusals": []
+      },
+      "set_date_livraison": {
+        "refusals": []
+      },
+      "setDeliveryDate": {
+        "refusals": []
+      },
+      "set_id_projet": {
+        "refusals": []
+      },
+      "updateFromCommandeClient": {
+        "refusals": []
+      },
+      "setStatus": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "updateline": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorStartDateGreaterEnd"
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "getInputMethod": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "getMaxDeliveryTimeDay": {
+        "refusals": []
+      },
+      "getRights": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "showDelay": {
+        "refusals": []
+      },
+      "calcAndSetStatusDispatch": {
+        "refusals": []
+      },
+      "loadReceptions": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "supplierInvoices": {
+    "file": "dolibarr-class-src/fourn__class__fournisseur.facture.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "CLOSED": 2,
+      "ABANDONED": 3
+    },
+    "transitions": {
+      "create": [
+        "STATUS_DRAFT"
+      ],
+      "validate": [
+        "STATUS_VALIDATED"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "insert_discount": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "set_paid": {
+        "refusals": []
+      },
+      "setPaid": {
+        "refusals": []
+      },
+      "set_unpaid": {
+        "refusals": []
+      },
+      "setUnpaid": {
+        "refusals": []
+      },
+      "setCanceled": {
+        "refusals": []
+      },
+      "validate": {
+        "refusals": [
+          {
+            "op": ">",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "setDraft": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "addline": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorStartDateGreaterEnd"
+      },
+      "updateline": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "list_replacable_supplier_invoices": {
+        "refusals": []
+      },
+      "list_qualified_avoir_supplier_invoices": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "getRights": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "isCreditNoteUsed": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "setVATReverseCharge": {
+        "refusals": []
+      },
+      "sendEmailsRemindersOnSupplierInvoiceDueDate": {
+        "refusals": []
+      }
+    }
+  },
+  "receptions": {
+    "file": "dolibarr-class-src/reception__class__reception.class.php",
+    "statuses": {
+      "CANCELED": -1,
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "CLOSED": 2
+    },
+    "transitions": {
+      "valid": [
+        "STATUS_VALIDATED"
+      ],
+      "initAsSpecimen": [
+        "#1"
+      ],
+      "setClosed": [
+        "STATUS_CLOSED",
+        "STATUS_VALIDATED"
+      ],
+      "reOpen": [
+        "STATUS_VALIDATED"
+      ],
+      "setDraft": [
+        "STATUS_DRAFT"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "create_line": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "valid": {
+        "refusals": []
+      },
+      "getStatusDispatch": {
+        "refusals": []
+      },
+      "addline": {
+        "refusals": []
+      },
+      "addlinefree": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_DRAFT"
+          }
+        ]
+      },
+      "fetch_lines_free": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_DRAFT"
+          }
+        ],
+        "msg": "ErrorDeleteLineNotAllowedByObjectStatus"
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "setDeliveryDate": {
+        "refusals": []
+      },
+      "setReceptionDate": {
+        "refusals": []
+      },
+      "fetch_delivery_methods": {
+        "refusals": []
+      },
+      "list_delivery_methods": {
+        "refusals": []
+      },
+      "getUrlTrackingStatus": {
+        "refusals": []
+      },
+      "setClosed": {
+        "refusals": []
+      },
+      "setBilled": {
+        "refusals": []
+      },
+      "reOpen": {
+        "refusals": []
+      },
+      "setDraft": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "replaceProduct": {
+        "refusals": []
+      }
+    }
+  },
+  "projects": {
+    "file": "dolibarr-class-src/projet__class__project.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 1,
+      "CLOSED": 2
+    },
+    "transitions": {
+      "setValid": [
+        "#1"
+      ],
+      "setClose": [
+        "#2"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetchAndSetSubstitution": {
+        "refusals": []
+      },
+      "get_element_list": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "getElementCount": {
+        "refusals": []
+      },
+      "deleteTasks": {
+        "refusals": []
+      },
+      "setValid": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "setClose": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_CLOSED"
+          }
+        ]
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "restrictedProjectArea": {
+        "refusals": []
+      },
+      "getProjectsAuthorizedForUser": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "shiftTaskDate": {
+        "refusals": []
+      },
+      "update_element": {
+        "refusals": []
+      },
+      "remove_element": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "loadTimeSpent": {
+        "refusals": []
+      },
+      "loadTimeSpentMonth": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "getLinesArray": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "getChildren": {
+        "refusals": []
+      },
+      "createWeeklyReport": {
+        "refusals": []
+      }
+    }
+  },
+  "holidays": {
+    "file": "dolibarr-class-src/holiday__class__holiday.class.php",
+    "statuses": {
+      "DRAFT": 1,
+      "VALIDATED": 2,
+      "APPROVED": 3,
+      "CANCELED": 4,
+      "REFUSED": 5
+    },
+    "transitions": {},
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "updateBalance": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetchByUser": {
+        "refusals": []
+      },
+      "fetchAll": {
+        "refusals": []
+      },
+      "validate": {
+        "refusals": []
+      },
+      "approve": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "verifDateHolidayCP": {
+        "refusals": []
+      },
+      "verifDateHolidayForTimestamp": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "selectStatutCP": {
+        "refusals": []
+      },
+      "updateConfCP": {
+        "refusals": []
+      },
+      "getConfCP": {
+        "refusals": []
+      },
+      "updateSoldeCP": {
+        "refusals": []
+      },
+      "createCPusers": {
+        "refusals": []
+      },
+      "getCPforUser": {
+        "refusals": []
+      },
+      "fetchUsers": {
+        "refusals": []
+      },
+      "fetch_users_approver_holiday": {
+        "refusals": []
+      },
+      "countActiveUsers": {
+        "refusals": []
+      },
+      "countActiveUsersWithoutCP": {
+        "refusals": []
+      },
+      "verifNbUsers": {
+        "refusals": []
+      },
+      "addLogCP": {
+        "refusals": []
+      },
+      "fetchLog": {
+        "refusals": []
+      },
+      "getTypes": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "sendPreviousMonthHRInformations": {
+        "refusals": []
+      }
+    }
+  },
+  "expensereports": {
+    "file": "dolibarr-class-src/expensereport__class__expensereport.class.php",
+    "statuses": {
+      "DRAFT": 0,
+      "VALIDATED": 2,
+      "CANCELED": 4,
+      "APPROVED": 5,
+      "CLOSED": 6,
+      "REFUSED": 99
+    },
+    "transitions": {
+      "createFromClone": [
+        "#0"
+      ],
+      "setPaid": [
+        "STATUS_CLOSED"
+      ],
+      "initAsSpecimen": [
+        "#5"
+      ],
+      "setValidate": [
+        "STATUS_VALIDATED"
+      ],
+      "setApproved": [
+        "STATUS_APPROVED"
+      ],
+      "setDeny": [
+        "#99"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "set_paid": {
+        "refusals": []
+      },
+      "setPaid": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "info": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "fetch_line_by_project": {
+        "refusals": []
+      },
+      "fetch_lines": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "setValidate": {
+        "refusals": [
+          {
+            "op": "==",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "set_save_from_refuse": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_VALIDATED"
+          }
+        ]
+      },
+      "setApproved": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_APPROVED"
+          }
+        ]
+      },
+      "setDeny": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_REFUSED"
+          }
+        ]
+      },
+      "set_unpaid": {
+        "refusals": []
+      },
+      "setUnpaid": {
+        "refusals": []
+      },
+      "set_cancel": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_CANCELED"
+          }
+        ]
+      },
+      "getNextNumRef": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "update_totaux_add": {
+        "refusals": []
+      },
+      "addline": {
+        "refusals": []
+      },
+      "checkRules": {
+        "refusals": []
+      },
+      "applyOffset": {
+        "refusals": []
+      },
+      "offsetAlreadyGiven": {
+        "refusals": []
+      },
+      "updateline": {
+        "refusals": []
+      },
+      "deleteLine": {
+        "refusals": []
+      },
+      "periodExists": {
+        "refusals": []
+      },
+      "fetch_users_approver_expensereport": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      },
+      "listOfTypes": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "hasDelay": {
+        "refusals": []
+      },
+      "getVentilExportCompta": {
+        "refusals": []
+      },
+      "getSumPayments": {
+        "refusals": []
+      },
+      "computeTotalKm": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      }
+    }
+  },
+  "tickets": {
+    "file": "dolibarr-class-src/ticket__class__ticket.class.php",
+    "statuses": {
+      "NOT_READ": 0,
+      "READ": 1,
+      "ASSIGNED": 2,
+      "IN_PROGRESS": 3,
+      "NEED_MORE_INFO": 5,
+      "WAITING": 7,
+      "CLOSED": 8,
+      "CANCELED": 9
+    },
+    "transitions": {
+      "initAsSpecimen": [
+        "#0"
+      ]
+    },
+    "guards": {
+      "__construct": {
+        "refusals": []
+      },
+      "verify": {
+        "refusals": []
+      },
+      "checkExistingRef": {
+        "refusals": []
+      },
+      "create": {
+        "refusals": []
+      },
+      "fetch": {
+        "refusals": []
+      },
+      "fetchAll": {
+        "refusals": []
+      },
+      "update": {
+        "refusals": []
+      },
+      "delete": {
+        "refusals": []
+      },
+      "createFromClone": {
+        "refusals": []
+      },
+      "initAsSpecimen": {
+        "refusals": []
+      },
+      "printSelectStatus": {
+        "refusals": []
+      },
+      "loadCacheTypesTickets": {
+        "refusals": []
+      },
+      "loadCacheCategoriesTickets": {
+        "refusals": []
+      },
+      "loadCacheSeveritiesTickets": {
+        "refusals": []
+      },
+      "getLibStatut": {
+        "refusals": []
+      },
+      "LibStatut": {
+        "refusals": []
+      },
+      "getTooltipContentArray": {
+        "refusals": []
+      },
+      "getNomUrl": {
+        "refusals": []
+      },
+      "markAsRead": {
+        "refusals": [
+          {
+            "op": "!=",
+            "state": "STATUS_CANCELED"
+          }
+        ]
+      },
+      "setReadDate": {
+        "refusals": []
+      },
+      "assignUser": {
+        "refusals": []
+      },
+      "loadCacheMsgsTicket": {
+        "refusals": []
+      },
+      "close": {
+        "refusals": []
+      },
+      "searchContactByEmail": {
+        "refusals": []
+      },
+      "setCustomer": {
+        "refusals": []
+      },
+      "setProgression": {
+        "refusals": []
+      },
+      "setContract": {
+        "refusals": []
+      },
+      "getIdTicketInternalContact": {
+        "refusals": []
+      },
+      "getInfosTicketInternalContact": {
+        "refusals": []
+      },
+      "getIdTicketCustomerContact": {
+        "refusals": []
+      },
+      "getInfosTicketExternalContact": {
+        "refusals": []
+      },
+      "getIdTicketInternalInvolvedContact": {
+        "refusals": []
+      },
+      "getIdTicketCustomerInvolvedContact": {
+        "refusals": []
+      },
+      "getTicketAllContacts": {
+        "refusals": []
+      },
+      "getTicketAllCustomerContacts": {
+        "refusals": []
+      },
+      "listeContact": {
+        "refusals": []
+      },
+      "getDefaultRef": {
+        "refusals": []
+      },
+      "is_photo_available": {
+        "refusals": []
+      },
+      "copyFilesForTicket": {
+        "refusals": []
+      },
+      "setCategories": {
+        "refusals": []
+      },
+      "newMessage": {
+        "refusals": []
+      },
+      "load_board": {
+        "refusals": []
+      },
+      "loadStateBoard": {
+        "refusals": []
+      },
+      "replaceThirdparty": {
+        "refusals": []
+      },
+      "getKanbanView": {
+        "refusals": []
+      },
+      "generateDocument": {
+        "refusals": []
+      }
+    }
+  },
+  "donations": {
+    "error": "download failed"
+  }
+}

@@ -1,0 +1,4652 @@
+{
+  "meta": {
+    "generated": "2026-10-29",
+    "dolibarr": "24.0.2",
+    "base": "http://127.0.0.1:30080",
+    "totalFunctions": 279,
+    "totalModules": 15,
+    "totalStages": 47,
+    "cardActionButtons": 87,
+    "coverSummary": {
+      "none": 111,
+      "ok": 29,
+      "ui": 108,
+      "partial": 31
+    },
+    "source": "全部经 ego-browser 实机点击验证：菜单 141 URL + 16 类单据卡片页内动作按钮 + N/O 模块定向探查"
+  },
+  "modules": [
+    {
+      "id": "B",
+      "name": "采购",
+      "state": "pilot",
+      "desc": "供应商 → 询价 → 订单 → 收货 → 发票 → 付款",
+      "codeCount": 25,
+      "coverSummary": {
+        "none": 6,
+        "ok": 11,
+        "ui": 4,
+        "partial": 4
+      },
+      "stages": [
+        {
+          "id": "quote",
+          "no": "01",
+          "title": "供应商询价",
+          "note": "同一批产品可对多个供应商各建一张，比价后只留一条主线。",
+          "chain": [
+            "B0002",
+            "B0003",
+            "B0004",
+            "B0005"
+          ],
+          "extra": [
+            "B0001",
+            "B0006",
+            "B0007"
+          ],
+          "functions": [
+            {
+              "code": "B0002",
+              "sub": "新建",
+              "desc": "建询价单（草稿），填供应商与产品行",
+              "note": "可多供应商各建一张做比价",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "supplier_proposal/card.php?action=create (POST)",
+              "rest": "/api/index.php/supplierProposals",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0003",
+              "sub": "验证",
+              "desc": "草稿 → 已确认（锁定行项目）",
+              "note": "action=validate（GET 链接）",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "supplier_proposal/card.php?action=validate",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "线上 REST 无 supplierProposals 子路由（已实测 404 route）；走 UI action=validate"
+            },
+            {
+              "code": "B0004",
+              "sub": "发送",
+              "desc": "邮件 / PDF 发供应商索要报价",
+              "note": "presend",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "supplier_proposal/card.php?action=presend",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST，走 UI 邮件"
+            },
+            {
+              "code": "B0005",
+              "sub": "标记签署",
+              "desc": "供应商回价后标记「接受 / 拒绝」",
+              "note": "action=setstatut（POST 表单）",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "supplier_proposal/card.php?action=setstatut",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "线上 REST 无 supplierProposals 子路由（已实测）；走 UI action=setstatut"
+            },
+            {
+              "code": "B0001",
+              "sub": "列表",
+              "desc": "查看/筛选所有询价单",
+              "note": "状态：草稿/已确认/接受/拒绝/关闭",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "B0006",
+              "sub": "转采购订单",
+              "desc": "由询价单生成采购订单",
+              "note": "原先写成相对路径 card.php，缺模块前缀，实际 404",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "supplier_proposal/card.php?action=create&origin=supplier_proposal",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无独立 REST；用 supplierOrders POST + origin 变通"
+            },
+            {
+              "code": "B0007",
+              "sub": "关闭",
+              "desc": "未中标 / 作废",
+              "note": "classifyclosed",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "no": "02",
+          "title": "采购订单",
+          "note": "批准后才能发送；收货派发必须存在有效仓库。",
+          "chain": [
+            "B0011",
+            "B0012",
+            "B0013"
+          ],
+          "extra": [
+            "B0010",
+            "B0014",
+            "B0015",
+            "B0016"
+          ],
+          "functions": [
+            {
+              "code": "B0011",
+              "sub": "新建",
+              "desc": "建采购订单（草稿）",
+              "note": "POST /api/index.php/supplierOrders",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/commande/card.php?action=create (POST)",
+              "rest": "/api/index.php/supplierOrders",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0012",
+              "sub": "验证/批准",
+              "desc": "草稿 → 已批准",
+              "note": "action=valid → action=approve",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/commande/card.php?action=valid",
+              "rest": "/api/index.php/supplierOrders/{id}/validate，/api/index.php/supplierOrders/{id}/approve",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "validate / approve 两个子路由均已实测存在"
+            },
+            {
+              "code": "B0013",
+              "sub": "发送",
+              "desc": "发给供应商确认",
+              "note": "presend",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "fourn/commande/card.php?action=presend",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST，仅 UI"
+            },
+            {
+              "code": "B0010",
+              "sub": "列表",
+              "desc": "查看/筛选采购订单",
+              "note": "—",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "B0014",
+              "sub": "收货派发",
+              "desc": "打开 dispatch 建收货单并入库",
+              "note": "fourn/commande/dispatch.php（必须存在有效仓库）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "fourn/commande/dispatch.php (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无直接 REST；receptions POST 建 + receiveOrder 变通"
+            },
+            {
+              "code": "B0015",
+              "sub": "归类已收货",
+              "desc": "快捷标记已收货（不建收货单）",
+              "note": "classifyreception",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "fourn/commande/card.php?action=classifyreception",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST，仅 UI"
+            },
+            {
+              "code": "B0016",
+              "sub": "转供应商发票",
+              "desc": "由订单生成供应商发票",
+              "note": "origin=order_supplier",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "fourn/facture/card.php?action=create&origin=order_supplier",
+              "rest": "/api/index.php/supplierInvoices",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            }
+          ]
+        },
+        {
+          "id": "receipt",
+          "no": "03",
+          "title": "收货单",
+          "note": "验证通过后库存增加，实收数量是三方匹配的一边。",
+          "chain": [
+            "B0021",
+            "B0022"
+          ],
+          "extra": [
+            "B0020",
+            "B0023"
+          ],
+          "functions": [
+            {
+              "code": "B0021",
+              "sub": "新建",
+              "desc": "录入到货、指定仓库与数量",
+              "note": "POST /api/index.php/receptions",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "reception/card.php?action=create (POST)",
+              "rest": "/api/index.php/receptions",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0022",
+              "sub": "验证",
+              "desc": "草稿 → 已验证（库存 +）",
+              "note": "receptions validate",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "reception/card.php?action=confirm",
+              "rest": "/api/index.php/receptions/{id}/validate",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0020",
+              "sub": "列表",
+              "desc": "查看收货记录",
+              "note": "—",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "B0023",
+              "sub": "分类计费 / 关闭",
+              "desc": "标记为已开票 / 关闭",
+              "note": "action=classifybilled / classifyclosed（POST）",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "reception/card.php?action=classifybilled",
+              "rest": "/api/index.php/receptions/{id}/close",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "实测为 close（无 setinvoiced 子路由）"
+            }
+          ]
+        },
+        {
+          "id": "invoice",
+          "no": "04",
+          "title": "供应商发票",
+          "note": "验证后进入应付；金额不应超过实际收货。",
+          "chain": [
+            "B0031",
+            "B0032",
+            "B0033"
+          ],
+          "extra": [
+            "B0030"
+          ],
+          "functions": [
+            {
+              "code": "B0031",
+              "sub": "新建",
+              "desc": "建供应商发票（草稿）",
+              "note": "POST /api/index.php/supplierInvoices",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/facture/card.php?action=create (POST)",
+              "rest": "/api/index.php/supplierInvoices",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0032",
+              "sub": "验证",
+              "desc": "草稿 → 已验证（进入应付）",
+              "note": "action=valid（GET 链接）",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/facture/card.php?action=valid",
+              "rest": "/api/index.php/supplierInvoices/{id}/validate",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": null
+            },
+            {
+              "code": "B0033",
+              "sub": "发送",
+              "desc": "发给供应商",
+              "note": "presend",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "fourn/facture/card.php?action=presend",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST，仅 UI"
+            },
+            {
+              "code": "B0030",
+              "sub": "列表",
+              "desc": "查看应付发票",
+              "note": "—",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "payment",
+          "no": "05",
+          "title": "付款",
+          "note": "走到这里、发票变「已支付」才算闭环终点。",
+          "chain": [
+            "B0034",
+            "B0041"
+          ],
+          "extra": [
+            "B0040"
+          ],
+          "functions": [
+            {
+              "code": "B0034",
+              "sub": "登记付款",
+              "desc": "关联发票登记一笔付款",
+              "note": "付款登记在独立页面 paiement.php",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/facture/paiement.php?facid={id}&action=create",
+              "rest": "/api/index.php/supplierInvoices/{id}/payments",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "实测为 payments（无 addPayment 子路由）"
+            },
+            {
+              "code": "B0041",
+              "sub": "新建",
+              "desc": "登记付款（同 B0034 入口）",
+              "note": "与 B0034 同一端点",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "fourn/facture/paiement.php?facid={id}&action=create",
+              "rest": "/api/index.php/supplierInvoices/{id}/payments",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "与 B0034 同一端点"
+            },
+            {
+              "code": "B0040",
+              "sub": "列表",
+              "desc": "查看已登记付款",
+              "note": "—",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": null,
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "name": "合作方",
+      "state": "done",
+      "desc": "客户 / 供应商 / 准客户 / 联系人档案与账户",
+      "codeCount": 18,
+      "coverSummary": {
+        "ui": 7,
+        "none": 10,
+        "ok": 1
+      },
+      "stages": [
+        {
+          "id": "A-g1",
+          "no": "01",
+          "title": "合伙人",
+          "note": "合伙人：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "A0001",
+            "A0004",
+            "A0006",
+            "A0008"
+          ],
+          "extra": [
+            "A0002",
+            "A0003",
+            "A0005",
+            "A0007",
+            "A0017",
+            "A0018"
+          ],
+          "functions": [
+            {
+              "code": "A0001",
+              "sub": "新建合作方",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/card.php?action=create&mainmenu=companies&leftmenu=",
+              "rest": "/api/index.php/thirdparties",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0004",
+              "sub": "新建准客户",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/card.php?leftmenu=prospects&action=create&type=p&mainmenu=companies",
+              "rest": "/api/index.php/thirdparties",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0006",
+              "sub": "新建客户",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/card.php?leftmenu=customers&action=create&type=c",
+              "rest": "/api/index.php/thirdparties",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0008",
+              "sub": "新建供应商",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/card.php?leftmenu=suppliers&action=create&type=f",
+              "rest": "/api/index.php/thirdparties",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/list.php?leftmenu=thirdparties&mainmenu=companies",
+              "rest": "/api/index.php/thirdparties",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0003",
+              "sub": "准客户",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/list.php?type=p&leftmenu=prospects&mainmenu=companies",
+              "rest": "/api/index.php/thirdparties",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0005",
+              "sub": "客户",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/list.php?type=c&leftmenu=customers",
+              "rest": "/api/index.php/thirdparties",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0007",
+              "sub": "供应商",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/list.php?type=f&leftmenu=suppliers",
+              "rest": "/api/index.php/thirdparties",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0017",
+              "sub": "合作方·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/societe/card.php?action=edit",
+              "rest": "/api/index.php/thirdparties/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "A0018",
+              "sub": "合作方·合并",
+              "desc": "卡片页动作：合并",
+              "note": "?action=merge",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/societe/card.php?action=merge",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "合并档案仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "A-g2",
+          "no": "02",
+          "title": "联系人/地址",
+          "note": "联系人/地址：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "A0009"
+          ],
+          "extra": [
+            "A0010",
+            "A0011",
+            "A0012",
+            "A0013",
+            "A0014"
+          ],
+          "functions": [
+            {
+              "code": "A0009",
+              "sub": "新建联系人/地址",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/card.php?leftmenu=contacts&action=create",
+              "rest": "/api/index.php/contacts",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0010",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/list.php?leftmenu=contacts",
+              "rest": "/api/index.php/contacts",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0011",
+              "sub": "准客户",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/list.php?leftmenu=contacts&type=p",
+              "rest": "/api/index.php/contacts",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0012",
+              "sub": "客户",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/list.php?leftmenu=contacts&type=c",
+              "rest": "/api/index.php/contacts",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0013",
+              "sub": "供应商",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/list.php?leftmenu=contacts&type=f",
+              "rest": "/api/index.php/contacts",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "A0014",
+              "sub": "其他",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/contact/list.php?leftmenu=contacts&type=o",
+              "rest": "/api/index.php/contacts",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            }
+          ]
+        },
+        {
+          "id": "A-g3",
+          "no": "03",
+          "title": "合作伙伴",
+          "note": "合作伙伴：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "A0015"
+          ],
+          "extra": [
+            "A0016"
+          ],
+          "functions": [
+            {
+              "code": "A0015",
+              "sub": "新建合作伙伴",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/partnership/partnership_card.php?action=create&idmenu=32&mainmenu=companies&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "A0016",
+              "sub": "合作伙伴清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/partnership/partnership_list.php?idmenu=33&mainmenu=companies&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "销售",
+      "state": "done",
+      "desc": "报价 → 销售订单 → 合同/订阅 → 现场服务",
+      "codeCount": 31,
+      "coverSummary": {
+        "ui": 17,
+        "none": 7,
+        "ok": 1,
+        "partial": 6
+      },
+      "stages": [
+        {
+          "id": "C-g1",
+          "no": "01",
+          "title": "报价单",
+          "note": "报价单：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "C0001"
+          ],
+          "extra": [
+            "C0002",
+            "C0012",
+            "C0013",
+            "C0014",
+            "C0015",
+            "C0016",
+            "C0017",
+            "C0018"
+          ],
+          "functions": [
+            {
+              "code": "C0001",
+              "sub": "新建报价单",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/comm/propal/card.php?action=create&leftmenu=propals",
+              "rest": "/api/index.php/proposals",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/comm/propal/list.php?leftmenu=propals",
+              "rest": "/api/index.php/proposals",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0012",
+              "sub": "客户报价单·验证",
+              "desc": "卡片页动作：验证",
+              "note": "?action=validate",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/comm/propal/card.php?action=validate",
+              "rest": "/api/index.php/proposals/{id}/validate",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "集合名为 proposals（propals 不存在，已实测）"
+            },
+            {
+              "code": "C0013",
+              "sub": "客户报价单·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/propal/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "C0014",
+              "sub": "客户报价单·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/comm/propal/card.php?action=delete",
+              "rest": "/api/index.php/proposals/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0015",
+              "sub": "客户报价单·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/comm/propal/card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "C0016",
+              "sub": "客户报价单·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/comm/propal/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            },
+            {
+              "code": "C0017",
+              "sub": "客户报价单·链接",
+              "desc": "卡片页动作：链接",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/propal/card.php (POST · 链接)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "关联链接仅 UI"
+            },
+            {
+              "code": "C0018",
+              "sub": "客户报价单·取消",
+              "desc": "卡片页动作：取消",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/propal/card.php (POST · 取消)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "取消行 / 取消操作仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "C-g2",
+          "no": "02",
+          "title": "销售订单",
+          "note": "销售订单：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "C0003"
+          ],
+          "extra": [
+            "C0004",
+            "C0005",
+            "C0019",
+            "C0020",
+            "C0021",
+            "C0022",
+            "C0023",
+            "C0024"
+          ],
+          "functions": [
+            {
+              "code": "C0003",
+              "sub": "新订单",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/commande/card.php?action=create&leftmenu=orders",
+              "rest": "/api/index.php/orders",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0004",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/commande/list.php?leftmenu=orders",
+              "rest": "/api/index.php/orders",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0005",
+              "sub": "订单行",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/commande/list_det.php?leftmenu=orders",
+              "rest": "/api/index.php/orders",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0019",
+              "sub": "销售订单·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/commande/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "C0020",
+              "sub": "销售订单·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/commande/card.php?action=delete",
+              "rest": "/api/index.php/orders/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "C0021",
+              "sub": "销售订单·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/commande/card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "C0022",
+              "sub": "销售订单·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/commande/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            },
+            {
+              "code": "C0023",
+              "sub": "销售订单·链接",
+              "desc": "卡片页动作：链接",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/commande/card.php (POST · 链接)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "关联链接仅 UI"
+            },
+            {
+              "code": "C0024",
+              "sub": "销售订单·取消",
+              "desc": "卡片页动作：取消",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/commande/card.php (POST · 取消)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "取消行 / 取消操作仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "C-g3",
+          "no": "03",
+          "title": "联系人/订阅",
+          "note": "联系人/订阅：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "C0006"
+          ],
+          "extra": [
+            "C0007",
+            "C0008",
+            "C0025",
+            "C0026",
+            "C0027",
+            "C0028",
+            "C0029",
+            "C0030",
+            "C0031"
+          ],
+          "functions": [
+            {
+              "code": "C0006",
+              "sub": "新建合同/订阅",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php?action=create&leftmenu=contracts",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "C0007",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/contrat/list.php?leftmenu=contracts",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "C0008",
+              "sub": "服务",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/contrat/services_list.php?leftmenu=contracts",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "C0025",
+              "sub": "合同/订阅·生效 / 关闭",
+              "desc": "卡片页动作：生效 / 关闭",
+              "note": "?action=(表单提交)",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php (POST · 生效 / 关闭)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "动作仅 UI"
+            },
+            {
+              "code": "C0026",
+              "sub": "合同/订阅·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "C0027",
+              "sub": "合同/订阅·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php?action=delete",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "删除仅 UI；标准 REST 不暴露对象删除"
+            },
+            {
+              "code": "C0028",
+              "sub": "合同/订阅·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/contrat/card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "C0029",
+              "sub": "合同/订阅·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/contrat/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            },
+            {
+              "code": "C0030",
+              "sub": "合同/订阅·链接",
+              "desc": "卡片页动作：链接",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php (POST · 链接)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "关联链接仅 UI"
+            },
+            {
+              "code": "C0031",
+              "sub": "合同/订阅·取消",
+              "desc": "卡片页动作：取消",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/contrat/card.php (POST · 取消)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "取消行 / 取消操作仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "C-g4",
+          "no": "04",
+          "title": "现场服务",
+          "note": "现场服务：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "C0009"
+          ],
+          "extra": [
+            "C0010",
+            "C0011"
+          ],
+          "functions": [
+            {
+              "code": "C0009",
+              "sub": "新建现场服务",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/fichinter/card.php?action=create&leftmenu=ficheinter",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "C0010",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/fichinter/list.php?leftmenu=ficheinter",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "C0011",
+              "sub": "模板列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/fichinter/card-rec.php?leftmenu=ficheinter",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "库存",
+      "state": "done",
+      "desc": "产品 / 服务 / 仓库 / 出入库 / 调拨 / 发货",
+      "codeCount": 24,
+      "coverSummary": {
+        "ui": 7,
+        "none": 14,
+        "ok": 2,
+        "partial": 1
+      },
+      "stages": [
+        {
+          "id": "D-g1",
+          "no": "01",
+          "title": "产品",
+          "note": "产品：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "D0001"
+          ],
+          "extra": [
+            "D0002",
+            "D0003",
+            "D0004",
+            "D0005",
+            "D0006",
+            "D0020",
+            "D0021"
+          ],
+          "functions": [
+            {
+              "code": "D0001",
+              "sub": "新建产品",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/card.php?leftmenu=product&action=create&type=0",
+              "rest": "/api/index.php/products",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/list.php?leftmenu=product&type=0",
+              "rest": "/api/index.php/products",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0003",
+              "sub": "库存",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/reassort.php?type=0&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0004",
+              "sub": "按库存批号/序列号",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/reassortlot.php?type=0&search_subjecttolotserial=1&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0005",
+              "sub": "批号/序列号",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/stock/productlot_list.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0006",
+              "sub": "变体属性",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/variants/list.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0020",
+              "sub": "产品·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/card.php?action=edit",
+              "rest": "/api/index.php/products/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "D0021",
+              "sub": "产品·发送电子邮件",
+              "desc": "卡片页动作：发送电子邮件",
+              "note": "?action=presend",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/product/card.php?action=presend",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "邮件 / 站内消息仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "D-g2",
+          "no": "02",
+          "title": "服务",
+          "note": "服务：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "D0007"
+          ],
+          "extra": [
+            "D0008",
+            "D0009"
+          ],
+          "functions": [
+            {
+              "code": "D0007",
+              "sub": "新建服务",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/card.php?leftmenu=service&action=create&type=1",
+              "rest": "/api/index.php/products",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0008",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/list.php?leftmenu=service&type=1",
+              "rest": "/api/index.php/products",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0009",
+              "sub": "变体属性",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/variants/list.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "D-g3",
+          "no": "03",
+          "title": "仓库",
+          "note": "仓库：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "D0010"
+          ],
+          "extra": [
+            "D0011",
+            "D0012",
+            "D0013",
+            "D0014",
+            "D0015",
+            "D0022",
+            "D0023",
+            "D0024"
+          ],
+          "functions": [
+            {
+              "code": "D0010",
+              "sub": "新建仓库",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/stock/card.php?action=create&leftmenu=",
+              "rest": "/api/index.php/warehouses",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0011",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/stock/list.php?leftmenu=",
+              "rest": "/api/index.php/warehouses",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0012",
+              "sub": "库间调拨",
+              "desc": "转移 / 变更",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/stock/movement_list.php?leftmenu=",
+              "rest": "/api/index.php/stockmovements",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0013",
+              "sub": "批量库存变更",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/stock/massstockmove.php?init=1&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0014",
+              "sub": "补货",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/stock/replenish.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0015",
+              "sub": "当日库存",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/product/stock/stockatdate.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0022",
+              "sub": "仓库·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/stock/card.php?action=edit",
+              "rest": "/api/index.php/warehouses/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "D0023",
+              "sub": "仓库·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/product/stock/card.php?action=delete",
+              "rest": "/api/index.php/warehouses/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "D0024",
+              "sub": "仓库·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/product/stock/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        },
+        {
+          "id": "D-g4",
+          "no": "04",
+          "title": "高级库存转移",
+          "note": "高级库存转移：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "D0016"
+          ],
+          "extra": [
+            "D0017"
+          ],
+          "functions": [
+            {
+              "code": "D0016",
+              "sub": "新建库存转移",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/product/stock/stocktransfer/stocktransfer_card.php?action=create&leftmenu=",
+              "rest": "/api/index.php/stockmovements",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "D0017",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/product/stock/stocktransfer/stocktransfer_list.php?leftmenu=",
+              "rest": "/api/index.php/stockmovements",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            }
+          ]
+        },
+        {
+          "id": "D-g5",
+          "no": "05",
+          "title": "发货单",
+          "note": "发货单：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "D0018"
+          ],
+          "extra": [
+            "D0019"
+          ],
+          "functions": [
+            {
+              "code": "D0018",
+              "sub": "新建发货单",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/expedition/card.php?action=create&leftmenu=sendings",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "D0019",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/expedition/list.php?leftmenu=sendings",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "财务",
+      "state": "done",
+      "desc": "客户发票 / 银行现金 / 会计",
+      "codeCount": 25,
+      "coverSummary": {
+        "ui": 7,
+        "none": 14,
+        "partial": 2,
+        "ok": 2
+      },
+      "stages": [
+        {
+          "id": "E-g1",
+          "no": "01",
+          "title": "客户发票",
+          "note": "客户发票：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "E0001",
+            "E0004"
+          ],
+          "extra": [
+            "E0002",
+            "E0003",
+            "E0018",
+            "E0019",
+            "E0020",
+            "E0021",
+            "E0022",
+            "E0023"
+          ],
+          "functions": [
+            {
+              "code": "E0001",
+              "sub": "新建发票",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/compta/facture/card.php?action=create&leftmenu=",
+              "rest": "/api/index.php/invoices",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "E0004",
+              "sub": "付款",
+              "desc": "收付款",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/paiement/list.php?leftmenu=customers_bills_payment",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/compta/facture/list.php?leftmenu=customers_bills",
+              "rest": "/api/index.php/invoices",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "E0003",
+              "sub": "模板列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/facture/invoicetemplate_list.php?leftmenu=customers_bills_templates",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0018",
+              "sub": "客户发票·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/facture/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "E0019",
+              "sub": "客户发票·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/compta/facture/card.php?action=delete",
+              "rest": "/api/index.php/invoices/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "E0020",
+              "sub": "客户发票·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/compta/facture/card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "E0021",
+              "sub": "客户发票·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/compta/facture/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            },
+            {
+              "code": "E0022",
+              "sub": "客户发票·链接",
+              "desc": "卡片页动作：链接",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/facture/card.php (POST · 链接)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "关联链接仅 UI"
+            },
+            {
+              "code": "E0023",
+              "sub": "客户发票·取消",
+              "desc": "卡片页动作：取消",
+              "note": "?action=submit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/facture/card.php (POST · 取消)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "取消行 / 取消操作仅 UI"
+            }
+          ]
+        },
+        {
+          "id": "E-g2",
+          "no": "02",
+          "title": "税收 |特殊费用",
+          "note": "税收 |特殊费用：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "E0005",
+            "E0006"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "E0005",
+              "sub": "社会/财政税",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/sociales/list.php?leftmenu=tax_social",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0006",
+              "sub": "销售税",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/tva/list.php?leftmenu=tax_vat&mainmenu=billing",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "E-g3",
+          "no": "01",
+          "title": "银行 | 现金",
+          "note": "银行 | 现金：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "E0007"
+          ],
+          "extra": [
+            "E0008",
+            "E0009",
+            "E0010",
+            "E0011",
+            "E0024",
+            "E0025"
+          ],
+          "functions": [
+            {
+              "code": "E0007",
+              "sub": "新建财务账号",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/bank/card.php?action=create&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0008",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/bank/list.php?leftmenu=bank&mainmenu=bank&search_status=opened",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0009",
+              "sub": "列表条目",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/bank/bankentries_list.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0010",
+              "sub": "列表条目/类别",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/bank/budget.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0011",
+              "sub": "内部转移",
+              "desc": "转移 / 变更",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/bank/transfer.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0024",
+              "sub": "银行账户·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/compta/bank/card.php?action=edit",
+              "rest": "/api/index.php/bankaccounts/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "E0025",
+              "sub": "银行账户·关闭",
+              "desc": "卡片页动作：关闭",
+              "note": "?action=close",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/compta/bank/card.php?action=close",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "bankaccounts 无 close 子路由（已实测）"
+            }
+          ]
+        },
+        {
+          "id": "E-g4",
+          "no": "02",
+          "title": "POS现金控制",
+          "note": "POS现金控制：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "E0012",
+            "E0013",
+            "E0014"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "E0012",
+              "sub": "New cash opening or closing",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/cashcontrol/cashcontrol_card.php?action=create&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0013",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/cashcontrol/cashcontrol_list.php?leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0014",
+              "sub": "Stripe payouts",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/stripe/payout.php?idmenu=68&mainmenu=bank&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "E-g5",
+          "no": "01",
+          "title": "会计",
+          "note": "会计：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "E0015",
+            "E0016",
+            "E0017"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "E0015",
+              "sub": "导出源文件",
+              "desc": "导入导出",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/accounting-files.php?mainmenu=accountancy&leftmenu=accountancy_accountancy_files",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0016",
+              "sub": "报告",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/compta/resultat/index.php?leftmenu=accountancy_report&mainmenu=accountancy",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "E0017",
+              "sub": "资产",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/asset/list.php?leftmenu=asset&mainmenu=accountancy",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "会员",
+      "state": "done",
+      "desc": "会员档案 / 状态 / 捐献 / 类型",
+      "codeCount": 19,
+      "coverSummary": {
+        "ui": 5,
+        "none": 11,
+        "ok": 2,
+        "partial": 1
+      },
+      "stages": [
+        {
+          "id": "F-g1",
+          "no": "01",
+          "title": "会员",
+          "note": "会员：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "F0001",
+            "F0010"
+          ],
+          "extra": [
+            "F0002",
+            "F0003",
+            "F0004",
+            "F0005",
+            "F0006",
+            "F0007",
+            "F0008",
+            "F0009",
+            "F0015",
+            "F0016",
+            "F0017",
+            "F0018",
+            "F0019"
+          ],
+          "functions": [
+            {
+              "code": "F0001",
+              "sub": "新建会员",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/card.php?leftmenu=members&action=create&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0010",
+              "sub": "会员卡生成",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/adherents/cartes/carte.php?leftmenu=export&mainmenu=members",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "F0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0003",
+              "sub": "未验证会员",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=-1&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0004",
+              "sub": "已验证会员",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=1&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0005",
+              "sub": "会员资格待生效",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=1&filter=waitingsubscription&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0006",
+              "sub": "会员资格已生效",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=1&filter=uptodate&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0007",
+              "sub": "会员资格已过期",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=1&filter=outofdate&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0008",
+              "sub": "已终止会员",
+              "desc": "删除 / 关闭",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=0&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0009",
+              "sub": "被排斥会员",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=-2&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0015",
+              "sub": "会员·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/card.php?action=edit",
+              "rest": "/api/index.php/members/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "F0016",
+              "sub": "会员·验证",
+              "desc": "卡片页动作：验证",
+              "note": "?action=valid",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/adherents/card.php?action=valid",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "members 无 validate 子路由（已实测）"
+            },
+            {
+              "code": "F0017",
+              "sub": "会员·合并",
+              "desc": "卡片页动作：合并",
+              "note": "?action=merge",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/adherents/card.php?action=merge",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "合并档案仅 UI"
+            },
+            {
+              "code": "F0018",
+              "sub": "会员·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/card.php?action=delete",
+              "rest": "/api/index.php/members/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0019",
+              "sub": "会员·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/adherents/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        },
+        {
+          "id": "F-g2",
+          "no": "02",
+          "title": "捐献",
+          "note": "捐献：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "F0011",
+            "F0012"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "F0011",
+              "sub": "New membership",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/adherents/list.php?leftmenu=members&statut=-1%2C1&mainmenu=members",
+              "rest": "/api/index.php/members",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "F0012",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/adherents/subscription/list.php?leftmenu=members&mainmenu=members",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "F-g3",
+          "no": "03",
+          "title": "会员类型",
+          "note": "会员类型：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "F0013"
+          ],
+          "extra": [
+            "F0014"
+          ],
+          "functions": [
+            {
+              "code": "F0013",
+              "sub": "新建",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/adherents/type.php?leftmenu=setup&mainmenu=members&action=create",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "F0014",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/adherents/type.php?leftmenu=setup&mainmenu=members",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "生产",
+      "state": "done",
+      "desc": "物料清单 BOM / 制造订单 / 工作站",
+      "codeCount": 15,
+      "coverSummary": {
+        "ui": 6,
+        "none": 4,
+        "ok": 3,
+        "partial": 2
+      },
+      "stages": [
+        {
+          "id": "G-g1",
+          "no": "01",
+          "title": "物料需求计划",
+          "note": "物料需求计划：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "G0001",
+            "G0003"
+          ],
+          "extra": [
+            "G0002",
+            "G0004",
+            "G0005",
+            "G0006",
+            "G0007",
+            "G0008",
+            "G0009",
+            "G0010",
+            "G0011",
+            "G0012",
+            "G0013",
+            "G0014",
+            "G0015"
+          ],
+          "functions": [
+            {
+              "code": "G0001",
+              "sub": "新物料清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/bom/bom_card.php?leftmenu=bom&action=create",
+              "rest": "/api/index.php/boms",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "G0003",
+              "sub": "新制造订单",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/mrp/mo_card.php?leftmenu=mrp&action=create",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "G0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/bom/bom_list.php?leftmenu=bom",
+              "rest": "/api/index.php/boms",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "G0004",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/mrp/mo_list.php?leftmenu=mrp",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "G0005",
+              "sub": "New workstation",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/workstation/workstation_card.php?action=create&idmenu=36&mainmenu=mrp&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "G0006",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/workstation/workstation_list.php?idmenu=37&mainmenu=mrp&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "G0007",
+              "sub": "物料清单 BOM·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/bom/bom_card.php?action=edit",
+              "rest": "/api/index.php/boms/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "集合名为 boms（bom 不存在，已实测）"
+            },
+            {
+              "code": "G0008",
+              "sub": "物料清单 BOM·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/bom/bom_card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "G0009",
+              "sub": "物料清单 BOM·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/bom/bom_card.php?action=delete",
+              "rest": "/api/index.php/boms/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "G0010",
+              "sub": "物料清单 BOM·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/bom/bom_card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "G0011",
+              "sub": "制造订单·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/mrp/mo_card.php?action=edit",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "制造订单无任何 REST 模块（已实测），仅 UI"
+            },
+            {
+              "code": "G0012",
+              "sub": "制造订单·验证",
+              "desc": "卡片页动作：验证",
+              "note": "?action=validate",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/mrp/mo_card.php?action=validate",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "制造订单无任何 REST 模块（已实测），仅 UI"
+            },
+            {
+              "code": "G0013",
+              "sub": "制造订单·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/mrp/mo_card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "G0014",
+              "sub": "制造订单·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/mrp/mo_card.php?action=delete",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "删除仅 UI；标准 REST 不暴露对象删除"
+            },
+            {
+              "code": "G0015",
+              "sub": "制造订单·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/mrp/mo_card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "项目",
+      "state": "done",
+      "desc": "商机 / 项目 / 任务 / 活动 / 招聘",
+      "codeCount": 26,
+      "coverSummary": {
+        "ui": 8,
+        "none": 8,
+        "ok": 2,
+        "partial": 8
+      },
+      "stages": [
+        {
+          "id": "H-g1",
+          "no": "01",
+          "title": "商机 | 项目",
+          "note": "商机 | 项目：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0001"
+          ],
+          "extra": [
+            "H0002",
+            "H0003",
+            "H0004",
+            "H0013",
+            "H0014",
+            "H0015",
+            "H0016",
+            "H0017",
+            "H0018",
+            "H0019",
+            "H0020",
+            "H0021",
+            "H0022",
+            "H0023",
+            "H0024",
+            "H0025",
+            "H0026"
+          ],
+          "functions": [
+            {
+              "code": "H0001",
+              "sub": "新建商机或项目",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/card.php?leftmenu=projects&action=create&search_project_user=&mainmenu=project",
+              "rest": "/api/index.php/projects",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/list.php?leftmenu=projects",
+              "rest": "/api/index.php/projects",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0003",
+              "sub": "打开的商机清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/list.php?mainmenu=project&leftmenu=list&search_usage_opportunity=1&search_status=99&search_opp_status=openedopp&contextpage=lead",
+              "rest": "/api/index.php/projects",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0004",
+              "sub": "打开的项目清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/list.php?mainmenu=project&leftmenu=list&search_opp_status=notopenedopp&search_status=99&contextpage=project",
+              "rest": "/api/index.php/projects",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0013",
+              "sub": "项目·发送电子邮件",
+              "desc": "卡片页动作：发送电子邮件",
+              "note": "?action=presend",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/projet/card.php?action=presend",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "邮件 / 站内消息仅 UI"
+            },
+            {
+              "code": "H0014",
+              "sub": "项目·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/card.php?action=edit",
+              "rest": "/api/index.php/projects/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "H0015",
+              "sub": "项目·验证",
+              "desc": "卡片页动作：验证",
+              "note": "?action=confirm_validate",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/card.php?action=confirm_validate",
+              "rest": "/api/index.php/projects/{id}/validate",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "草稿 → 已验证"
+            },
+            {
+              "code": "H0016",
+              "sub": "项目·创建",
+              "desc": "卡片页动作：创建",
+              "note": "?action=(表单提交)",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/projet/card.php (POST · 创建)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "动作仅 UI"
+            },
+            {
+              "code": "H0017",
+              "sub": "项目·创建询价申请",
+              "desc": "卡片页动作：创建询价申请",
+              "note": "项目卡片上的「创建询价申请」→ 跳 supplier_proposal/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "supplier_proposal/card.php?action=create&projectid={id}&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/supplierProposals",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0018",
+              "sub": "项目·创建采购订单",
+              "desc": "卡片页动作：创建采购订单",
+              "note": "项目卡片上的「创建采购订单」→ 跳 fourn/commande/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "fourn/commande/card.php?action=create&projectid={id}&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/supplierOrders",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0019",
+              "sub": "项目·创建供应商发票",
+              "desc": "卡片页动作：创建供应商发票",
+              "note": "项目卡片上的「创建供应商发票」→ 跳 fourn/facture/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "fourn/facture/card.php?action=create&projectid={id}&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/supplierInvoices",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0020",
+              "sub": "项目·创建现场服务",
+              "desc": "卡片页动作：创建现场服务",
+              "note": "项目卡片上的「创建现场服务」→ 跳 fichinter/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "fichinter/card.php?action=create&projectid={id}&socid=&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/tickets",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0021",
+              "sub": "项目·创建联系人",
+              "desc": "卡片页动作：创建联系人",
+              "note": "「创建联系人」入口在第三方联系人页（/societe/contact.php?socid=），不在项目卡片（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "contact/card.php?socid={id}&action=create&backtopage=/societe/contact.php?socid={id}",
+              "rest": "/api/index.php/contacts",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0022",
+              "sub": "项目·创建费用报销单",
+              "desc": "卡片页动作：创建费用报销单",
+              "note": "项目卡片上的「创建费用报销单」→ 跳 expensereport/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "expensereport/card.php?action=create&projectid={id}&socid=&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/expensereports",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0023",
+              "sub": "项目·新建捐献",
+              "desc": "卡片页动作：新建捐献",
+              "note": "项目卡片上的「新建捐献」→ 跳 don/card.php，带 projectid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "don/card.php?action=create&projectid={id}&socid=&backtopage=/projet/card.php?id={id}",
+              "rest": "/api/index.php/donations",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "REST 端点存在，但需带上下文参数（origin / fk_project 等）"
+            },
+            {
+              "code": "H0024",
+              "sub": "项目·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/projet/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "H0025",
+              "sub": "项目·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/card.php?action=delete",
+              "rest": "/api/index.php/projects/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0026",
+              "sub": "项目·生成",
+              "desc": "卡片页动作：生成",
+              "note": "项目卡片上的「生成日程事件」→ 跳 comm/action/card.php，带 origin=project&originid（实测 href）",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "comm/action/card.php?action=create&origin=project&originid={id}&projectid={id}",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        },
+        {
+          "id": "H-g2",
+          "no": "02",
+          "title": "任务/活动",
+          "note": "任务/活动：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0005"
+          ],
+          "extra": [
+            "H0006"
+          ],
+          "functions": [
+            {
+              "code": "H0005",
+              "sub": "新建任务",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/projet/tasks.php?leftmenu=tasks&action=create",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "H0006",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/projet/tasks/list.php?leftmenu=tasks",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "H-g3",
+          "no": "03",
+          "title": "Time tracking",
+          "note": "Time tracking：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0007"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "H0007",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/projet/tasks/time.php?leftmenu=tasks",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "H-g4",
+          "no": "04",
+          "title": "已组织的活动",
+          "note": "已组织的活动：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0008"
+          ],
+          "extra": [
+            "H0009"
+          ],
+          "functions": [
+            {
+              "code": "H0008",
+              "sub": "新建",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/card.php?leftmenu=projects&action=create&usage_organize_event=1&usage_opportunity=0&idmenu=39",
+              "rest": "/api/index.php/projects",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "H0009",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/projet/list.php?search_usage_event_organization=1&search_status=99&mainmenu=project&contextpage=organizedevents&idmenu=40",
+              "rest": "/api/index.php/projects",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            }
+          ]
+        },
+        {
+          "id": "H-g5",
+          "no": "05",
+          "title": "Conferences or Booths",
+          "note": "Conferences or Booths：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0010"
+          ],
+          "extra": [
+            "H0011"
+          ],
+          "functions": [
+            {
+              "code": "H0010",
+              "sub": "新建",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/eventorganization/conferenceorbooth_card.php?leftmenu=projects&action=create&idmenu=42",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "H0011",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/eventorganization/conferenceorbooth_list.php?mainmenu=project&idmenu=43",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "H-g6",
+          "no": "06",
+          "title": "Conf. or Booth Attendees",
+          "note": "Conf. or Booth Attendees：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "H0012"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "H0012",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/eventorganization/conferenceorboothattendee_list.php?withproject=0&mainmenu=project&idmenu=45",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "name": "人事",
+      "state": "done",
+      "desc": "员工 / 技能 / 休假 / 费用 / 招聘",
+      "codeCount": 29,
+      "coverSummary": {
+        "ui": 9,
+        "none": 14,
+        "ok": 2,
+        "partial": 4
+      },
+      "stages": [
+        {
+          "id": "I-g1",
+          "no": "01",
+          "title": "员工",
+          "note": "员工：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "I0001"
+          ],
+          "extra": [
+            "I0002"
+          ],
+          "functions": [
+            {
+              "code": "I0001",
+              "sub": "新建员工",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/user/card.php?mainmenu=hrm&leftmenu=hrm&action=create&employee=1",
+              "rest": "/api/index.php/users",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/user/list.php?mainmenu=hrm&leftmenu=hrm&contextpage=employeelist",
+              "rest": "/api/index.php/users",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            }
+          ]
+        },
+        {
+          "id": "I-g2",
+          "no": "02",
+          "title": "技能管理",
+          "note": "技能管理：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "I0003",
+            "I0004",
+            "I0005",
+            "I0006",
+            "I0007"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "I0003",
+              "sub": "技能",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/hrm/skill_list.php?mainmenu=hrm&leftmenu=hrm_sm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0004",
+              "sub": "职位简介",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/hrm/job_list.php?mainmenu=hrm&leftmenu=hrm_sm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0005",
+              "sub": "员工职位",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/hrm/position_list.php?mainmenu=hrm&leftmenu=hrm_sm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0006",
+              "sub": "能力评估",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/hrm/evaluation_list.php?mainmenu=hrm&leftmenu=hrm_sm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0007",
+              "sub": "技能对比",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/hrm/compare.php?mainmenu=hrm&leftmenu=hrm_sm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "I-g3",
+          "no": "03",
+          "title": "休假",
+          "note": "休假：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "I0008"
+          ],
+          "extra": [
+            "I0009",
+            "I0010",
+            "I0011",
+            "I0012",
+            "I0013",
+            "I0021",
+            "I0022",
+            "I0023"
+          ],
+          "functions": [
+            {
+              "code": "I0008",
+              "sub": "新建",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/holiday/card.php?mainmenu=hrm&leftmenu=holiday&action=create",
+              "rest": "/api/index.php/holidays",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0009",
+              "sub": "New collective leave",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/holiday/card_group.php?mainmenu=hrm&leftmenu=holiday&action=create",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0010",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/holiday/list.php?mainmenu=hrm&leftmenu=holiday",
+              "rest": "/api/index.php/holidays",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0011",
+              "sub": "假期余额",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/holiday/define_holiday.php?mainmenu=hrm&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0012",
+              "sub": "月结单",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/holiday/month_report.php?mainmenu=hrm&leftmenu=holiday",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0013",
+              "sub": "查看变更日志",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/holiday/view_log.php?mainmenu=hrm&leftmenu=holiday",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0021",
+              "sub": "休假·编辑",
+              "desc": "卡片页动作：编辑",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/holiday/card.php?action=edit",
+              "rest": "/api/index.php/holidays/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "I0022",
+              "sub": "休假·验证",
+              "desc": "卡片页动作：验证",
+              "note": "?action=sendToValidate",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/holiday/card.php?action=sendToValidate",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "提交审批无独立 REST；可走 /{id}/validate 变通"
+            },
+            {
+              "code": "I0023",
+              "sub": "休假·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/holiday/card.php?action=delete",
+              "rest": "/api/index.php/holidays/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            }
+          ]
+        },
+        {
+          "id": "I-g4",
+          "no": "04",
+          "title": "费用报销",
+          "note": "费用报销：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "I0014",
+            "I0016"
+          ],
+          "extra": [
+            "I0015",
+            "I0024",
+            "I0025",
+            "I0026",
+            "I0027",
+            "I0028",
+            "I0029"
+          ],
+          "functions": [
+            {
+              "code": "I0014",
+              "sub": "新建",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/expensereport/card.php?action=create&leftmenu=expensereport&mainmenu=hrm",
+              "rest": "/api/index.php/expensereports",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0016",
+              "sub": "付款",
+              "desc": "收付款",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/expensereport/payment/list.php?leftmenu=expensereport_payments&mainmenu=hrm",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0015",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/expensereport/list.php?leftmenu=expensereport&mainmenu=hrm",
+              "rest": "/api/index.php/expensereports",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0024",
+              "sub": "费用报销·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/expensereport/card.php?action=edit",
+              "rest": "/api/index.php/expensereports/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "I0025",
+              "sub": "费用报销·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/expensereport/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "I0026",
+              "sub": "费用报销·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/expensereport/card.php?action=delete",
+              "rest": "/api/index.php/expensereports/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "I0027",
+              "sub": "费用报销·上传",
+              "desc": "卡片页动作：上传",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/expensereport/card.php (POST · 上传)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "I0028",
+              "sub": "费用报销·添加",
+              "desc": "卡片页动作：添加",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/expensereport/card.php (POST · 添加)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "新增行项目 / 附件可走对象 POST 或 PUT 变通"
+            },
+            {
+              "code": "I0029",
+              "sub": "费用报销·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/expensereport/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        },
+        {
+          "id": "I-g5",
+          "no": "05",
+          "title": "招聘",
+          "note": "招聘：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "I0017",
+            "I0019"
+          ],
+          "extra": [
+            "I0018",
+            "I0020"
+          ],
+          "functions": [
+            {
+              "code": "I0017",
+              "sub": "新工作岗位",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/recruitment/recruitmentjobposition_card.php?action=create&idmenu=2&mainmenu=hrm&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0019",
+              "sub": "新申请",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/recruitment/recruitmentcandidature_card.php?action=create&idmenu=4&mainmenu=hrm&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0018",
+              "sub": "工作岗位清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/recruitment/recruitmentjobposition_list.php?idmenu=3&mainmenu=hrm&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "I0020",
+              "sub": "申请清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/recruitment/recruitmentcandidature_list.php?idmenu=5&mainmenu=hrm&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "文档",
+      "state": "done",
+      "desc": "电子文档管理区域",
+      "codeCount": 2,
+      "coverSummary": {
+        "none": 2
+      },
+      "stages": [
+        {
+          "id": "J-g1",
+          "no": "01",
+          "title": "电子文档管理区域",
+          "note": "电子文档管理区域：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "J0001",
+            "J0002"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "J0001",
+              "sub": "Manual directories",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/ecm/index.php?action=file_manager&mainmenu=ecm&leftmenu=ecm&idmenu=51",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "J0002",
+              "sub": "Object directories",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/ecm/index_auto.php?action=file_manager&mainmenu=ecm&leftmenu=ecm&idmenu=52",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "name": "日程",
+      "state": "done",
+      "desc": "事件 / 日历 / 资源",
+      "codeCount": 17,
+      "coverSummary": {
+        "ui": 4,
+        "none": 12,
+        "ok": 1
+      },
+      "stages": [
+        {
+          "id": "K-g1",
+          "no": "01",
+          "title": "事件",
+          "note": "事件：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "K0001"
+          ],
+          "extra": [
+            "K0002",
+            "K0003",
+            "K0004",
+            "K0005",
+            "K0006",
+            "K0007",
+            "K0008",
+            "K0009",
+            "K0010",
+            "K0011",
+            "K0012",
+            "K0015",
+            "K0016",
+            "K0017"
+          ],
+          "functions": [
+            {
+              "code": "K0001",
+              "sub": "新建事件",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/action/card.php?mainmenu=agenda&leftmenu=agenda&action=create&idmenu=14",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/list.php?mode=show_list&mainmenu=agenda&leftmenu=agenda&idmenu=20",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0003",
+              "sub": "我的未完成事件",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/list.php?mode=show_list&mainmenu=agenda&leftmenu=agenda&status=todo&filter=mine&idmenu=21",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0004",
+              "sub": "我的已终止事件",
+              "desc": "删除 / 关闭",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/list.php?mode=show_list&mainmenu=agenda&leftmenu=agenda&status=done&filter=mine&idmenu=22",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0005",
+              "sub": "所有未完成的事件",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/list.php?mode=show_list&mainmenu=agenda&leftmenu=agenda&status=todo&filtert=-1&idmenu=23",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0006",
+              "sub": "所有已终止事件",
+              "desc": "删除 / 关闭",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/list.php?mode=show_list&mainmenu=agenda&leftmenu=agenda&status=done&filtert=-1&idmenu=24",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0007",
+              "sub": "日历",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/index.php?mainmenu=agenda&leftmenu=agenda&idmenu=15",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0008",
+              "sub": "我的未完成事件",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/index.php?mainmenu=agenda&leftmenu=agenda&status=todo&filter=mine&idmenu=16",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0009",
+              "sub": "我的已终止事件",
+              "desc": "删除 / 关闭",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/index.php?mainmenu=agenda&leftmenu=agenda&status=done&filter=mine&idmenu=17",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0010",
+              "sub": "所有未完成的事件",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/index.php?mainmenu=agenda&leftmenu=agenda&status=todo&filtert=-1&idmenu=18",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0011",
+              "sub": "所有已终止事件",
+              "desc": "删除 / 关闭",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/index.php?mainmenu=agenda&leftmenu=agenda&status=done&filtert=-1&idmenu=19",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0012",
+              "sub": "报告",
+              "desc": "查询 / 报表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/action/rapport/index.php?mainmenu=agenda&leftmenu=agenda&idmenu=25",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0015",
+              "sub": "事件·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/comm/action/card.php?action=edit",
+              "rest": "/api/index.php/agendaevents/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "K0016",
+              "sub": "事件·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/action/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "K0017",
+              "sub": "事件·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/comm/action/card.php?action=delete",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "删除仅 UI；标准 REST 不暴露对象删除"
+            }
+          ]
+        },
+        {
+          "id": "K-g2",
+          "no": "02",
+          "title": "资源",
+          "note": "资源：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "K0013"
+          ],
+          "extra": [
+            "K0014"
+          ],
+          "functions": [
+            {
+              "code": "K0013",
+              "sub": "新建资源",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/resource/card.php?action=create&idmenu=47&mainmenu=agenda&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "K0014",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/resource/list.php?idmenu=48&mainmenu=agenda&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "服务",
+      "state": "done",
+      "desc": "服务工单 / 知识库",
+      "codeCount": 17,
+      "coverSummary": {
+        "ui": 11,
+        "none": 3,
+        "ok": 2,
+        "partial": 1
+      },
+      "stages": [
+        {
+          "id": "L-g1",
+          "no": "01",
+          "title": "服务工单",
+          "note": "服务工单：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "L0001"
+          ],
+          "extra": [
+            "L0002",
+            "L0003",
+            "L0006",
+            "L0007",
+            "L0008",
+            "L0009",
+            "L0010",
+            "L0011",
+            "L0012",
+            "L0013",
+            "L0014",
+            "L0015",
+            "L0016",
+            "L0017"
+          ],
+          "functions": [
+            {
+              "code": "L0001",
+              "sub": "新建服务工单",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/ticket/card.php?action=create&mode=init&idmenu=7&mainmenu=ticket&leftmenu=",
+              "rest": "/api/index.php/tickets",
+              "method": "POST",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "L0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/ticket/list.php?search_fk_statut=openall&idmenu=8&mainmenu=ticket&leftmenu=",
+              "rest": "/api/index.php/tickets",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "L0003",
+              "sub": "我的服务工单",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/ticket/list.php?mode=mine&search_fk_statut=openall&idmenu=9&mainmenu=ticket&leftmenu=",
+              "rest": "/api/index.php/tickets",
+              "method": "GET",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "L0006",
+              "sub": "服务工单·未读",
+              "desc": "卡片页动作：未读",
+              "note": "?action=confirm_set_status",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=confirm_set_status",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "状态切换仅 UI（无独立 REST）"
+            },
+            {
+              "code": "L0007",
+              "sub": "服务工单·已读",
+              "desc": "卡片页动作：已读",
+              "note": "?action=set_read",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=set_read",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "状态切换仅 UI（无独立 REST）"
+            },
+            {
+              "code": "L0008",
+              "sub": "服务工单·进行中",
+              "desc": "卡片页动作：进行中",
+              "note": "?action=confirm_set_status",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=confirm_set_status",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "状态切换仅 UI（无独立 REST）"
+            },
+            {
+              "code": "L0009",
+              "sub": "服务工单·等待反馈",
+              "desc": "卡片页动作：等待反馈",
+              "note": "?action=confirm_set_status",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=confirm_set_status",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "状态切换仅 UI（无独立 REST）"
+            },
+            {
+              "code": "L0010",
+              "sub": "服务工单·发送电子邮件",
+              "desc": "卡片页动作：发送电子邮件",
+              "note": "?action=presend_addmessage",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=presend_addmessage",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "动作仅 UI"
+            },
+            {
+              "code": "L0011",
+              "sub": "服务工单·添加私信",
+              "desc": "卡片页动作：添加私信",
+              "note": "?action=presend_addmessage",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=presend_addmessage",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "邮件 / 站内消息仅 UI"
+            },
+            {
+              "code": "L0012",
+              "sub": "服务工单·关闭|解决",
+              "desc": "卡片页动作：关闭|解决",
+              "note": "?action=close",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=close",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "tickets 无 close 子路由（已实测）"
+            },
+            {
+              "code": "L0013",
+              "sub": "服务工单·放弃",
+              "desc": "卡片页动作：放弃",
+              "note": "?action=abandon",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=abandon",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "状态切换仅 UI（无独立 REST）"
+            },
+            {
+              "code": "L0014",
+              "sub": "服务工单·变更",
+              "desc": "卡片页动作：变更",
+              "note": "?action=edit",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/ticket/card.php?action=edit",
+              "rest": "/api/index.php/tickets/{id}",
+              "method": "PUT",
+              "auth": "DOLAPIKEY",
+              "restNote": "PUT 更新对象字段"
+            },
+            {
+              "code": "L0015",
+              "sub": "服务工单·复制",
+              "desc": "卡片页动作：复制",
+              "note": "?action=clone",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/ticket/card.php?action=clone",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "克隆为草稿仅 UI；Dolibarr REST 不暴露对象克隆"
+            },
+            {
+              "code": "L0016",
+              "sub": "服务工单·删除",
+              "desc": "卡片页动作：删除",
+              "note": "?action=delete",
+              "cover": "ok",
+              "coverLabel": "✅ 有 REST",
+              "ui": "/ticket/card.php?action=delete",
+              "rest": "/api/index.php/tickets/{id}",
+              "method": "DELETE",
+              "auth": "DOLAPIKEY",
+              "restNote": "线上实测路由存在"
+            },
+            {
+              "code": "L0017",
+              "sub": "服务工单·生成",
+              "desc": "卡片页动作：生成",
+              "note": "?action=submit",
+              "cover": "partial",
+              "coverLabel": "△ 需变通",
+              "ui": "/ticket/card.php (POST · 生成)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "由本单生成下游单据无独立 REST；可对该下游对象 POST + origin 变通"
+            }
+          ]
+        },
+        {
+          "id": "L-g2",
+          "no": "02",
+          "title": "知识库",
+          "note": "知识库：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "L0004"
+          ],
+          "extra": [
+            "L0005"
+          ],
+          "functions": [
+            {
+              "code": "L0004",
+              "sub": "新文章",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/knowledgemanagement/knowledgerecord_card.php?action=create&idmenu=29&mainmenu=ticket&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "L0005",
+              "sub": "文章清单",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/knowledgemanagement/knowledgerecord_list.php?idmenu=28&mainmenu=ticket&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "工具",
+      "state": "done",
+      "desc": "群发邮件 / 导入导出 / 调查",
+      "codeCount": 6,
+      "coverSummary": {
+        "none": 3,
+        "ui": 3
+      },
+      "stages": [
+        {
+          "id": "M-g1",
+          "no": "01",
+          "title": "Mass EMails",
+          "note": "Mass EMails：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "M0001",
+            "M0002"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "M0001",
+              "sub": "New mass Email",
+              "desc": "操作入口",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/mailing/card.php?leftmenu=mailing&action=create&mainmenu=tools",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "M0002",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/comm/mailing/list.php?leftmenu=mailing&mainmenu=tools",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "M-g2",
+          "no": "02",
+          "title": "Imports / Exports",
+          "note": "Imports / Exports：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "M0003",
+            "M0004"
+          ],
+          "extra": [],
+          "functions": [
+            {
+              "code": "M0003",
+              "sub": "新建导入",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/imports/import.php?leftmenu=import&mainmenu=tools",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "M0004",
+              "sub": "新建导出",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/exports/export.php?leftmenu=export&mainmenu=tools",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        },
+        {
+          "id": "M-g3",
+          "no": "03",
+          "title": "调查",
+          "note": "调查：以新建 / 录入口为入口，列表做查看，其余为可选操作。",
+          "chain": [
+            "M0005"
+          ],
+          "extra": [
+            "M0006"
+          ],
+          "functions": [
+            {
+              "code": "M0005",
+              "sub": "新建调查",
+              "desc": "录入 / 创建",
+              "note": "",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/opensurvey/wizard/index.php?idmenu=59&mainmenu=tools&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "M0006",
+              "sub": "列表",
+              "desc": "查询 / 列表",
+              "note": "",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/opensurvey/list.php?idmenu=60&mainmenu=tools&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "name": "网站",
+      "state": "done",
+      "desc": "网站构建器：站点 / 页面 / 菜单 / 主题 / 书签",
+      "codeCount": 11,
+      "coverSummary": {
+        "none": 3,
+        "ui": 8
+      },
+      "stages": [
+        {
+          "id": "N-g1",
+          "no": "01",
+          "title": "网站 / 页面构建器",
+          "note": "网站模块：站点 → 页面 → 菜单 → 主题；全部只有 UI 表单，标准 REST 未覆盖。",
+          "chain": [
+            "N0001",
+            "N0002"
+          ],
+          "extra": [
+            "N0003",
+            "N0004",
+            "N0005",
+            "N0006",
+            "N0007",
+            "N0008",
+            "N0009",
+            "N0010",
+            "N0011"
+          ],
+          "functions": [
+            {
+              "code": "N0001",
+              "sub": "网站主页 / 列表",
+              "desc": "查看站点列表、进入站点管理",
+              "note": "本部署尚未建站",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/website/index.php?idmenu=62&mainmenu=website&leftmenu=",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "N0002",
+              "sub": "新建网站",
+              "desc": "录入站点名称、主语言、描述、虚拟主机",
+              "note": "表单字段 WEBSITE_REF / WEBSITE_LANG / WEBSITE_DESCRIPTION / virtualhost",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=createsite (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点，只能走 UI 表单"
+            },
+            {
+              "code": "N0003",
+              "sub": "修改网站",
+              "desc": "编辑站点属性",
+              "note": "POST only，GET 被 CSRF 拦截",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=updatesite (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0004",
+              "sub": "上线 / 下线",
+              "desc": "切换站点在线状态",
+              "note": "setwebsiteonline",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=setwebsiteonline (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0005",
+              "sub": "新增页面",
+              "desc": "在站点下建页面",
+              "note": "addpage",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=addpage (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0006",
+              "sub": "修改页面",
+              "desc": "编辑页面内容与布局",
+              "note": "updatepage",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=updatepage (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0007",
+              "sub": "菜单管理",
+              "desc": "新增/绑定站点菜单",
+              "note": "addmenu / setmenu",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=addmenu / setmenu (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0008",
+              "sub": "主题 / 容器",
+              "desc": "新增主题容器",
+              "note": "addtheme",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/website/index.php?action=addtheme (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            },
+            {
+              "code": "N0009",
+              "sub": "打印样式预览",
+              "desc": "以打印样式渲染站点",
+              "note": "optioncss=print",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/website/index.php?optioncss=print",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "N0010",
+              "sub": "书签列表",
+              "desc": "管理书签目录",
+              "note": "bookmarks",
+              "cover": "none",
+              "coverLabel": "— 未记录",
+              "ui": "/bookmarks/list.php",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": null
+            },
+            {
+              "code": "N0011",
+              "sub": "新建书签",
+              "desc": "把当前页加为书签",
+              "note": "bookmark / title / url / target",
+              "cover": "ui",
+              "coverLabel": "❌ 仅 UI",
+              "ui": "/bookmarks/card.php?action=create (POST)",
+              "rest": null,
+              "method": null,
+              "auth": null,
+              "restNote": "无 REST 端点"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O",
+      "name": "POS",
+      "state": "done",
+      "desc": "TakePOS 收银台：开单 / 折扣 / 收款 / 打印工单",
+      "codeCount": 14,
+      "coverSummary": {
+        "ui": 12,
+        "partial": 2
+      },
+      "stages": [
+        {
+          "id": "O-g1",
+          "no": "01",
+          "title": "TakePOS 收银台",
+          "note": "TakePOS 是全屏前端应用；开单/收款可等价映射到客户发票与付款的 REST，其余为纯前端控件。",
+          "chain": [
+            "O0001",
+            "O0009",
+            "O0013"
+          ],
+          "extra": [
+            "O0002",
+            "O0003",
+            "O0004",
+            "O0005",
+            "O0006",
+            "O0007",
+            "O0008",
+            "O0010",
+            "O0011",
+            "O0012",
+            "O0014"
+          ],
+          "functions": [
+            {
+              "code": "O0001",
+              "sub": "收银台主界面",
+              "desc": "全屏收银应用外壳",
+              "note": "需先在「产品类目」下建 Point Of Sale (POS) 子类目，否则页面直接报错；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php",
+              "rest": null
+            },
+            {
+              "code": "O0009",
+              "sub": "新建销售单",
+              "desc": "开一张新的收银销售单",
+              "note": "action2 / 新建；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 新建)",
+              "rest": "/api/index.php/invoices"
+            },
+            {
+              "code": "O0013",
+              "sub": "收款",
+              "desc": "收款并结清销售单",
+              "note": "action6 / 付款；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 付款)",
+              "rest": "/api/index.php/invoices/{id}/payments"
+            },
+            {
+              "code": "O0002",
+              "sub": "选择收银终端",
+              "desc": "在多个收银台之间切换",
+              "note": "Terminal 选择按钮；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 Terminal 选择)",
+              "rest": null
+            },
+            {
+              "code": "O0003",
+              "sub": "切换货币",
+              "desc": "切换收银币种",
+              "note": "货币 / EUR；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 货币)",
+              "rest": null
+            },
+            {
+              "code": "O0004",
+              "sub": "输入数量",
+              "desc": "数字键盘录入数量",
+              "note": "id=qty；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 数量)",
+              "rest": null
+            },
+            {
+              "code": "O0005",
+              "sub": "输入价格",
+              "desc": "数字键盘录入单价",
+              "note": "id=price；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 价格)",
+              "rest": null
+            },
+            {
+              "code": "O0006",
+              "sub": "行折扣",
+              "desc": "单行折扣比例",
+              "note": "id=reduction / Line disc.；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 Line disc.)",
+              "rest": null
+            },
+            {
+              "code": "O0007",
+              "sub": "整单折扣",
+              "desc": "整张单据的发票级折扣",
+              "note": "action4 / Invoice disc.；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 Invoice disc.)",
+              "rest": null
+            },
+            {
+              "code": "O0008",
+              "sub": "删除销售行",
+              "desc": "移除当前选中行",
+              "note": "id=delete；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 删除行)",
+              "rest": null
+            },
+            {
+              "code": "O0010",
+              "sub": "销售历史",
+              "desc": "查看本终端已开单据",
+              "note": "action1 / 历史；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 历史)",
+              "rest": null
+            },
+            {
+              "code": "O0011",
+              "sub": "产品附加文本",
+              "desc": "给商品追加销售文本",
+              "note": "action3；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 产品附加文本)",
+              "rest": null
+            },
+            {
+              "code": "O0012",
+              "sub": "拆分销售",
+              "desc": "把一张单拆成多张",
+              "note": "action5 / Split sale；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 Split sale)",
+              "rest": null
+            },
+            {
+              "code": "O0014",
+              "sub": "打印服务工单",
+              "desc": "打印收银小票/服务工单",
+              "note": "action7；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围；不接入：TakePOS 收银台是纯前端交互（页内 JS），无服务端端点，按需求不纳入交付范围",
+              "cover": "out",
+              "coverLabel": "⊘ 不接入",
+              "ui": "/takepos/index.php (页内按钮 打印服务工单)",
+              "rest": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

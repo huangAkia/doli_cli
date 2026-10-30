@@ -1,0 +1,9014 @@
+{
+ "supplier_proposal/card.php": {
+  "stem": "supplier_proposal/card.php",
+  "card": true,
+  "createUrl": "supplier_proposal/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New price request",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New price request",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id_deposit_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "createmode",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Vendor",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Shipping method",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default doc template",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "card.php": {
+  "stem": "card.php",
+  "card": true,
+  "error": "logged out"
+ },
+ "fourn/commande/card.php": {
+  "stem": "fourn/commande/card.php",
+  "card": true,
+  "createUrl": "fourn/commande/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remise_percent",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "origin",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "changecompany",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Purchase Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id_deposit_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Vendor",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "fourn/commande/dispatch.php": {
+  "stem": "fourn/commande/dispatch.php",
+  "card": false
+ },
+ "fourn/facture/card.php": {
+  "stem": "fourn/facture/card.php",
+  "card": true,
+  "createUrl": "fourn/facture/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New vendor invoice",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "changecompany",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New vendor invoice",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "origin",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New vendor invoice",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New vendor invoice",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New vendor invoice",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "radio",
+    "required": "是",
+    "maxlen": "",
+    "label": "Type",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref_supplier",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ech",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Payment due on",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "echday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment due on",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "echmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment due on",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "echyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment due on",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Vendor",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "fk_account",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bank account",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "reception/card.php": {
+  "stem": "reception/card.php",
+  "card": true
+ },
+ "fourn/paiement/card.php": {
+  "stem": "fourn/paiement/card.php",
+  "card": true
+ },
+ "societe/card.php": {
+  "stem": "societe/card.php",
+  "card": true,
+  "createUrl": "societe/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dol_openinpopup",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "private",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "LastName",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ThirdPartyName",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "code_auto",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "required": "是",
+    "maxlen": "128",
+    "label": "Third-party name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "status",
+    "type": "hidden",
+    "required": "是",
+    "maxlen": "",
+    "label": "Third-party name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "name_alias",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Third-party name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "prospect",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third-party name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "customer",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third-party name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "supplier",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "customer_code",
+    "type": "text",
+    "required": "否",
+    "maxlen": "24",
+    "label": "Customer Code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "supplier_code",
+    "type": "text",
+    "required": "否",
+    "maxlen": "24",
+    "label": "Vendor Code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_mobile",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mobile",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fax",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Fax",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Web",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "facebook",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "linkedin",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "LinkedIn",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "mastodon",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "twitter",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "whatsapp",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Whatsapp",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "youtube",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Youtube",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "idprof1",
+    "type": "text",
+    "required": "否",
+    "maxlen": "128",
+    "label": "USCI",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "idprof2",
+    "type": "text",
+    "required": "否",
+    "maxlen": "128",
+    "label": "Professional ID 2",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "assujtva_value",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Sales tax used",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "tva_intra",
+    "type": "text",
+    "required": "否",
+    "maxlen": "20",
+    "label": "VAT ID",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "euid",
+    "type": "text",
+    "required": "否",
+    "maxlen": "20",
+    "label": "EUID",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "custcats_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Cust./Prosp. tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "suppcats_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Vendors tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birth",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Establishment date of company",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Establishment date of company",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Establishment date of company",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Establishment date of company",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "capital",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Capital",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id_deposit_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "commercial_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assign sales representatives",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "photo",
+    "type": "file",
+    "required": "否",
+    "maxlen": "",
+    "label": "Logo",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Logo",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State/Province",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "no_email",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Refuse mass emails",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "custcats[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Cust./Prosp. tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "suppcats[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Vendors tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "typent_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third-party type",
+    "options": 7,
+    "value": ""
+   },
+   {
+    "name": "effectif_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Workforce",
+    "options": 7,
+    "value": ""
+   },
+   {
+    "name": "forme_juridique_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Business entity type",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "parent_company_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Parent company",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "commercial[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assign sales representatives",
+    "options": 3,
+    "value": ""
+   }
+  ]
+ },
+ "societe/list.php": {
+  "stem": "societe/list.php",
+  "card": false
+ },
+ "contact/card.php": {
+  "stem": "contact/card.php",
+  "card": true,
+  "createUrl": "contact/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Contact/Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "entity",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lastname",
+    "type": "text",
+    "required": "是",
+    "maxlen": "80",
+    "label": "Last name / Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "firstname",
+    "type": "text",
+    "required": "是",
+    "maxlen": "80",
+    "label": "First name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "poste",
+    "type": "text",
+    "required": "否",
+    "maxlen": "255",
+    "label": "Job position",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_pro",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bus. phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_perso",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Pers. phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_mobile",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mobile",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fax",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Fax",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "facebook",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "linkedin",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "LinkedIn",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "mastodon",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "twitter",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "whatsapp",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Whatsapp",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "youtube",
+    "type": "text",
+    "required": "否",
+    "maxlen": "80",
+    "label": "Youtube",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "contcats_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthday",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthdayday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthdaymonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthdayyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthday_alert",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Alert",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State/Province",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "phone_pro_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bus. phone",
+    "options": 234,
+    "value": ""
+   },
+   {
+    "name": "phone_perso_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Pers. phone",
+    "options": 234,
+    "value": ""
+   },
+   {
+    "name": "phone_mobile_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mobile",
+    "options": 234,
+    "value": ""
+   },
+   {
+    "name": "fax_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Fax",
+    "options": 234,
+    "value": ""
+   },
+   {
+    "name": "no_email",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Refuse mass emails",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "priv",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Visibility",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "contcats[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "contact/list.php": {
+  "stem": "contact/list.php",
+  "card": false
+ },
+ "partnership/partnership_card.php": {
+  "stem": "partnership/partnership_card.php",
+  "card": true,
+  "createUrl": "partnership/partnership_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Partnership",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Partnership",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_start",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_startday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_startmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_startyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_end",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_endday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_endmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_partnership_endyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_type",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Type",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "fk_soc",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   }
+  ]
+ },
+ "partnership/partnership_list.php": {
+  "stem": "partnership/partnership_list.php",
+  "card": false
+ },
+ "comm/propal/card.php": {
+  "stem": "comm/propal/card.php",
+  "card": true,
+  "createUrl": "comm/propal/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New commercial proposal",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "changecompany",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New commercial proposal",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New commercial proposal",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "duree_validite",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Validity duration",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id_deposit_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_livraison",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_livraisonday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_livraisonmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_livraisonyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Delivery date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "createmode",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Customer",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "demand_reason_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Source",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Shipping method",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "availability_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Availability delay (after order)",
+    "options": 18,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default doc template",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "comm/propal/list.php": {
+  "stem": "comm/propal/list.php",
+  "card": false
+ },
+ "commande/card.php": {
+  "stem": "commande/card.php",
+  "card": true,
+  "createUrl": "commande/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "changecompany",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remise_percent",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "origin",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create Order",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "liv_sec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id_deposit_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Customer",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "liv_hour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Planned date of delivery",
+    "options": 25,
+    "value": ""
+   },
+   {
+    "name": "liv_min",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 61,
+    "value": ""
+   },
+   {
+    "name": "availability_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Availability delay",
+    "options": 18,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Shipping method",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "demand_reason_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Source",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default doc template",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "commande/list.php": {
+  "stem": "commande/list.php",
+  "card": false
+ },
+ "commande/list_det.php": {
+  "stem": "commande/list_det.php",
+  "card": false
+ },
+ "contrat/card.php": {
+  "stem": "contrat/card.php",
+  "card": true,
+  "createUrl": "contrat/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New contract",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New contract",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remise_percent",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New contract",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New contract",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "Date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "commercial_suivi_id",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Sales representative following-up contract",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "commercial_signature_id",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Sales representative signing contract",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "contrat/list.php": {
+  "stem": "contrat/list.php",
+  "card": false
+ },
+ "contrat/services_list.php": {
+  "stem": "contrat/services_list.php",
+  "card": false
+ },
+ "fichinter/card.php": {
+  "stem": "fichinter/card.php",
+  "card": true,
+  "createUrl": "fichinter/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New intervention",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New intervention",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New intervention",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref_client",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Ref. customer",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default doc template",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "fichinter/list.php": {
+  "stem": "fichinter/list.php",
+  "card": false
+ },
+ "fichinter/card-rec.php": {
+  "stem": "fichinter/card-rec.php",
+  "card": false
+ },
+ "product/card.php": {
+  "stem": "product/card.php",
+  "card": true,
+  "createUrl": "product/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "128",
+    "label": "Product ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "barcode",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Barcode value",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Public URL",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "seuil_stock_alerte",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "desiredstock",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "weight",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Weight",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "size",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Length x Width x Height",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "sizewidth",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Length x Width x Height",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "sizeheight",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Length x Width x Height",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "surface",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Area",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "volume",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Volume",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "customcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "price",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Selling price",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "price_min",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Min. selling price",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "accountancy_code_sell",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (sale)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "accountancy_code_sell_export",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (sale export)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "accountancy_code_buy",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (purchase)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "accountancy_code_buy_export",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (purchase import)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (purchase import)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting code (purchase import)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "clone_ref",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "clone_content",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Clone all main information of the product/service",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "clone_categories",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Clone linked tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "statut",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Status (Sell)",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "statut_buy",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Status (Purchase)",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "status_batch",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Use lot/serial number",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "sell_or_eat_by_mandatory",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Sell-by date or Eat-by date is mandatory",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_barcode_type",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Barcode type",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "desc",
+    "type": "textarea",
+    "required": "是",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_default_warehouse",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "finished",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "weight_units",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Weight",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "size_units",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Length x Width x Height",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "surface_units",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Area",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "volume_units",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Volume",
+    "options": 9,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country of origin",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State|Province of origin",
+    "options": 1064,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (not visible on invoices, proposals...)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "price_base_type",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Selling price",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "tva_tx",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tax Rate",
+    "options": 4,
+    "value": ""
+   }
+  ]
+ },
+ "product/list.php": {
+  "stem": "product/list.php",
+  "card": false
+ },
+ "product/reassort.php": {
+  "stem": "product/reassort.php",
+  "card": false
+ },
+ "product/reassortlot.php": {
+  "stem": "product/reassortlot.php",
+  "card": false
+ },
+ "product/stock/productlot_list.php": {
+  "stem": "product/stock/productlot_list.php",
+  "card": false
+ },
+ "variants/list.php": {
+  "stem": "variants/list.php",
+  "card": false
+ },
+ "product/stock/card.php": {
+  "stem": "product/stock/card.php",
+  "card": true,
+  "createUrl": "product/stock/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New warehouse / Stock Location",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New warehouse / Stock Location",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "libelle",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lieu",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Short name of location",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fax",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Fax",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_parent",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "desc",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "statut",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Status",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "product/stock/list.php": {
+  "stem": "product/stock/list.php",
+  "card": false
+ },
+ "product/stock/movement_list.php": {
+  "stem": "product/stock/movement_list.php",
+  "card": false
+ },
+ "product/stock/massstockmove.php": {
+  "stem": "product/stock/massstockmove.php",
+  "card": false
+ },
+ "product/stock/replenish.php": {
+  "stem": "product/stock/replenish.php",
+  "card": false
+ },
+ "product/stock/stockatdate.php": {
+  "stem": "product/stock/stockatdate.php",
+  "card": false
+ },
+ "product/stock/stocktransfer/stocktransfer_card.php": {
+  "stem": "product/stock/stocktransfer/stocktransfer_card.php",
+  "card": true,
+  "createUrl": "product/stock/stocktransfer/stocktransfer_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Stock transfer",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Stock transfer",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "否",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_depart",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Intended date of departure",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_departday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of departure",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_departmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of departure",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_departyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of departure",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_arrivee",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Intended date of arrival",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_arriveeday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of arrival",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_arriveemonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of arrival",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_prevue_arriveeyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Intended date of arrival",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lead_time_for_warning",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Lead time before alert (in days)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_project",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "fk_soc",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "fk_warehouse_source",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Source warehouse",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "fk_warehouse_destination",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Destination warehouse",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "fk_incoterms",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default doc template",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "product/stock/stocktransfer/stocktransfer_list.php": {
+  "stem": "product/stock/stocktransfer/stocktransfer_list.php",
+  "card": false
+ },
+ "expedition/card.php": {
+  "stem": "expedition/card.php",
+  "card": true
+ },
+ "expedition/list.php": {
+  "stem": "expedition/list.php",
+  "card": false
+ },
+ "compta/facture/card.php": {
+  "stem": "compta/facture/card.php",
+  "card": true,
+  "createUrl": "compta/facture/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "changecompany",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref_client",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "force_cond_reglement_id",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "force_mode_reglement_id",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "force_fk_account",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "origin",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originentity",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "radio",
+    "required": "是",
+    "maxlen": "",
+    "label": "Type",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Invoice date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location_incoterms",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "model",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Customer",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "cond_reglement_id",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Payment Terms",
+    "options": 14,
+    "value": ""
+   },
+   {
+    "name": "mode_reglement_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Payment method",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "fk_account",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Default Bank Account",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "input_reason_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Source",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "incoterm_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Incoterms",
+    "options": 12,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "multicurrency_code",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "compta/facture/list.php": {
+  "stem": "compta/facture/list.php",
+  "card": false
+ },
+ "compta/facture/invoicetemplate_list.php": {
+  "stem": "compta/facture/invoicetemplate_list.php",
+  "card": false
+ },
+ "compta/paiement/list.php": {
+  "stem": "compta/paiement/list.php",
+  "card": false
+ },
+ "compta/sociales/list.php": {
+  "stem": "compta/sociales/list.php",
+  "card": false
+ },
+ "compta/tva/list.php": {
+  "stem": "compta/tva/list.php",
+  "card": false
+ },
+ "compta/bank/card.php": {
+  "stem": "compta/bank/card.php",
+  "card": true,
+  "createUrl": "compta/bank/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New financial account",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "clos",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New financial account",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New financial account",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "12",
+    "label": "Ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Bank or cash label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Web",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "solde",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Initial balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "re",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Initial balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Initial balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Initial balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Initial balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "account_min_allowed",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Minimum allowed balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "account_min_desired",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Minimum desired balance",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bank",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bank name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "iban",
+    "type": "text",
+    "required": "否",
+    "maxlen": "34",
+    "label": "IBAN account number",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bic",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "BIC/SWIFT code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "number",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account number",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "proprio",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account owner name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "owner_zip",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account owner zip",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "owner_town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account owner town",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "account_number",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting Code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting Code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Accounting Code",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Account type",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "account_currency_code",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Currency",
+    "options": 134,
+    "value": ""
+   },
+   {
+    "name": "account_country_id",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Account country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "account_state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State/Province",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "account_address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bank address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "account_comment",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Comment",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "owner_address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account owner address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "owner_country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Account owner country",
+    "options": 244,
+    "value": ""
+   }
+  ]
+ },
+ "compta/bank/list.php": {
+  "stem": "compta/bank/list.php",
+  "card": false
+ },
+ "compta/bank/bankentries_list.php": {
+  "stem": "compta/bank/bankentries_list.php",
+  "card": false
+ },
+ "compta/bank/budget.php": {
+  "stem": "compta/bank/budget.php",
+  "card": false
+ },
+ "compta/bank/transfer.php": {
+  "stem": "compta/bank/transfer.php",
+  "card": false
+ },
+ "compta/cashcontrol/cashcontrol_card.php": {
+  "stem": "compta/cashcontrol/cashcontrol_card.php",
+  "card": true
+ },
+ "compta/cashcontrol/cashcontrol_list.php": {
+  "stem": "compta/cashcontrol/cashcontrol_list.php",
+  "card": false
+ },
+ "stripe/payout.php": {
+  "stem": "stripe/payout.php",
+  "card": false
+ },
+ "compta/accounting-files.php": {
+  "stem": "compta/accounting-files.php",
+  "card": false
+ },
+ "compta/resultat/index.php": {
+  "stem": "compta/resultat/index.php",
+  "card": false
+ },
+ "asset/list.php": {
+  "stem": "asset/list.php",
+  "card": false
+ },
+ "adherents/card.php": {
+  "stem": "adherents/card.php",
+  "card": true,
+  "createUrl": "adherents/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "morphy",
+    "type": "radio",
+    "required": "是",
+    "maxlen": "",
+    "label": "Nature of member",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "societe",
+    "type": "text",
+    "required": "否",
+    "maxlen": "128",
+    "label": "Company / Organization",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lastname",
+    "type": "text",
+    "required": "否",
+    "maxlen": "50",
+    "label": "Last name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "firstname",
+    "type": "text",
+    "required": "否",
+    "maxlen": "50",
+    "label": "First name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "member_email",
+    "type": "text",
+    "required": "否",
+    "maxlen": "255",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "member_url",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Web",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bus. phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_perso",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Pers. phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone_mobile",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mobile",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birth",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "birthyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "memcats_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "typeid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Member type",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "gender",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Gender",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State/Province",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "public",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "memcats[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "adherents/list.php": {
+  "stem": "adherents/list.php",
+  "card": false
+ },
+ "adherents/cartes/carte.php": {
+  "stem": "adherents/cartes/carte.php",
+  "card": false
+ },
+ "adherents/subscription/list.php": {
+  "stem": "adherents/subscription/list.php",
+  "card": false
+ },
+ "adherents/type.php": {
+  "stem": "adherents/type.php",
+  "card": false
+ },
+ "bom/bom_card.php": {
+  "stem": "bom/bom_card.php",
+  "card": true,
+  "createUrl": "bom/bom_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New bill of materials",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New bill of materials",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "qty",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Quantity",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "durationhour",
+    "type": "number",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "durationmin",
+    "type": "number",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "bomtype",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "fk_product",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Product",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "是",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_warehouse",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Warehouse for production",
+    "options": 2,
+    "value": ""
+   }
+  ]
+ },
+ "bom/bom_list.php": {
+  "stem": "bom/bom_list.php",
+  "card": false
+ },
+ "mrp/mo_card.php": {
+  "stem": "mrp/mo_card.php",
+  "card": true,
+  "createUrl": "mrp/mo_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Manufacturing",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Manufacturing",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "qty",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Qty to produce",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_planned",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date start planned",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_planned",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date end planned",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date end planned",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date end planned",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date end planned",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_bom",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bill Of Materials",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "mrptype",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "fk_product",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Product",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "fk_soc",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "fk_project",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_warehouse",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Warehouse for production",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedhour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 24,
+    "value": ""
+   },
+   {
+    "name": "date_start_plannedmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 60,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedhour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date end planned",
+    "options": 24,
+    "value": ""
+   },
+   {
+    "name": "date_end_plannedmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 60,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "mrp/mo_list.php": {
+  "stem": "mrp/mo_list.php",
+  "card": false
+ },
+ "workstation/workstation_card.php": {
+  "stem": "workstation/workstation_card.php",
+  "card": true,
+  "createUrl": "workstation/workstation_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Workstation",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Workstation",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "128",
+    "label": "Ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "nb_operators_required",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Number of operators required",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "thm_operator_estimated",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Estimated operator THM",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "thm_machine_estimated",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Estimated machine THM",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "status",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "groups[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "User groups",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "resources[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Machines",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "workstation/workstation_list.php": {
+  "stem": "workstation/workstation_list.php",
+  "card": false
+ },
+ "projet/card.php": {
+  "stem": "projet/card.php",
+  "card": true,
+  "createUrl": "projet/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New lead or project",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New lead or project",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopageforcancel",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New lead or project",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dol_openinpopup",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New lead or project",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "usage_opportunity",
+    "type": "checkbox",
+    "required": "是",
+    "maxlen": "",
+    "label": "Usage",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "usage_task",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Usage",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "usage_bill_time",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "usage_organize_event",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "status",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Status",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "opp_percent",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "opp_percent_not_set",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "opp_amount",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Lead amount",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "budget_amount",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Budget",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectstart",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date (Project)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectstartday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Project)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectstartmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Project)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectstartyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Project)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectend",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectendday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectendmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "projectendyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_event",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date (Event)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Event)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Event)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Event)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_event",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Location",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "opp_status",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Lead status",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventhour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date (Event)",
+    "options": 25,
+    "value": ""
+   },
+   {
+    "name": "date_start_eventmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 61,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventhour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 25,
+    "value": ""
+   },
+   {
+    "name": "date_end_eventmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 61,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "public",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Visibility",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "typeofcontact",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assign me as contact with the type",
+    "options": 2,
+    "value": ""
+   }
+  ]
+ },
+ "projet/list.php": {
+  "stem": "projet/list.php",
+  "card": false
+ },
+ "projet/tasks.php": {
+  "stem": "projet/tasks.php",
+  "card": false
+ },
+ "projet/tasks/list.php": {
+  "stem": "projet/tasks/list.php",
+  "card": false
+ },
+ "projet/tasks/time.php": {
+  "stem": "projet/tasks/time.php",
+  "card": false
+ },
+ "eventorganization/conferenceorbooth_card.php": {
+  "stem": "eventorganization/conferenceorbooth_card.php",
+  "card": true,
+  "createUrl": "eventorganization/conferenceorbooth_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Conference Or Booth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Conference Or Booth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datepday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datepmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datepyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datepsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep2",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep2day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep2month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep2year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datep2sec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_soc",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "fk_project",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "note",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_action",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 5,
+    "value": ""
+   },
+   {
+    "name": "datephour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 24,
+    "value": ""
+   },
+   {
+    "name": "datepmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 60,
+    "value": ""
+   },
+   {
+    "name": "datep2hour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 24,
+    "value": ""
+   },
+   {
+    "name": "datep2min",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 60,
+    "value": ""
+   },
+   {
+    "name": "status",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 7,
+    "value": ""
+   }
+  ]
+ },
+ "eventorganization/conferenceorbooth_list.php": {
+  "stem": "eventorganization/conferenceorbooth_list.php",
+  "card": false
+ },
+ "eventorganization/conferenceorboothattendee_list.php": {
+  "stem": "eventorganization/conferenceorboothattendee_list.php",
+  "card": false
+ },
+ "user/card.php": {
+  "stem": "user/card.php",
+  "card": true,
+  "createUrl": "user/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New user",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New user",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "entity",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New user",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lastname",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Last name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "firstname",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "First name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "login",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Login",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "employee",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Employee",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datestartvalidity",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Access validity date range",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datestartvalidityday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Access validity date range",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datestartvaliditymonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Access validity date range",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "datestartvalidityyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Access validity date range",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateendvalidity",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateendvalidityday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateendvaliditymonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateendvalidityyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "password",
+    "type": "text",
+    "required": "是",
+    "maxlen": "128",
+    "label": "Password",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "forcepasswordchange",
+    "type": "checkbox",
+    "required": "是",
+    "maxlen": "",
+    "label": "Password",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "api_key",
+    "type": "text",
+    "required": "是",
+    "maxlen": "128",
+    "label": "Token for API",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "office_phone",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Bus. phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "user_mobile",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mobile",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "office_fax",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Fax",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "500px",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dailymotion",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "diaspora",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "discord",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "facebook",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "flickr",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "gifycat",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "giphy",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "github",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "instagram",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Facebook",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "linkedin",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "LinkedIn",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "mastodon",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "meetup",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "periscope",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "pinterest",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "pixelfed",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "quora",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "reddit",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "slack",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "snapchat",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "skype",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "tripadvisor",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "tumblr",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "twitch",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Mastodon",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "twitter",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "vero",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "viadeo",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "viber",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "vimeo",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "X-Twitter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "whatsapp",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Whatsapp",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "wikipedia",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Whatsapp",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "xing",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Whatsapp",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "youtube",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Youtube",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "color",
+    "type": "text",
+    "required": "否",
+    "maxlen": "7",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "usercats_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "job",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Job position",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "thm",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Job position",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "tjm",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "€",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "salary",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Salary",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "weeklyhours",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Hours worked (per week)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemployment",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Employment date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Employment date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Employment date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Employment date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentend",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentendday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentendmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateemploymentendyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateofbirth",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateofbirthday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateofbirthmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "dateofbirthyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "admin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Login",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "gender",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Gender",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_user",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Supervisor",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_user_expense_validator",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_user_holiday_validator",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country",
+    "options": 244,
+    "value": ""
+   },
+   {
+    "name": "state_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "State/Province",
+    "options": 1064,
+    "value": ""
+   },
+   {
+    "name": "usercats[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "signature",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Signature",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "user/list.php": {
+  "stem": "user/list.php",
+  "card": false
+ },
+ "hrm/skill_list.php": {
+  "stem": "hrm/skill_list.php",
+  "card": false
+ },
+ "hrm/job_list.php": {
+  "stem": "hrm/job_list.php",
+  "card": false
+ },
+ "hrm/position_list.php": {
+  "stem": "hrm/position_list.php",
+  "card": false
+ },
+ "hrm/evaluation_list.php": {
+  "stem": "hrm/evaluation_list.php",
+  "card": false
+ },
+ "hrm/compare.php": {
+  "stem": "hrm/compare.php",
+  "card": false
+ },
+ "holiday/card.php": {
+  "stem": "holiday/card.php",
+  "card": true,
+  "createUrl": "holiday/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debut_",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debut_day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debut_month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debut_year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_fin_",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_fin_day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_fin_month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_fin_year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fuserid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "User",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Type",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "starthalfday",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "endhalfday",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "valideur",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Will be approved by",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "holiday/card_group.php": {
+  "stem": "holiday/card_group.php",
+  "card": false
+ },
+ "holiday/list.php": {
+  "stem": "holiday/list.php",
+  "card": false
+ },
+ "holiday/define_holiday.php": {
+  "stem": "holiday/define_holiday.php",
+  "card": false
+ },
+ "holiday/month_report.php": {
+  "stem": "holiday/month_report.php",
+  "card": false
+ },
+ "holiday/view_log.php": {
+  "stem": "holiday/view_log.php",
+  "card": false
+ },
+ "expensereport/card.php": {
+  "stem": "expensereport/card.php",
+  "card": true,
+  "createUrl": "expensereport/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New expense report",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New expense report",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debut",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debutday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debutmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_debutyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Start date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_fin",
+    "type": "text",
+    "required": "是",
+    "maxlen": "11",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_finday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_finmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_finyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "End date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_user_author",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "User",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_user_validator",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Will be approved by",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "note_public",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (public)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "note_private",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Note (internal)",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "expensereport/list.php": {
+  "stem": "expensereport/list.php",
+  "card": false
+ },
+ "expensereport/payment/list.php": {
+  "stem": "expensereport/payment/list.php",
+  "card": false
+ },
+ "recruitment/recruitmentjobposition_card.php": {
+  "stem": "recruitment/recruitmentjobposition_card.php",
+  "card": true,
+  "createUrl": "recruitment/recruitmentjobposition_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New job positions",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New job positions",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "255",
+    "label": "Label of job position",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "qty",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Expected nb of employees",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email_recruiter",
+    "type": "text",
+    "required": "否",
+    "maxlen": "255",
+    "label": "Email recruiter",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_planned",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Expected date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_plannedday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Expected date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_plannedmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Expected date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_plannedyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Expected date",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remuneration_suggested",
+    "type": "text",
+    "required": "否",
+    "maxlen": "255",
+    "label": "Salary",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_user_recruiter",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Responsible of recruitment",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_user_supervisor",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Future manager",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "fk_establishment",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Establishment",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_soc",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Work place",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "recruitment/recruitmentjobposition_list.php": {
+  "stem": "recruitment/recruitmentjobposition_list.php",
+  "card": false
+ },
+ "recruitment/recruitmentcandidature_card.php": {
+  "stem": "recruitment/recruitmentcandidature_card.php",
+  "card": true,
+  "createUrl": "recruitment/recruitmentcandidature_card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New application",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "backtopage",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New application",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "lastname",
+    "type": "text",
+    "required": "否",
+    "maxlen": "128",
+    "label": "Last name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "firstname",
+    "type": "text",
+    "required": "否",
+    "maxlen": "128",
+    "label": "First name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_birth",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_birthday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_birthmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "date_birthyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Date of birth",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remuneration_requested",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Requested salary",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "remuneration_proposed",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Proposed salary",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_recruitmentjobposition",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Job",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_user",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Employee",
+    "options": 4,
+    "value": ""
+   }
+  ]
+ },
+ "recruitment/recruitmentcandidature_list.php": {
+  "stem": "recruitment/recruitmentcandidature_list.php",
+  "card": false
+ },
+ "ecm/index.php": {
+  "stem": "ecm/index.php",
+  "card": false
+ },
+ "ecm/index_auto.php": {
+  "stem": "ecm/index_auto.php",
+  "card": false
+ },
+ "comm/action/card.php": {
+  "stem": "comm/action/card.php",
+  "card": true,
+  "createUrl": "comm/action/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "donotclearsession",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "page_y",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "actioncode",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Title",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fullday",
+    "type": "checkbox",
+    "required": "是",
+    "maxlen": "",
+    "label": "Title",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ap",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "Event on all day(s)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "apday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Event on all day(s)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "apmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Event on all day(s)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "apyear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Event on all day(s)",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "apsec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "p2",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "p2day",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "p2month",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "p2year",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "p2sec",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "recurid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "limit",
+    "type": "text",
+    "required": "否",
+    "maxlen": "11",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "limitday",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "limitmonth",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "limityear",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "location",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Location",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "transparency",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assigned to",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "removedassigned",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assigned to",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "removedassignedresource",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Resource",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "percentage",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "aphour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Event on all day(s)",
+    "options": 25,
+    "value": ""
+   },
+   {
+    "name": "apmin",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 61,
+    "value": ""
+   },
+   {
+    "name": "p2hour",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 25,
+    "value": ""
+   },
+   {
+    "name": "p2min",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 61,
+    "value": ""
+   },
+   {
+    "name": "recurrulefreq",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "assignedtouser",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "assignedtoresource",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Resource",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "complete",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Status / Progress",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Related company",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "socpeopleassigned[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Related contact",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "taskid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Task",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "note",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "comm/action/list.php": {
+  "stem": "comm/action/list.php",
+  "card": false
+ },
+ "comm/action/index.php": {
+  "stem": "comm/action/index.php",
+  "card": false
+ },
+ "comm/action/rapport/index.php": {
+  "stem": "comm/action/rapport/index.php",
+  "card": false
+ },
+ "resource/card.php": {
+  "stem": "resource/card.php",
+  "card": true,
+  "createUrl": "resource/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Create a resource",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Resource name",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "zipcode",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "town",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "phone",
+    "type": "tel",
+    "required": "否",
+    "maxlen": "",
+    "label": "Phone",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "email",
+    "type": "email",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "max_users",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "Email",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "url",
+    "type": "url",
+    "required": "否",
+    "maxlen": "",
+    "label": "URL",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "URL",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "URL",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "fk_code_type_resource",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Resource type",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "description",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Description",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "address",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "Address",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "country_id",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Country of origin",
+    "options": 244,
+    "value": ""
+   }
+  ]
+ },
+ "resource/list.php": {
+  "stem": "resource/list.php",
+  "card": false
+ },
+ "ticket/card.php": {
+  "stem": "ticket/card.php",
+  "card": true,
+  "createUrl": "ticket/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Ticket",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "trackid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Ticket",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "origin",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Ticket",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "originid",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Ticket",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fk_user_create",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "New Ticket",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ref",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Ref.",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "subject",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Subject",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories_multiselect",
+    "type": "hidden",
+    "required": "是",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "removedfile",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Linked files and documents",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "MAX_FILE_SIZE",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "Linked files and documents",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "addedfile",
+    "type": "file",
+    "required": "否",
+    "maxlen": "",
+    "label": "Linked files and documents",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "addfile",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "Linked files and documents",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "notify_tiers_at_create",
+    "type": "checkbox",
+    "required": "否",
+    "maxlen": "",
+    "label": "Notify third party at creation",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "save",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "page_y",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "type_code",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Request type",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "category_code",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Ticket group",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "severity_code",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Severity",
+    "options": 5,
+    "value": ""
+   },
+   {
+    "name": "message",
+    "type": "textarea",
+    "required": "是",
+    "maxlen": "",
+    "label": "Message",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "categories[]",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Tags/categories",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "socid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Third party",
+    "options": 6,
+    "value": ""
+   },
+   {
+    "name": "contactid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Contact/Address",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "type",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 2,
+    "value": ""
+   },
+   {
+    "name": "fk_user_assign",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Assigned to",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   }
+  ]
+ },
+ "ticket/list.php": {
+  "stem": "ticket/list.php",
+  "card": false
+ },
+ "knowledgemanagement/knowledgerecord_card.php": {
+  "stem": "knowledgemanagement/knowledgerecord_card.php",
+  "card": true
+ },
+ "knowledgemanagement/knowledgerecord_list.php": {
+  "stem": "knowledgemanagement/knowledgerecord_list.php",
+  "card": false
+ },
+ "comm/mailing/card.php": {
+  "stem": "comm/mailing/card.php",
+  "card": true,
+  "createUrl": "comm/mailing/card.php?action=create",
+  "fields": [
+   {
+    "name": "token",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "bookmark",
+    "type": "text",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "action",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Label",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "from",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "From",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "fromphone",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "From",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "errorsto",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Errors to",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "replyto",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Reply to",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "subject",
+    "type": "text",
+    "required": "是",
+    "maxlen": "",
+    "label": "Email subject",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "blogpost-select_multiselect",
+    "type": "hidden",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "submit",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "add",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "cancel",
+    "type": "submit",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "searchselectcombo",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 1,
+    "value": ""
+   },
+   {
+    "name": "projectid",
+    "type": "select",
+    "required": "是",
+    "maxlen": "",
+    "label": "Project",
+    "options": 8,
+    "value": ""
+   },
+   {
+    "name": "blogpost-select[]",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "product-select",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 3,
+    "value": ""
+   },
+   {
+    "name": "instruction",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   },
+   {
+    "name": "ai_translationbodyemail_select",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 120,
+    "value": ""
+   },
+   {
+    "name": "ai_summarizebodyemail_select",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 9,
+    "value": ""
+   },
+   {
+    "name": "ai_rephraserbodyemail_select",
+    "type": "select",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 4,
+    "value": ""
+   },
+   {
+    "name": "bodyemail",
+    "type": "textarea",
+    "required": "否",
+    "maxlen": "",
+    "label": "",
+    "options": 0,
+    "value": ""
+   }
+  ]
+ },
+ "comm/mailing/list.php": {
+  "stem": "comm/mailing/list.php",
+  "card": false
+ },
+ "imports/import.php": {
+  "stem": "imports/import.php",
+  "card": false
+ },
+ "exports/export.php": {
+  "stem": "exports/export.php",
+  "card": false
+ },
+ "opensurvey/wizard/index.php": {
+  "stem": "opensurvey/wizard/index.php",
+  "card": false
+ },
+ "opensurvey/list.php": {
+  "stem": "opensurvey/list.php",
+  "card": false
+ },
+ "website/index.php": {
+  "stem": "website/index.php",
+  "card": false
+ },
+ "bookmarks/list.php": {
+  "stem": "bookmarks/list.php",
+  "card": false
+ },
+ "bookmarks/card.php": {
+  "stem": "bookmarks/card.php",
+  "card": true
+ },
+ "takepos/index.php": {
+  "stem": "takepos/index.php",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 Terminal 选择)": {
+  "stem": "takepos/index.php (页内按钮 Terminal 选择)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 货币)": {
+  "stem": "takepos/index.php (页内按钮 货币)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 数量)": {
+  "stem": "takepos/index.php (页内按钮 数量)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 价格)": {
+  "stem": "takepos/index.php (页内按钮 价格)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 Line disc.)": {
+  "stem": "takepos/index.php (页内按钮 Line disc.)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 Invoice disc.)": {
+  "stem": "takepos/index.php (页内按钮 Invoice disc.)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 删除行)": {
+  "stem": "takepos/index.php (页内按钮 删除行)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 新建)": {
+  "stem": "takepos/index.php (页内按钮 新建)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 历史)": {
+  "stem": "takepos/index.php (页内按钮 历史)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 产品附加文本)": {
+  "stem": "takepos/index.php (页内按钮 产品附加文本)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 Split sale)": {
+  "stem": "takepos/index.php (页内按钮 Split sale)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 付款)": {
+  "stem": "takepos/index.php (页内按钮 付款)",
+  "card": false
+ },
+ "takepos/index.php (页内按钮 打印服务工单)": {
+  "stem": "takepos/index.php (页内按钮 打印服务工单)",
+  "card": false
+ }
+}

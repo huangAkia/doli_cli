@@ -1,0 +1,26 @@
+{
+  "name": "doli-cli",
+  "version": "1.0.0",
+  "description": "用一句话驱动 Dolibarr:REST + UI 双通道,纯 Node fetch,不依赖浏览器",
+  "type": "module",
+  "bin": {
+    "doli": "./doli.mjs"
+  },
+  "scripts": {
+    "doli": "node doli.mjs",
+    "selftest": "node selftest.mjs",
+    "regen": "node update-coverage.mjs && node gen-action-map.mjs && node gen-rest-specs.mjs"
+  },
+  "keywords": [
+    "dolibarr",
+    "erp",
+    "cli",
+    "rest",
+    "automation"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "license": "MIT",
+  "private": false
+}

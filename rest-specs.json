@@ -1,0 +1,9172 @@
+{
+ "B0002": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierProposals"
+  ],
+  "coll": "supplierProposals",
+  "stateAction": null,
+  "fields": [
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "liv_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "交付日期"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "shipping_method_id",
+    "enum",
+    "否",
+    "4 个可选项",
+    "运输方式"
+   ],
+   [
+    "model",
+    "enum",
+    "否",
+    "2 个可选项",
+    "默认单据模板"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ]
+  ]
+ },
+ "B0011": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierOrders"
+  ],
+  "coll": "supplierOrders",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建采购订单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建采购订单"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "liv_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "计划交付日期"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "B0012": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierOrders/{id}/validate",
+   "/api/index.php/supplierOrders/{id}/approve"
+  ],
+  "coll": "supplierOrders",
+  "stateAction": "validate",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "B0016": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "—",
+    "类型"
+   ],
+   [
+    "ref_supplier",
+    "varchar",
+    "是",
+    "—",
+    "—"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "发票日期"
+   ],
+   [
+    "ech",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "付款到期日"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "fk_account",
+    "enum",
+    "否",
+    "2 个可选项",
+    "银行账户"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "B0021": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/receptions"
+  ],
+  "coll": "receptions",
+  "stateAction": null,
+  "fields": [
+   [
+    "（必填业务字段）",
+    "—",
+    "是",
+    "见 Dolibarr API 文档",
+    "创建对象需要的字段"
+   ]
+  ]
+ },
+ "B0022": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/receptions/{id}/validate"
+  ],
+  "coll": "receptions",
+  "stateAction": "validate",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "B0023": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/receptions/{id}/close"
+  ],
+  "coll": "receptions",
+  "stateAction": "close",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "B0031": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "—",
+    "类型"
+   ],
+   [
+    "ref_supplier",
+    "varchar",
+    "是",
+    "—",
+    "—"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "发票日期"
+   ],
+   [
+    "ech",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "付款到期日"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "fk_account",
+    "enum",
+    "否",
+    "2 个可选项",
+    "银行账户"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "B0032": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices/{id}/validate"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": "validate",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "B0034": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices/{id}/payments"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应发票",
+    "关联哪张发票"
+   ],
+   [
+    "amount",
+    "number(10,2)",
+    "是",
+    "> 0 且 <= 发票未付金额",
+    "本次付款金额"
+   ],
+   [
+    "date_payment",
+    "date",
+    "是",
+    "不晚于今天",
+    "付款日期"
+   ],
+   [
+    "payment_mode",
+    "varchar(20)",
+    "是",
+    "枚举：现金 / 转账 / 支票 / 信用卡",
+    "付款方式"
+   ],
+   [
+    "payment_num",
+    "varchar(30)",
+    "否",
+    "—",
+    "支票/凭证号"
+   ],
+   [
+    "fk_account",
+    "int",
+    "否",
+    "必须存在有效银行账户",
+    "落到哪个银行账户"
+   ],
+   [
+    "comment",
+    "text",
+    "否",
+    "—",
+    "备注"
+   ]
+  ]
+ },
+ "B0041": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices/{id}/payments"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应发票",
+    "关联哪张发票"
+   ],
+   [
+    "amount",
+    "number(10,2)",
+    "是",
+    "> 0 且 <= 发票未付金额",
+    "本次付款金额"
+   ],
+   [
+    "date_payment",
+    "date",
+    "是",
+    "不晚于今天",
+    "付款日期"
+   ],
+   [
+    "payment_mode",
+    "varchar(20)",
+    "是",
+    "枚举：现金 / 转账 / 支票 / 信用卡",
+    "付款方式"
+   ],
+   [
+    "payment_num",
+    "varchar(30)",
+    "否",
+    "—",
+    "支票/凭证号"
+   ],
+   [
+    "fk_account",
+    "int",
+    "否",
+    "必须存在有效银行账户",
+    "落到哪个银行账户"
+   ],
+   [
+    "comment",
+    "text",
+    "否",
+    "—",
+    "备注"
+   ]
+  ]
+ },
+ "A0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "name",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "合作方名称"
+   ],
+   [
+    "name_alias",
+    "varchar",
+    "是",
+    "—",
+    "合作方名称"
+   ],
+   [
+    "prospect",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "customer",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "supplier",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "customer_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "客户编码"
+   ],
+   [
+    "supplier_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "供应商编码"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "idprof1",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "统一社会信用代码"
+   ],
+   [
+    "idprof2",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "专业编号 2"
+   ],
+   [
+    "assujtva_value",
+    "boolean",
+    "否",
+    "勾选=是",
+    "是否作为增值税纳税主体"
+   ],
+   [
+    "tva_intra",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "增值税号"
+   ],
+   [
+    "euid",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "EUID 外部标识"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "公司成立日期"
+   ],
+   [
+    "capital",
+    "varchar",
+    "否",
+    "—",
+    "注册资本"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "typent_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "合作方类型"
+   ],
+   [
+    "effectif_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "员工人数"
+   ],
+   [
+    "forme_juridique_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "企业类型"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "2 个可选项",
+    "币种"
+   ],
+   [
+    "parent_company_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "母公司"
+   ]
+  ]
+ },
+ "A0004": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "name",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "合作方名称"
+   ],
+   [
+    "name_alias",
+    "varchar",
+    "是",
+    "—",
+    "合作方名称"
+   ],
+   [
+    "prospect",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "customer",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "supplier",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "customer_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "客户编码"
+   ],
+   [
+    "supplier_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "供应商编码"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "idprof1",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "统一社会信用代码"
+   ],
+   [
+    "idprof2",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "专业编号 2"
+   ],
+   [
+    "assujtva_value",
+    "boolean",
+    "否",
+    "勾选=是",
+    "是否作为增值税纳税主体"
+   ],
+   [
+    "tva_intra",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "增值税号"
+   ],
+   [
+    "euid",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "EUID 外部标识"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "公司成立日期"
+   ],
+   [
+    "capital",
+    "varchar",
+    "否",
+    "—",
+    "注册资本"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "typent_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "合作方类型"
+   ],
+   [
+    "effectif_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "员工人数"
+   ],
+   [
+    "forme_juridique_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "企业类型"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "2 个可选项",
+    "币种"
+   ],
+   [
+    "parent_company_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "母公司"
+   ]
+  ]
+ },
+ "A0006": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "name",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "合作方名称"
+   ],
+   [
+    "name_alias",
+    "varchar",
+    "是",
+    "—",
+    "合作方名称"
+   ],
+   [
+    "prospect",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "customer",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "supplier",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "customer_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "客户编码"
+   ],
+   [
+    "supplier_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "供应商编码"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "idprof1",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "统一社会信用代码"
+   ],
+   [
+    "idprof2",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "专业编号 2"
+   ],
+   [
+    "assujtva_value",
+    "boolean",
+    "否",
+    "勾选=是",
+    "是否作为增值税纳税主体"
+   ],
+   [
+    "tva_intra",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "增值税号"
+   ],
+   [
+    "euid",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "EUID 外部标识"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "公司成立日期"
+   ],
+   [
+    "capital",
+    "varchar",
+    "否",
+    "—",
+    "注册资本"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "typent_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "合作方类型"
+   ],
+   [
+    "effectif_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "员工人数"
+   ],
+   [
+    "forme_juridique_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "企业类型"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "2 个可选项",
+    "币种"
+   ],
+   [
+    "parent_company_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "母公司"
+   ]
+  ]
+ },
+ "A0008": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "name",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "合作方名称"
+   ],
+   [
+    "name_alias",
+    "varchar",
+    "是",
+    "—",
+    "合作方名称"
+   ],
+   [
+    "prospect",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "customer",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "supplier",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "customer_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "客户编码"
+   ],
+   [
+    "supplier_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "供应商编码"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "idprof1",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "统一社会信用代码"
+   ],
+   [
+    "idprof2",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "专业编号 2"
+   ],
+   [
+    "assujtva_value",
+    "boolean",
+    "否",
+    "勾选=是",
+    "是否作为增值税纳税主体"
+   ],
+   [
+    "tva_intra",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "增值税号"
+   ],
+   [
+    "euid",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "EUID 外部标识"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "公司成立日期"
+   ],
+   [
+    "capital",
+    "varchar",
+    "否",
+    "—",
+    "注册资本"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "typent_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "合作方类型"
+   ],
+   [
+    "effectif_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "员工人数"
+   ],
+   [
+    "forme_juridique_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "企业类型"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "2 个可选项",
+    "币种"
+   ],
+   [
+    "parent_company_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "母公司"
+   ]
+  ]
+ },
+ "A0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0003": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0005": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0007": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/thirdparties"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0017": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/thirdparties/{id}"
+  ],
+  "coll": "thirdparties",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "name",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "合作方名称"
+   ],
+   [
+    "name_alias",
+    "varchar",
+    "是",
+    "—",
+    "合作方名称"
+   ],
+   [
+    "prospect",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "customer",
+    "boolean",
+    "否",
+    "勾选=是",
+    "合作方名称"
+   ],
+   [
+    "supplier",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "customer_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "客户编码"
+   ],
+   [
+    "supplier_code",
+    "varchar",
+    "否",
+    "最长 24 字符",
+    "供应商编码"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "idprof1",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "统一社会信用代码"
+   ],
+   [
+    "idprof2",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "专业编号 2"
+   ],
+   [
+    "assujtva_value",
+    "boolean",
+    "否",
+    "勾选=是",
+    "是否作为增值税纳税主体"
+   ],
+   [
+    "tva_intra",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "增值税号"
+   ],
+   [
+    "euid",
+    "varchar",
+    "否",
+    "最长 20 字符",
+    "EUID 外部标识"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "公司成立日期"
+   ],
+   [
+    "capital",
+    "varchar",
+    "否",
+    "—",
+    "注册资本"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "typent_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "合作方类型"
+   ],
+   [
+    "effectif_id",
+    "enum",
+    "否",
+    "7 个可选项",
+    "员工人数"
+   ],
+   [
+    "forme_juridique_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "企业类型"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "2 个可选项",
+    "币种"
+   ],
+   [
+    "parent_company_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "母公司"
+   ]
+  ]
+ },
+ "A0009": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "lastname",
+    "varchar",
+    "是",
+    "最长 80 字符",
+    "姓 / 名称"
+   ],
+   [
+    "firstname",
+    "varchar",
+    "是",
+    "最长 80 字符",
+    "名"
+   ],
+   [
+    "poste",
+    "varchar",
+    "否",
+    "最长 255 字符",
+    "职位"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "birthday",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "出生日期"
+   ],
+   [
+    "birthday_alert",
+    "boolean",
+    "否",
+    "勾选=是",
+    "预警阈值"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "phone_pro_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "商务电话"
+   ],
+   [
+    "phone_perso_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "私人电话"
+   ],
+   [
+    "phone_mobile_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "手机"
+   ],
+   [
+    "fax_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "传真"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "priv",
+    "enum",
+    "否",
+    "2 个可选项",
+    "可见性"
+   ],
+   [
+    "contcats[]",
+    "enum",
+    "否",
+    "—",
+    "标签/分类"
+   ]
+  ]
+ },
+ "A0010": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0011": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0012": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0013": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "A0014": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "C0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/proposals"
+  ],
+  "coll": "proposals",
+  "stateAction": null,
+  "fields": [
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "duree_validite",
+    "varchar",
+    "是",
+    "—",
+    "有效期时长"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "date_livraison",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "交付日期"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "客户"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "是",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "demand_reason_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "来源"
+   ],
+   [
+    "shipping_method_id",
+    "enum",
+    "否",
+    "4 个可选项",
+    "运输方式"
+   ],
+   [
+    "availability_id",
+    "enum",
+    "否",
+    "18 个可选项",
+    "交付延迟（接单后）"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "model",
+    "enum",
+    "否",
+    "1 个可选项",
+    "默认单据模板"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "C0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/proposals"
+  ],
+  "coll": "proposals",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "C0012": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/proposals/{id}/validate"
+  ],
+  "coll": "proposals",
+  "stateAction": "validate",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "C0014": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/proposals/{id}"
+  ],
+  "coll": "proposals",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "C0003": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/orders"
+  ],
+  "coll": "orders",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建订单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建订单"
+   ],
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "liv_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "计划交付日期"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "客户"
+   ],
+   [
+    "liv_hour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "计划交付日期"
+   ],
+   [
+    "liv_min",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "availability_id",
+    "enum",
+    "否",
+    "18 个可选项",
+    "交付延迟"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "shipping_method_id",
+    "enum",
+    "否",
+    "4 个可选项",
+    "运输方式"
+   ],
+   [
+    "demand_reason_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "来源"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "model",
+    "enum",
+    "否",
+    "1 个可选项",
+    "默认单据模板"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "C0004": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/orders"
+  ],
+  "coll": "orders",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "C0005": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/orders"
+  ],
+  "coll": "orders",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "C0020": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/orders/{id}"
+  ],
+  "coll": "orders",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "D0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/products"
+  ],
+  "coll": "products",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "产品参考号"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "最长 255 字符",
+    "标签/名称"
+   ],
+   [
+    "barcode",
+    "varchar",
+    "是",
+    "—",
+    "条码值"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "公开 URL"
+   ],
+   [
+    "seuil_stock_alerte",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "desiredstock",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "weight",
+    "varchar",
+    "否",
+    "—",
+    "重量"
+   ],
+   [
+    "size",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizewidth",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizeheight",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface",
+    "varchar",
+    "否",
+    "—",
+    "面积"
+   ],
+   [
+    "volume",
+    "varchar",
+    "否",
+    "—",
+    "体积"
+   ],
+   [
+    "customcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "price",
+    "varchar",
+    "否",
+    "—",
+    "销售价"
+   ],
+   [
+    "price_min",
+    "varchar",
+    "否",
+    "—",
+    "最低售价"
+   ],
+   [
+    "accountancy_code_sell",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售）"
+   ],
+   [
+    "accountancy_code_sell_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售导出）"
+   ],
+   [
+    "accountancy_code_buy",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购）"
+   ],
+   [
+    "accountancy_code_buy_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购导入）"
+   ],
+   [
+    "statut",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（销售）"
+   ],
+   [
+    "statut_buy",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（采购）"
+   ],
+   [
+    "status_batch",
+    "enum",
+    "否",
+    "3 个可选项",
+    "使用批次/序列号"
+   ],
+   [
+    "sell_or_eat_by_mandatory",
+    "enum",
+    "否",
+    "4 个可选项",
+    "到期日必填"
+   ],
+   [
+    "fk_barcode_type",
+    "enum",
+    "否",
+    "1 个可选项",
+    "条码类型"
+   ],
+   [
+    "desc",
+    "text",
+    "是",
+    "—",
+    "描述"
+   ],
+   [
+    "fk_default_warehouse",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "finished",
+    "enum",
+    "否",
+    "3 个可选项",
+    "—"
+   ],
+   [
+    "weight_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "重量"
+   ],
+   [
+    "size_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "面积"
+   ],
+   [
+    "volume_units",
+    "enum",
+    "否",
+    "9 个可选项",
+    "体积"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "原产国"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1064 个可选项",
+    "原产省/州"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "备注（不显示在发票/报价上）"
+   ],
+   [
+    "price_base_type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "销售价"
+   ],
+   [
+    "tva_tx",
+    "enum",
+    "否",
+    "4 个可选项",
+    "税率"
+   ]
+  ]
+ },
+ "D0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/products"
+  ],
+  "coll": "products",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "D0020": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/products/{id}"
+  ],
+  "coll": "products",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "产品参考号"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "最长 255 字符",
+    "标签/名称"
+   ],
+   [
+    "barcode",
+    "varchar",
+    "是",
+    "—",
+    "条码值"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "公开 URL"
+   ],
+   [
+    "seuil_stock_alerte",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "desiredstock",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "weight",
+    "varchar",
+    "否",
+    "—",
+    "重量"
+   ],
+   [
+    "size",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizewidth",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizeheight",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface",
+    "varchar",
+    "否",
+    "—",
+    "面积"
+   ],
+   [
+    "volume",
+    "varchar",
+    "否",
+    "—",
+    "体积"
+   ],
+   [
+    "customcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "price",
+    "varchar",
+    "否",
+    "—",
+    "销售价"
+   ],
+   [
+    "price_min",
+    "varchar",
+    "否",
+    "—",
+    "最低售价"
+   ],
+   [
+    "accountancy_code_sell",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售）"
+   ],
+   [
+    "accountancy_code_sell_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售导出）"
+   ],
+   [
+    "accountancy_code_buy",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购）"
+   ],
+   [
+    "accountancy_code_buy_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购导入）"
+   ],
+   [
+    "statut",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（销售）"
+   ],
+   [
+    "statut_buy",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（采购）"
+   ],
+   [
+    "status_batch",
+    "enum",
+    "否",
+    "3 个可选项",
+    "使用批次/序列号"
+   ],
+   [
+    "sell_or_eat_by_mandatory",
+    "enum",
+    "否",
+    "4 个可选项",
+    "到期日必填"
+   ],
+   [
+    "fk_barcode_type",
+    "enum",
+    "否",
+    "1 个可选项",
+    "条码类型"
+   ],
+   [
+    "desc",
+    "text",
+    "是",
+    "—",
+    "描述"
+   ],
+   [
+    "fk_default_warehouse",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "finished",
+    "enum",
+    "否",
+    "3 个可选项",
+    "—"
+   ],
+   [
+    "weight_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "重量"
+   ],
+   [
+    "size_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "面积"
+   ],
+   [
+    "volume_units",
+    "enum",
+    "否",
+    "9 个可选项",
+    "体积"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "原产国"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1064 个可选项",
+    "原产省/州"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "备注（不显示在发票/报价上）"
+   ],
+   [
+    "price_base_type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "销售价"
+   ],
+   [
+    "tva_tx",
+    "enum",
+    "否",
+    "4 个可选项",
+    "税率"
+   ]
+  ]
+ },
+ "D0007": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/products"
+  ],
+  "coll": "products",
+  "stateAction": null,
+  "fields": [
+   [
+    "type",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "产品参考号"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "最长 255 字符",
+    "标签/名称"
+   ],
+   [
+    "barcode",
+    "varchar",
+    "是",
+    "—",
+    "条码值"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "公开 URL"
+   ],
+   [
+    "seuil_stock_alerte",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "desiredstock",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "weight",
+    "varchar",
+    "否",
+    "—",
+    "重量"
+   ],
+   [
+    "size",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizewidth",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "sizeheight",
+    "varchar",
+    "否",
+    "—",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface",
+    "varchar",
+    "否",
+    "—",
+    "面积"
+   ],
+   [
+    "volume",
+    "varchar",
+    "否",
+    "—",
+    "体积"
+   ],
+   [
+    "customcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "price",
+    "varchar",
+    "否",
+    "—",
+    "销售价"
+   ],
+   [
+    "price_min",
+    "varchar",
+    "否",
+    "—",
+    "最低售价"
+   ],
+   [
+    "accountancy_code_sell",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售）"
+   ],
+   [
+    "accountancy_code_sell_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（销售导出）"
+   ],
+   [
+    "accountancy_code_buy",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购）"
+   ],
+   [
+    "accountancy_code_buy_export",
+    "varchar",
+    "否",
+    "—",
+    "会计科目（采购导入）"
+   ],
+   [
+    "statut",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（销售）"
+   ],
+   [
+    "statut_buy",
+    "enum",
+    "是",
+    "2 个可选项",
+    "状态（采购）"
+   ],
+   [
+    "status_batch",
+    "enum",
+    "否",
+    "3 个可选项",
+    "使用批次/序列号"
+   ],
+   [
+    "sell_or_eat_by_mandatory",
+    "enum",
+    "否",
+    "4 个可选项",
+    "到期日必填"
+   ],
+   [
+    "fk_barcode_type",
+    "enum",
+    "否",
+    "1 个可选项",
+    "条码类型"
+   ],
+   [
+    "desc",
+    "text",
+    "是",
+    "—",
+    "描述"
+   ],
+   [
+    "fk_default_warehouse",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "finished",
+    "enum",
+    "否",
+    "3 个可选项",
+    "—"
+   ],
+   [
+    "weight_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "重量"
+   ],
+   [
+    "size_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "长 × 宽 × 高"
+   ],
+   [
+    "surface_units",
+    "enum",
+    "否",
+    "6 个可选项",
+    "面积"
+   ],
+   [
+    "volume_units",
+    "enum",
+    "否",
+    "9 个可选项",
+    "体积"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "原产国"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1064 个可选项",
+    "原产省/州"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "备注（不显示在发票/报价上）"
+   ],
+   [
+    "price_base_type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "销售价"
+   ],
+   [
+    "tva_tx",
+    "enum",
+    "否",
+    "4 个可选项",
+    "税率"
+   ]
+  ]
+ },
+ "D0008": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/products"
+  ],
+  "coll": "products",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "D0010": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/warehouses"
+  ],
+  "coll": "warehouses",
+  "stateAction": null,
+  "fields": [
+   [
+    "libelle",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "lieu",
+    "varchar",
+    "是",
+    "—",
+    "位置简称"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "fk_parent",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "desc",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "statut",
+    "enum",
+    "否",
+    "2 个可选项",
+    "状态"
+   ]
+  ]
+ },
+ "D0011": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/warehouses"
+  ],
+  "coll": "warehouses",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "D0012": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/stockmovements"
+  ],
+  "coll": "stockmovements",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "D0022": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/warehouses/{id}"
+  ],
+  "coll": "warehouses",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "libelle",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "lieu",
+    "varchar",
+    "是",
+    "—",
+    "位置简称"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "电话"
+   ],
+   [
+    "fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "fk_parent",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "desc",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "statut",
+    "enum",
+    "否",
+    "2 个可选项",
+    "状态"
+   ]
+  ]
+ },
+ "D0023": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/warehouses/{id}"
+  ],
+  "coll": "warehouses",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "D0016": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/stockmovements"
+  ],
+  "coll": "stockmovements",
+  "stateAction": null,
+  "fields": [
+   [
+    "（必填业务字段）",
+    "—",
+    "是",
+    "见 Dolibarr API 文档",
+    "创建对象需要的字段"
+   ]
+  ]
+ },
+ "D0017": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/stockmovements"
+  ],
+  "coll": "stockmovements",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "E0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/invoices"
+  ],
+  "coll": "invoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "force_cond_reglement_id",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "force_mode_reglement_id",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "originentity",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "—",
+    "类型"
+   ],
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "发票日期"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "客户"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "是",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "fk_account",
+    "enum",
+    "否",
+    "2 个可选项",
+    "默认银行账户"
+   ],
+   [
+    "input_reason_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "来源"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "E0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/invoices"
+  ],
+  "coll": "invoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "E0019": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/invoices/{id}"
+  ],
+  "coll": "invoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "E0024": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/bankaccounts/{id}"
+  ],
+  "coll": "bankaccounts",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "最长 12 字符",
+    "编号 Ref."
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "—",
+    "银行/现金账户标签"
+   ],
+   [
+    "url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "solde",
+    "varchar",
+    "否",
+    "—",
+    "初始余额"
+   ],
+   [
+    "re",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "初始余额"
+   ],
+   [
+    "account_min_allowed",
+    "varchar",
+    "否",
+    "—",
+    "最低允许余额"
+   ],
+   [
+    "account_min_desired",
+    "varchar",
+    "否",
+    "—",
+    "最低期望余额"
+   ],
+   [
+    "bank",
+    "varchar",
+    "否",
+    "—",
+    "银行名称"
+   ],
+   [
+    "iban",
+    "varchar",
+    "否",
+    "最长 34 字符",
+    "IBAN 账号"
+   ],
+   [
+    "bic",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "BIC/SWIFT 代码"
+   ],
+   [
+    "number",
+    "varchar",
+    "否",
+    "—",
+    "账号"
+   ],
+   [
+    "proprio",
+    "varchar",
+    "否",
+    "—",
+    "账户持有人姓名"
+   ],
+   [
+    "owner_zip",
+    "varchar",
+    "否",
+    "—",
+    "账户持有人邮编"
+   ],
+   [
+    "owner_town",
+    "varchar",
+    "否",
+    "—",
+    "账户持有人城市"
+   ],
+   [
+    "account_number",
+    "varchar",
+    "否",
+    "—",
+    "会计科目"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "3 个可选项",
+    "账户类型"
+   ],
+   [
+    "account_currency_code",
+    "enum",
+    "是",
+    "134 个可选项",
+    "币种"
+   ],
+   [
+    "account_country_id",
+    "enum",
+    "是",
+    "244 个可选项",
+    "账户所在国家"
+   ],
+   [
+    "account_state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "account_address",
+    "text",
+    "否",
+    "—",
+    "银行地址"
+   ],
+   [
+    "account_comment",
+    "text",
+    "否",
+    "—",
+    "备注"
+   ],
+   [
+    "owner_address",
+    "text",
+    "否",
+    "—",
+    "账户持有人地址"
+   ],
+   [
+    "owner_country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "账户持有人国家"
+   ]
+  ]
+ },
+ "F0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "socid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "morphy",
+    "enum",
+    "是",
+    "—",
+    "会员性质"
+   ],
+   [
+    "societe",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "公司/机构"
+   ],
+   [
+    "lastname",
+    "varchar",
+    "否",
+    "最长 50 字符",
+    "姓"
+   ],
+   [
+    "firstname",
+    "varchar",
+    "否",
+    "最长 50 字符",
+    "名"
+   ],
+   [
+    "member_email",
+    "varchar",
+    "否",
+    "最长 255 字符",
+    "邮箱"
+   ],
+   [
+    "member_url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "商务电话"
+   ],
+   [
+    "phone_perso",
+    "varchar",
+    "否",
+    "—",
+    "私人电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "出生日期"
+   ],
+   [
+    "typeid",
+    "enum",
+    "是",
+    "1 个可选项",
+    "会员类型"
+   ],
+   [
+    "gender",
+    "enum",
+    "否",
+    "4 个可选项",
+    "性别"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "public",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ]
+  ]
+ },
+ "F0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0003": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0004": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0005": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0006": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0007": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0008": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0009": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "F0015": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/members/{id}"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "socid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "—"
+   ],
+   [
+    "morphy",
+    "enum",
+    "是",
+    "—",
+    "会员性质"
+   ],
+   [
+    "societe",
+    "varchar",
+    "否",
+    "最长 128 字符",
+    "公司/机构"
+   ],
+   [
+    "lastname",
+    "varchar",
+    "否",
+    "最长 50 字符",
+    "姓"
+   ],
+   [
+    "firstname",
+    "varchar",
+    "否",
+    "最长 50 字符",
+    "名"
+   ],
+   [
+    "member_email",
+    "varchar",
+    "否",
+    "最长 255 字符",
+    "邮箱"
+   ],
+   [
+    "member_url",
+    "varchar",
+    "否",
+    "—",
+    "网站"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "phone",
+    "varchar",
+    "否",
+    "—",
+    "商务电话"
+   ],
+   [
+    "phone_perso",
+    "varchar",
+    "否",
+    "—",
+    "私人电话"
+   ],
+   [
+    "phone_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "birth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "出生日期"
+   ],
+   [
+    "typeid",
+    "enum",
+    "是",
+    "1 个可选项",
+    "会员类型"
+   ],
+   [
+    "gender",
+    "enum",
+    "否",
+    "4 个可选项",
+    "性别"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "public",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ]
+  ]
+ },
+ "F0018": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/members/{id}"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "F0011": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/members"
+  ],
+  "coll": "members",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "G0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/boms"
+  ],
+  "coll": "boms",
+  "stateAction": null,
+  "fields": [
+   [
+    "label",
+    "varchar",
+    "是",
+    "最长 255 字符",
+    "标签/名称"
+   ],
+   [
+    "qty",
+    "varchar",
+    "是",
+    "—",
+    "数量"
+   ],
+   [
+    "durationhour",
+    "number",
+    "否",
+    "数值",
+    "描述"
+   ],
+   [
+    "durationmin",
+    "number",
+    "否",
+    "数值",
+    "描述"
+   ],
+   [
+    "bomtype",
+    "enum",
+    "否",
+    "3 个可选项",
+    "—"
+   ],
+   [
+    "fk_product",
+    "enum",
+    "是",
+    "3 个可选项",
+    "产品"
+   ],
+   [
+    "description",
+    "text",
+    "是",
+    "—",
+    "描述"
+   ],
+   [
+    "fk_warehouse",
+    "enum",
+    "否",
+    "2 个可选项",
+    "生产仓库"
+   ]
+  ]
+ },
+ "G0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/boms"
+  ],
+  "coll": "boms",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "G0007": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/boms/{id}"
+  ],
+  "coll": "boms",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "最长 255 字符",
+    "标签/名称"
+   ],
+   [
+    "qty",
+    "varchar",
+    "是",
+    "—",
+    "数量"
+   ],
+   [
+    "durationhour",
+    "number",
+    "否",
+    "数值",
+    "描述"
+   ],
+   [
+    "durationmin",
+    "number",
+    "否",
+    "数值",
+    "描述"
+   ],
+   [
+    "bomtype",
+    "enum",
+    "否",
+    "3 个可选项",
+    "—"
+   ],
+   [
+    "fk_product",
+    "enum",
+    "是",
+    "3 个可选项",
+    "产品"
+   ],
+   [
+    "description",
+    "text",
+    "是",
+    "—",
+    "描述"
+   ],
+   [
+    "fk_warehouse",
+    "enum",
+    "否",
+    "2 个可选项",
+    "生产仓库"
+   ]
+  ]
+ },
+ "G0009": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/boms/{id}"
+  ],
+  "coll": "boms",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "H0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "title",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "usage_opportunity",
+    "boolean",
+    "是",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_task",
+    "boolean",
+    "否",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_bill_time",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "usage_organize_event",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "opp_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "opp_amount",
+    "varchar",
+    "否",
+    "—",
+    "商机金额"
+   ],
+   [
+    "budget_amount",
+    "varchar",
+    "否",
+    "—",
+    "预算"
+   ],
+   [
+    "projectstart",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（项目）"
+   ],
+   [
+    "projectend",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "date_start_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（事件）"
+   ],
+   [
+    "date_end_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "location",
+    "varchar",
+    "否",
+    "—",
+    "位置"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "opp_status",
+    "enum",
+    "是",
+    "8 个可选项",
+    "商机状态"
+   ],
+   [
+    "date_start_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "日期（事件）"
+   ],
+   [
+    "date_start_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "description",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ],
+   [
+    "public",
+    "enum",
+    "否",
+    "2 个可选项",
+    "可见性"
+   ],
+   [
+    "typeofcontact",
+    "enum",
+    "否",
+    "2 个可选项",
+    "将本人设为该类型联系人"
+   ]
+  ]
+ },
+ "H0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "H0003": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "H0004": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "H0014": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/projects/{id}"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "title",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "usage_opportunity",
+    "boolean",
+    "是",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_task",
+    "boolean",
+    "否",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_bill_time",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "usage_organize_event",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "opp_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "opp_amount",
+    "varchar",
+    "否",
+    "—",
+    "商机金额"
+   ],
+   [
+    "budget_amount",
+    "varchar",
+    "否",
+    "—",
+    "预算"
+   ],
+   [
+    "projectstart",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（项目）"
+   ],
+   [
+    "projectend",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "date_start_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（事件）"
+   ],
+   [
+    "date_end_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "location",
+    "varchar",
+    "否",
+    "—",
+    "位置"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "opp_status",
+    "enum",
+    "是",
+    "8 个可选项",
+    "商机状态"
+   ],
+   [
+    "date_start_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "日期（事件）"
+   ],
+   [
+    "date_start_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "description",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ],
+   [
+    "public",
+    "enum",
+    "否",
+    "2 个可选项",
+    "可见性"
+   ],
+   [
+    "typeofcontact",
+    "enum",
+    "否",
+    "2 个可选项",
+    "将本人设为该类型联系人"
+   ]
+  ]
+ },
+ "H0015": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/projects/{id}/validate"
+  ],
+  "coll": "projects",
+  "stateAction": "validate",
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象，且处于允许该转换的状态",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "H0017": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierProposals"
+  ],
+  "coll": "supplierProposals",
+  "stateAction": null,
+  "fields": [
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "liv_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "交付日期"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "shipping_method_id",
+    "enum",
+    "否",
+    "4 个可选项",
+    "运输方式"
+   ],
+   [
+    "model",
+    "enum",
+    "否",
+    "2 个可选项",
+    "默认单据模板"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ]
+  ]
+ },
+ "H0018": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierOrders"
+  ],
+  "coll": "supplierOrders",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建采购订单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建采购订单"
+   ],
+   [
+    "cond_reglement_id_deposit_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "liv_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "计划交付日期"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "H0019": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/supplierInvoices"
+  ],
+  "coll": "supplierInvoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建供应商发票"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "—",
+    "类型"
+   ],
+   [
+    "ref_supplier",
+    "varchar",
+    "是",
+    "—",
+    "—"
+   ],
+   [
+    "label",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "re",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "发票日期"
+   ],
+   [
+    "ech",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "付款到期日"
+   ],
+   [
+    "location_incoterms",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "socid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "供应商"
+   ],
+   [
+    "cond_reglement_id",
+    "enum",
+    "否",
+    "14 个可选项",
+    "付款条件"
+   ],
+   [
+    "mode_reglement_id",
+    "enum",
+    "否",
+    "6 个可选项",
+    "付款方式"
+   ],
+   [
+    "fk_account",
+    "enum",
+    "否",
+    "2 个可选项",
+    "银行账户"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ],
+   [
+    "incoterm_id",
+    "enum",
+    "否",
+    "12 个可选项",
+    "国际贸易术语"
+   ],
+   [
+    "multicurrency_code",
+    "enum",
+    "否",
+    "1 个可选项",
+    "币种"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "H0020": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/tickets"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "fk_user_create",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "subject",
+    "varchar",
+    "是",
+    "—",
+    "主题"
+   ],
+   [
+    "addedfile",
+    "file",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "addfile",
+    "submit",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "notify_tiers_at_create",
+    "boolean",
+    "否",
+    "勾选=是",
+    "创建时通知第三方"
+   ],
+   [
+    "type_code",
+    "enum",
+    "是",
+    "6 个可选项",
+    "请求类型"
+   ],
+   [
+    "category_code",
+    "enum",
+    "是",
+    "2 个可选项",
+    "工单分组"
+   ],
+   [
+    "severity_code",
+    "enum",
+    "是",
+    "5 个可选项",
+    "严重程度"
+   ],
+   [
+    "message",
+    "text",
+    "是",
+    "—",
+    "消息"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "contactid",
+    "enum",
+    "否",
+    "1 个可选项",
+    "联系人/地址"
+   ],
+   [
+    "type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "fk_user_assign",
+    "enum",
+    "否",
+    "4 个可选项",
+    "负责人"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ]
+  ]
+ },
+ "H0021": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/contacts"
+  ],
+  "coll": "contacts",
+  "stateAction": null,
+  "fields": [
+   [
+    "lastname",
+    "varchar",
+    "是",
+    "最长 80 字符",
+    "姓 / 名称"
+   ],
+   [
+    "firstname",
+    "varchar",
+    "是",
+    "最长 80 字符",
+    "名"
+   ],
+   [
+    "poste",
+    "varchar",
+    "否",
+    "最长 255 字符",
+    "职位"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "最长 80 字符",
+    "YouTube"
+   ],
+   [
+    "birthday",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "出生日期"
+   ],
+   [
+    "birthday_alert",
+    "boolean",
+    "否",
+    "勾选=是",
+    "预警阈值"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1 个可选项",
+    "省/州"
+   ],
+   [
+    "phone_pro_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "商务电话"
+   ],
+   [
+    "phone_perso_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "私人电话"
+   ],
+   [
+    "phone_mobile_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "手机"
+   ],
+   [
+    "fax_code",
+    "enum",
+    "否",
+    "234 个可选项",
+    "传真"
+   ],
+   [
+    "no_email",
+    "enum",
+    "否",
+    "2 个可选项",
+    "拒绝群发邮件"
+   ],
+   [
+    "priv",
+    "enum",
+    "否",
+    "2 个可选项",
+    "可见性"
+   ],
+   [
+    "contcats[]",
+    "enum",
+    "否",
+    "—",
+    "标签/分类"
+   ]
+  ]
+ },
+ "H0022": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/expensereports"
+  ],
+  "coll": "expensereports",
+  "stateAction": null,
+  "fields": [
+   [
+    "date_debut",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "开始日期"
+   ],
+   [
+    "date_fin",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "结束日期"
+   ],
+   [
+    "fk_user_author",
+    "enum",
+    "是",
+    "1 个可选项",
+    "用户"
+   ],
+   [
+    "fk_user_validator",
+    "enum",
+    "否",
+    "2 个可选项",
+    "审批人"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "H0023": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/donations"
+  ],
+  "coll": "donations",
+  "stateAction": null,
+  "fields": [
+   [
+    "（必填业务字段）",
+    "—",
+    "是",
+    "见 Dolibarr API 文档",
+    "创建对象需要的字段"
+   ]
+  ]
+ },
+ "H0025": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/projects/{id}"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "H0008": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "title",
+    "varchar",
+    "是",
+    "—",
+    "标签/名称"
+   ],
+   [
+    "usage_opportunity",
+    "boolean",
+    "是",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_task",
+    "boolean",
+    "否",
+    "勾选=是",
+    "用途"
+   ],
+   [
+    "usage_bill_time",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "usage_organize_event",
+    "boolean",
+    "否",
+    "勾选=是",
+    "—"
+   ],
+   [
+    "opp_percent",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "opp_amount",
+    "varchar",
+    "否",
+    "—",
+    "商机金额"
+   ],
+   [
+    "budget_amount",
+    "varchar",
+    "否",
+    "—",
+    "预算"
+   ],
+   [
+    "projectstart",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（项目）"
+   ],
+   [
+    "projectend",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "date_start_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "日期（事件）"
+   ],
+   [
+    "date_end_event",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "location",
+    "varchar",
+    "否",
+    "—",
+    "位置"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "opp_status",
+    "enum",
+    "是",
+    "8 个可选项",
+    "商机状态"
+   ],
+   [
+    "date_start_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "日期（事件）"
+   ],
+   [
+    "date_start_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventhour",
+    "enum",
+    "否",
+    "25 个可选项",
+    "—"
+   ],
+   [
+    "date_end_eventmin",
+    "enum",
+    "否",
+    "61 个可选项",
+    "—"
+   ],
+   [
+    "description",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ],
+   [
+    "public",
+    "enum",
+    "否",
+    "2 个可选项",
+    "可见性"
+   ],
+   [
+    "typeofcontact",
+    "enum",
+    "否",
+    "2 个可选项",
+    "将本人设为该类型联系人"
+   ]
+  ]
+ },
+ "H0009": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/projects"
+  ],
+  "coll": "projects",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "I0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/users"
+  ],
+  "coll": "users",
+  "stateAction": null,
+  "fields": [
+   [
+    "lastname",
+    "varchar",
+    "是",
+    "—",
+    "姓"
+   ],
+   [
+    "firstname",
+    "varchar",
+    "是",
+    "—",
+    "名"
+   ],
+   [
+    "login",
+    "varchar",
+    "是",
+    "—",
+    "登录名"
+   ],
+   [
+    "employee",
+    "boolean",
+    "否",
+    "勾选=是",
+    "员工"
+   ],
+   [
+    "datestartvalidity",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "权限有效期区间"
+   ],
+   [
+    "dateendvalidity",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "password",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "密码"
+   ],
+   [
+    "forcepasswordchange",
+    "boolean",
+    "是",
+    "勾选=是",
+    "密码"
+   ],
+   [
+    "api_key",
+    "varchar",
+    "是",
+    "最长 128 字符",
+    "API 密钥"
+   ],
+   [
+    "zipcode",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "town",
+    "varchar",
+    "否",
+    "—",
+    "—"
+   ],
+   [
+    "office_phone",
+    "varchar",
+    "否",
+    "—",
+    "商务电话"
+   ],
+   [
+    "user_mobile",
+    "varchar",
+    "否",
+    "—",
+    "手机"
+   ],
+   [
+    "office_fax",
+    "varchar",
+    "否",
+    "—",
+    "传真"
+   ],
+   [
+    "email",
+    "varchar",
+    "否",
+    "—",
+    "邮箱"
+   ],
+   [
+    "facebook",
+    "varchar",
+    "否",
+    "—",
+    "Facebook"
+   ],
+   [
+    "linkedin",
+    "varchar",
+    "否",
+    "—",
+    "LinkedIn"
+   ],
+   [
+    "mastodon",
+    "varchar",
+    "否",
+    "—",
+    "Mastodon"
+   ],
+   [
+    "twitter",
+    "varchar",
+    "否",
+    "—",
+    "X-Twitter"
+   ],
+   [
+    "whatsapp",
+    "varchar",
+    "否",
+    "—",
+    "WhatsApp"
+   ],
+   [
+    "youtube",
+    "varchar",
+    "否",
+    "—",
+    "YouTube"
+   ],
+   [
+    "color",
+    "varchar",
+    "否",
+    "最长 7 字符",
+    "—"
+   ],
+   [
+    "job",
+    "varchar",
+    "否",
+    "—",
+    "职位"
+   ],
+   [
+    "thm",
+    "varchar",
+    "否",
+    "—",
+    "职位"
+   ],
+   [
+    "tjm",
+    "varchar",
+    "否",
+    "—",
+    "金额"
+   ],
+   [
+    "salary",
+    "varchar",
+    "否",
+    "—",
+    "薪资"
+   ],
+   [
+    "weeklyhours",
+    "varchar",
+    "否",
+    "—",
+    "每周工时"
+   ],
+   [
+    "dateemployment",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "入职日期"
+   ],
+   [
+    "dateemploymentend",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "dateofbirth",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "出生日期"
+   ],
+   [
+    "admin",
+    "enum",
+    "否",
+    "2 个可选项",
+    "登录名"
+   ],
+   [
+    "gender",
+    "enum",
+    "否",
+    "4 个可选项",
+    "性别"
+   ],
+   [
+    "fk_user",
+    "enum",
+    "否",
+    "4 个可选项",
+    "上级主管"
+   ],
+   [
+    "fk_user_expense_validator",
+    "enum",
+    "否",
+    "4 个可选项",
+    "—"
+   ],
+   [
+    "fk_user_holiday_validator",
+    "enum",
+    "否",
+    "4 个可选项",
+    "—"
+   ],
+   [
+    "address",
+    "text",
+    "否",
+    "—",
+    "地址"
+   ],
+   [
+    "country_id",
+    "enum",
+    "否",
+    "244 个可选项",
+    "国家/地区"
+   ],
+   [
+    "state_id",
+    "enum",
+    "否",
+    "1064 个可选项",
+    "省/州"
+   ],
+   [
+    "usercats[]",
+    "enum",
+    "否",
+    "—",
+    "标签/分类"
+   ],
+   [
+    "signature",
+    "text",
+    "否",
+    "—",
+    "签名"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "I0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/users"
+  ],
+  "coll": "users",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "I0008": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/holidays"
+  ],
+  "coll": "holidays",
+  "stateAction": null,
+  "fields": [
+   [
+    "date_debut_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "date_fin_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "fuserid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "用户"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "3 个可选项",
+    "类型"
+   ],
+   [
+    "starthalfday",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "endhalfday",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "valideur",
+    "enum",
+    "是",
+    "2 个可选项",
+    "审批人"
+   ],
+   [
+    "description",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ]
+  ]
+ },
+ "I0010": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/holidays"
+  ],
+  "coll": "holidays",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "I0021": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/holidays/{id}"
+  ],
+  "coll": "holidays",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "date_debut_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "date_fin_",
+    "varchar",
+    "否",
+    "最长 11 字符",
+    "—"
+   ],
+   [
+    "fuserid",
+    "enum",
+    "是",
+    "3 个可选项",
+    "用户"
+   ],
+   [
+    "type",
+    "enum",
+    "是",
+    "3 个可选项",
+    "类型"
+   ],
+   [
+    "starthalfday",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "endhalfday",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "valideur",
+    "enum",
+    "是",
+    "2 个可选项",
+    "审批人"
+   ],
+   [
+    "description",
+    "text",
+    "否",
+    "—",
+    "描述"
+   ]
+  ]
+ },
+ "I0023": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/holidays/{id}"
+  ],
+  "coll": "holidays",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "I0014": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/expensereports"
+  ],
+  "coll": "expensereports",
+  "stateAction": null,
+  "fields": [
+   [
+    "date_debut",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "开始日期"
+   ],
+   [
+    "date_fin",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "结束日期"
+   ],
+   [
+    "fk_user_author",
+    "enum",
+    "是",
+    "1 个可选项",
+    "用户"
+   ],
+   [
+    "fk_user_validator",
+    "enum",
+    "否",
+    "2 个可选项",
+    "审批人"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "I0015": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/expensereports"
+  ],
+  "coll": "expensereports",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "I0024": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/expensereports/{id}"
+  ],
+  "coll": "expensereports",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "date_debut",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "开始日期"
+   ],
+   [
+    "date_fin",
+    "varchar",
+    "是",
+    "最长 11 字符",
+    "结束日期"
+   ],
+   [
+    "fk_user_author",
+    "enum",
+    "是",
+    "1 个可选项",
+    "用户"
+   ],
+   [
+    "fk_user_validator",
+    "enum",
+    "否",
+    "2 个可选项",
+    "审批人"
+   ],
+   [
+    "note_public",
+    "text",
+    "否",
+    "—",
+    "公开备注"
+   ],
+   [
+    "note_private",
+    "text",
+    "否",
+    "—",
+    "内部备注"
+   ]
+  ]
+ },
+ "I0026": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/expensereports/{id}"
+  ],
+  "coll": "expensereports",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "K0015": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/agendaevents/{id}"
+  ],
+  "coll": "agendaevents",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ]
+  ]
+ },
+ "L0001": {
+  "method": "POST",
+  "paths": [
+   "/api/index.php/tickets"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "fk_user_create",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "subject",
+    "varchar",
+    "是",
+    "—",
+    "主题"
+   ],
+   [
+    "addedfile",
+    "file",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "addfile",
+    "submit",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "notify_tiers_at_create",
+    "boolean",
+    "否",
+    "勾选=是",
+    "创建时通知第三方"
+   ],
+   [
+    "type_code",
+    "enum",
+    "是",
+    "6 个可选项",
+    "请求类型"
+   ],
+   [
+    "category_code",
+    "enum",
+    "是",
+    "2 个可选项",
+    "工单分组"
+   ],
+   [
+    "severity_code",
+    "enum",
+    "是",
+    "5 个可选项",
+    "严重程度"
+   ],
+   [
+    "message",
+    "text",
+    "是",
+    "—",
+    "消息"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "contactid",
+    "enum",
+    "否",
+    "1 个可选项",
+    "联系人/地址"
+   ],
+   [
+    "type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "fk_user_assign",
+    "enum",
+    "否",
+    "4 个可选项",
+    "负责人"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ]
+  ]
+ },
+ "L0002": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/tickets"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "L0003": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/tickets"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "L0014": {
+  "method": "PUT",
+  "paths": [
+   "/api/index.php/tickets/{id}"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ],
+   [
+    "origin",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "originid",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "fk_user_create",
+    "hidden",
+    "否",
+    "隐藏字段",
+    "新建服务工单"
+   ],
+   [
+    "ref",
+    "varchar",
+    "是",
+    "—",
+    "编号 Ref."
+   ],
+   [
+    "subject",
+    "varchar",
+    "是",
+    "—",
+    "主题"
+   ],
+   [
+    "addedfile",
+    "file",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "addfile",
+    "submit",
+    "否",
+    "—",
+    "关联文件与文档"
+   ],
+   [
+    "notify_tiers_at_create",
+    "boolean",
+    "否",
+    "勾选=是",
+    "创建时通知第三方"
+   ],
+   [
+    "type_code",
+    "enum",
+    "是",
+    "6 个可选项",
+    "请求类型"
+   ],
+   [
+    "category_code",
+    "enum",
+    "是",
+    "2 个可选项",
+    "工单分组"
+   ],
+   [
+    "severity_code",
+    "enum",
+    "是",
+    "5 个可选项",
+    "严重程度"
+   ],
+   [
+    "message",
+    "text",
+    "是",
+    "—",
+    "消息"
+   ],
+   [
+    "socid",
+    "enum",
+    "否",
+    "6 个可选项",
+    "第三方（合作方）"
+   ],
+   [
+    "contactid",
+    "enum",
+    "否",
+    "1 个可选项",
+    "联系人/地址"
+   ],
+   [
+    "type",
+    "enum",
+    "否",
+    "2 个可选项",
+    "—"
+   ],
+   [
+    "fk_user_assign",
+    "enum",
+    "否",
+    "4 个可选项",
+    "负责人"
+   ],
+   [
+    "projectid",
+    "enum",
+    "否",
+    "8 个可选项",
+    "项目"
+   ]
+  ]
+ },
+ "L0016": {
+  "method": "DELETE",
+  "paths": [
+   "/api/index.php/tickets/{id}"
+  ],
+  "coll": "tickets",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "要删除的对象 id"
+   ]
+  ]
+ },
+ "O0009": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/invoices"
+  ],
+  "coll": "invoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "sortfield",
+    "varchar",
+    "否",
+    "排序字段名",
+    "按哪个字段排序"
+   ],
+   [
+    "sortorder",
+    "varchar",
+    "否",
+    "ASC / DESC",
+    "排序方向"
+   ],
+   [
+    "limit",
+    "int",
+    "否",
+    "> 0",
+    "单页条数"
+   ],
+   [
+    "page",
+    "int",
+    "否",
+    ">= 0",
+    "页码，从 0 开始"
+   ],
+   [
+    "mode",
+    "varchar",
+    "否",
+    "default / list / full",
+    "返回结构"
+   ],
+   [
+    "filter[]",
+    "array",
+    "否",
+    "字段名=值，可重复",
+    "过滤条件"
+   ],
+   [
+    "sqlfilters[]",
+    "array",
+    "否",
+    "SQL 片段（需权限）",
+    "高级过滤"
+   ],
+   [
+    "properties[]",
+    "array",
+    "否",
+    "字段名，可重复",
+    "只返回指定字段"
+   ]
+  ]
+ },
+ "O0013": {
+  "method": "GET",
+  "paths": [
+   "/api/index.php/invoices/{id}/payments"
+  ],
+  "coll": "invoices",
+  "stateAction": null,
+  "fields": [
+   [
+    "id",
+    "int",
+    "是",
+    "必须存在对应对象",
+    "目标对象 id"
+   ]
+  ]
+ }
+}
