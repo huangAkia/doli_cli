@@ -104,8 +104,28 @@ G2 的 6 件产物里已落 2 件，都是**可施工但带 provisional 标记**
 | `specs/dolibarr/24.0.2/openapi.json` + manifest | ✅ 落地（派生，2026-10-31 19:50） | `scripts/gen-openapi.mjs` 从 `rest-specs.json` 生成：**101 operations / 43 paths / 100 codes**；manifest 带 `sourceSha256` / `openapiSha256` / `counts`（267 功能点、ok 88 / partial 30 / ui 73 / none 74 / out 2、REST 可执行 118）/ `diagnostics`（明说未含 cover=ui·none、响应 schema 故意宽松、枚举未展开） | 上游真 swagger 到了再换（#7 / #14） |
 | spec 生成脚本 | ✅ 落地 | `scripts/gen-openapi.mjs`：Node 零依赖，读 `rest-specs.json` → 写 OpenAPI 3.1 + manifest；`ELECTRON_RUN_AS_NODE=1` 可跑（本机 PATH 无 node） | — |
 | 能力清单实例（267 → MCP 工具目录） | ✅ 已落（2026-10-31 20:20） | `scripts/gen-capabilities.mjs` → `specs/dolibarr/24.0.2/capabilities.json`：267 能力，`executable=true` 98（read 37 / write 50 / destructive 11），可授权字段 1048，schema 校验 violations=0 | #7 |
-| `packages/contracts` 零漂移脚本 | ❌ 缺 | 依赖 mcp-hub 仓建立 | 建仓后 |
+| `packages/contracts` 零漂移脚本 | ✅ 已落（2026-10-31 21:05，在 `huangAkia/mcp-hub`） | `scripts/gen-contracts.sh --write/--check` + `packages/schema/gen_contracts.py`：从 Pydantic 模型导出 JSON Schema + TS，`--check` 生成到临时目录后 `diff -r` 比较，有漂移即非零退出；接入 `scripts/verify.sh`（G3 门） | 首次 `--write` 待有 python 的环境执行 |
 
-**判定**：G2 达成 **5/6**（错误码表、可执行验收、openapi+manifest、生成脚本、能力清单实例）；剩一件——**`packages/contracts` 零漂移脚本**（依赖 mcp-hub 建仓，属实现仓档位）。#14（OpenAPI 获取路径）研究已于 2026-10-31 20:20 关闭：Dolibarr 运行时 swagger 只有路径、字段层为空，故 spec 一律走派生（`scripts/gen-openapi.mjs`）+ 人工确认后入库；#7 剩余唯一待裁决点是「这份派生 spec 能否充当网关权威输入」，需在 mcp-hub 建仓后跑 `dry_run` 实证。
+**判定**：G2 达成 **6/6**（错误码表、可执行验收、openapi+manifest、生成脚本、能力清单实例、契约零漂移脚本）。最后一件随 `huangAkia/mcp-hub` 建仓落地：`scripts/gen-contracts.sh` 已写成 `--write` / `--check` 双档并接进 `verify.sh`，本机无 python 故只验证了脚本逻辑与 `SKIP` 分支，首次真实导出必须在 CI 或本地 python 环境补跑。#14（OpenAPI 获取路径）研究已于 2026-10-31 20:20 关闭：Dolibarr 运行时 swagger 只有路径、字段层为空，故 spec 一律走派生（`scripts/gen-openapi.mjs`）+ 人工确认后入库；#7 剩余唯一待裁决点是「这份派生 spec 能否充当网关权威输入」，需在 mcp-hub 建仓后跑 `dry_run` 实证。
 
 **结论**：#7 的关闭条件不变（G1 + G2 对应项），但它的不可替代产出已经收敛为一件事——**确认这份派生的 `openapi.json` 能否充当网关的权威输入**（能 → 其余三件都是它的下游；不能 → 必须拿到上游 `explorer/swagger.json`）。
+
+## G2 收口：`mcp-hub` 建仓与首版骨架（2026-10-31 21:05）
+
+**仓**：`huangAkia/mcp-hub`（private，main 首提交 `458a0e7`，27 个文件）。
+
+按票 #6 的分层落骨架，G2 最后一件（契约零漂移）随仓落地：
+
+| 产物 | 证据 |
+|---|---|
+| 分层骨架 | `apps/{api,edge,console}`、`packages/{schema,contracts,spec-compiler,ui}`、`vendor/UPSTREAM.md`、`justfile`、`docker-compose.yml` |
+| 能力清单与授权模型 | `packages/schema/mcp_hub_schema/models.py`：`Field`/`Operation`/`App`/`AppCapabilityDoc`/`Grant`/`GrantMatrix`/`ApiKey` + V1–V10 校验 + `build_input_schema()` + `derive_risk()` |
+| 契约零漂移（G2 第 6 件） | `packages/schema/gen_contracts.py` + `scripts/gen-contracts.sh --check`（导出到临时目录后 `diff -r`，差异即失败） |
+| 分层纪律 lint（G3） | `scripts/lint-layers.sh`：9 条规则（api 禁 vendor/edge、edge 禁 vendor/api/spec-compiler、packages 禁 apps/vendor），本地实跑全绿 |
+| G3 汇总入口 | `scripts/verify.sh`：lint → 契约零漂移 → 编译 → 单测 → 能力清单校验；环境缺失记 `SKIP` 并计数 |
+| 能力清单入库体检 | `scripts/validate_capabilities.py`：把生成的 `capabilities.json` 适配进 schema 模型，跑完报「能力数 / 工具数 / 可授权字段」 |
+| 规格与产物平移 | `specs/dolibarr/24.0.2/{openapi.json,manifest.json,capabilities.json}` + `scripts/gen-{openapi,capabilities}.mjs` 已入新仓 |
+
+**遗留**：`docs/` 与 `.agents/skills/delivery-workflow` 尚未平移（新仓 `docs/README.md` 写明真源暂在 doli_cli）；`vendor/openapi-mcp-gateway` 尚未 fork pin；`gen-contracts.sh --write` 首次真实导出待 python 环境。
+
+**对 #7 的影响**：#7 剩下的不可替代产出仍是「派生 spec 能否充当网关权威输入」，但**前置条件（仓与契约脚本）已具备**，等网关 fork 落地后即可跑 `PUT /admin/config?dry_run=true` 实证。
