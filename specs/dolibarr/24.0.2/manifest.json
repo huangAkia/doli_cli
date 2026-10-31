@@ -3,13 +3,16 @@
  "version": "24.0.2",
  "source": "rest-specs.json (doli_cli, 实机测绘 2026-10-29)",
  "sourceSha256": "d54a9efa526149377da979ae1fdebf6b15ed1257eee529e9b2c2b8ebc7711071",
- "openapiSha256": "0ae109556132ade131e31ad3285f6bf7a82d920713f5edef00dd004a1d262c79",
+ "openapiSha256": "c07c626da12d986be9ed5eb2c17b9d83add436b9103f418dfeda9612599a7913",
  "generator": "scripts/gen-openapi.mjs",
- "generatedAt": "2026-10-31T11:50:25.869Z",
+ "generatedAt": "2026-10-31T12:14:07.814Z",
  "baseUrl": "http://127.0.0.1:30080",
  "counts": {
   "codes": 100,
-  "operations": 101,
+  "operations": 65,
+  "endpoints": 65,
+  "capabilityCodes": 100,
+  "collapsedCodes": 36,
   "paths": 43,
   "actionMapTotal": 267,
   "actionMapCover": {
@@ -25,10 +28,212 @@
    "ok": 29,
    "ui": 108,
    "partial": 31
-  }
+  },
+  "droppedFields": 3
  },
+ "droppedFields": [
+  {
+   "code": "H0023",
+   "field": "（必填业务字段）",
+   "reason": "not_a_python_identifier"
+  },
+  {
+   "code": "B0021",
+   "field": "（必填业务字段）",
+   "reason": "not_a_python_identifier"
+  },
+  {
+   "code": "D0016",
+   "field": "（必填业务字段）",
+   "reason": "not_a_python_identifier"
+  }
+ ],
+ "collapsed": [
+  {
+   "code": "A0011",
+   "primary": "A0010",
+   "endpoint": "get /api/index.php/contacts"
+  },
+  {
+   "code": "A0012",
+   "primary": "A0010",
+   "endpoint": "get /api/index.php/contacts"
+  },
+  {
+   "code": "A0013",
+   "primary": "A0010",
+   "endpoint": "get /api/index.php/contacts"
+  },
+  {
+   "code": "A0014",
+   "primary": "A0010",
+   "endpoint": "get /api/index.php/contacts"
+  },
+  {
+   "code": "O0009",
+   "primary": "E0002",
+   "endpoint": "get /api/index.php/invoices"
+  },
+  {
+   "code": "F0003",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0004",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0005",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0006",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0007",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0008",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0009",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "F0011",
+   "primary": "F0002",
+   "endpoint": "get /api/index.php/members"
+  },
+  {
+   "code": "C0005",
+   "primary": "C0004",
+   "endpoint": "get /api/index.php/orders"
+  },
+  {
+   "code": "D0008",
+   "primary": "D0002",
+   "endpoint": "get /api/index.php/products"
+  },
+  {
+   "code": "H0003",
+   "primary": "H0002",
+   "endpoint": "get /api/index.php/projects"
+  },
+  {
+   "code": "H0004",
+   "primary": "H0002",
+   "endpoint": "get /api/index.php/projects"
+  },
+  {
+   "code": "H0009",
+   "primary": "H0002",
+   "endpoint": "get /api/index.php/projects"
+  },
+  {
+   "code": "D0017",
+   "primary": "D0012",
+   "endpoint": "get /api/index.php/stockmovements"
+  },
+  {
+   "code": "A0003",
+   "primary": "A0002",
+   "endpoint": "get /api/index.php/thirdparties"
+  },
+  {
+   "code": "A0005",
+   "primary": "A0002",
+   "endpoint": "get /api/index.php/thirdparties"
+  },
+  {
+   "code": "A0007",
+   "primary": "A0002",
+   "endpoint": "get /api/index.php/thirdparties"
+  },
+  {
+   "code": "L0003",
+   "primary": "L0002",
+   "endpoint": "get /api/index.php/tickets"
+  },
+  {
+   "code": "H0021",
+   "primary": "A0009",
+   "endpoint": "post /api/index.php/contacts"
+  },
+  {
+   "code": "I0014",
+   "primary": "H0022",
+   "endpoint": "post /api/index.php/expensereports"
+  },
+  {
+   "code": "D0007",
+   "primary": "D0001",
+   "endpoint": "post /api/index.php/products"
+  },
+  {
+   "code": "H0008",
+   "primary": "H0001",
+   "endpoint": "post /api/index.php/projects"
+  },
+  {
+   "code": "B0031",
+   "primary": "B0016",
+   "endpoint": "post /api/index.php/supplierInvoices"
+  },
+  {
+   "code": "H0019",
+   "primary": "B0016",
+   "endpoint": "post /api/index.php/supplierInvoices"
+  },
+  {
+   "code": "B0041",
+   "primary": "B0034",
+   "endpoint": "post /api/index.php/supplierInvoices/{id}/payments"
+  },
+  {
+   "code": "H0018",
+   "primary": "B0011",
+   "endpoint": "post /api/index.php/supplierOrders"
+  },
+  {
+   "code": "H0017",
+   "primary": "B0002",
+   "endpoint": "post /api/index.php/supplierProposals"
+  },
+  {
+   "code": "A0004",
+   "primary": "A0001",
+   "endpoint": "post /api/index.php/thirdparties"
+  },
+  {
+   "code": "A0006",
+   "primary": "A0001",
+   "endpoint": "post /api/index.php/thirdparties"
+  },
+  {
+   "code": "A0008",
+   "primary": "A0001",
+   "endpoint": "post /api/index.php/thirdparties"
+  },
+  {
+   "code": "L0001",
+   "primary": "H0020",
+   "endpoint": "post /api/index.php/tickets"
+  }
+ ],
  "diagnostics": [
+  "端点聚合：100 条 rest-specs 编码归并为 65 个 (method, path) 端点，36 条编码作为别名折叠到主编码（授权按主编码生效；明细见 collapsed）。",
   "未覆盖 cover=ui 与 cover=none 的功能点：它们无法用纯 HTTP 表达（频道 = UI 脚本）。",
+  "丢弃 3 个非法字段名（H0023:（必填业务字段）、B0021:（必填业务字段）、D0016:（必填业务字段））：网关用 pydantic create_model 造参数模型，字段名必须是合法 Python 标识符；数组后缀 [] 已归一成 type=array，占位名（如「（必填业务字段）」）直接丢弃并在此计数。",
   "响应 schema 故意宽松（type=object）：字段级裁剪由边缘层在运行时做，塞进 OpenAPI 会让裁剪退化到网关层。",
   "枚举未展开（x-dolibarr-options 留空）：选项值随上游配置变化，写死会漂移。",
   "上游 OpenAPI（explorer/swagger.json）本次未取到：本机 Dolibarr 未运行（curl 000）。",
