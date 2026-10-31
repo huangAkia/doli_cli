@@ -89,4 +89,23 @@
 
 **结论**：10/10 自评通过；**待人在票评论留一行 `gate: G1 passed by <人> @ <日期>` 才算正式过门**（G1 主判 = AI 自查 + 人签字）。过门后解锁 G2：按 `spec-lock.md` 五份产物开工。
 
-**仍未满足 G2 的部分（与 PRD 无关，属规格产物）**：`specs/dolibarr/<version>/openapi.json` + manifest、spec 生成脚本、能力清单实例（267→118）、`docs/specs/error-codes.md`、`docs/acceptance/m1-dolibarr-readonly.md`、`packages/contracts` 零漂移脚本。
+**仍未满足 G2 的部分（与 PRD 无关，属规格产物）**：`specs/dolibarr/<version>/openapi.json` + manifest、spec 生成脚本、能力清单实例（267→118）、`packages/contracts` 零漂移脚本。`docs/specs/error-codes.md` 与 `docs/acceptance/m1-dolibarr-readonly.md` 已于 2026-10-31 20:05 落盘（见下节）。
+
+---
+
+## G2 复跑：错误码表与验收用例（2026-10-31 20:05）
+
+G2 的 6 件产物里已落 2 件，都是**可施工但带 provisional 标记**的形态（因为 #12 未签字）：
+
+| 产物 | 状态 | 证据 | 未定项归票 |
+|---|---|---|---|
+| `docs/specs/error-codes.md` | ✅ 落地（provisional） | 8 节：分层责任、6 个 JSON-RPC 错误码、HTTP 层、上游 8 行映射、`data` 结构、脱敏白名单、审计 `reason_code` 13 枚举、待定 5 行 | #12 |
+| `docs/acceptance/m1-dolibarr-readonly.md` | ✅ 落地（可执行） | 7 个用例 A1/A2/A3/C1/D1/E1/F1，每条给前置自检、`curl` 命令、期望断言、失败含义；含 `scripts/acceptance-m1.sh` 骨架与 `runs/<date>.md` 留档约定 | #12（阈值）/ #13（审计口径） |
+| `specs/dolibarr/<version>/openapi.json` + manifest | ❌ 缺 | 依赖票 #7（Dolibarr spec 从哪来）与票 #14（OpenAPI 采集事实） | #7 / #14 |
+| spec 生成脚本 | ❌ 缺 | 同上 | #7 |
+| 能力清单实例（267→118） | ❌ 缺 | 依赖 spec + `docs/specs/capability-schema-v0.md` | #7 |
+| `packages/contracts` 零漂移脚本 | ❌ 缺 | 依赖 mcp-hub 仓建立 | 建仓后 |
+
+**判定**：G2 仍不通过（4/6 缺），但两个"纯文档型"产物已就位，说明这 6 件不是同一难度——真正卡住的是**上游 spec 来源**这一件，它连带卡住另两件。
+
+**结论**：#7 的关闭条件不变（G1 + G2 对应项），但 #7 可以收敛成一句话——**先把 Dolibarr 的 `openapi.json` 从哪来定下来并落盘**，其余三件都是它的下游。
