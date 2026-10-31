@@ -9,7 +9,7 @@
 | 功能名 / 版本 | mcp-hub（控制面 + 边缘层 + 数据面网关编排）v1 |
 | 负责人（人） | huangAkia |
 | 关联 issue | 地图：wayfinder 地图「mcp-hub · 多应用 MCP 服务中心」（#1）。决策来源票：授权语义（#2）、能力清单 schema 与授权交互（#3）、网页探测 skill（#4）、monorepo 骨架（#6）、交付工作流（#8）、控制面↔网关契约（#9）、边缘层形态（#10）。进行中：doli_cli → 应用 spec 与 MVP 验收（#7）。待定票：#5 四端形态与 key 生命周期、#11 并发与幂等、#12 错误面、#13 凭据与审计、#14 OpenAPI 获取路径 |
-| 依赖的上游事实笔记 | `docs/research/mcp-hub-protocol-facts.md`（MCP 2026-07-28 无状态核心 + Streamable HTTP + Bearer 合规）<br>`docs/research/doli-cli-model-facts.md`（267 功能点的 ACTION_MAP 字段规格可直接翻译成能力清单）<br>`docs/research/openapi-mcp-gateway-facts.md`（网关吃 OpenAPI、YAML 编译成 tools、`api_key_header` 可配）<br>`docs/research/openapi-mcp-gateway-patch-plan.md`（方案 B：`PUT /admin/config` 热重载，约 300–450 行）<br>`docs/research/control-plane-gateway-contract.md`（契约表 + 失败语义）<br>`docs/research/full-stack-fastapi-template-facts.md`（控制面基线）<br>`docs/research/monorepo-facts.md`（仓骨架与技术栈）<br>`docs/research/prototype-facts.md`（控制台交互来源）<br>`docs/research/web-probe-skill-facts.md`（`probe.json` 是中间表示，归一化成 OpenAPI 才能进网关）<br>`docs/research/fastmcp-gateway-facts.md`（商业产品，非开源；已不采用）<br>`docs/specs/capability-schema-v0.md`（能力清单 schema 与 id 规则）<br>`docs/specs/console-authz-interaction-v1.md`（P8 矩阵交互） |
+| 依赖的上游事实笔记 | `docs/research/mcp-hub-protocol-facts.md`（MCP 2026-07-28 无状态核心 + Streamable HTTP + Bearer 合规）<br>`docs/research/doli-cli-model-facts.md`（267 功能点的 ACTION_MAP 字段规格可直接翻译成能力清单）<br>`docs/research/openapi-mcp-gateway-facts.md`（网关吃 OpenAPI、YAML 编译成 tools、`api_key_header` 可配）<br>`docs/research/openapi-mcp-gateway-patch-plan.md`（方案 B：`PUT /admin/config` 热重载，约 300–450 行）<br>`docs/research/control-plane-gateway-contract.md`（契约表 + 失败语义）<br>`docs/research/full-stack-fastapi-template-facts.md`（控制面基线）<br>`docs/research/monorepo-facts.md`（仓骨架与技术栈）<br>`docs/research/prototype-facts.md`（控制台交互来源）<br>`docs/research/web-probe-skill-facts.md`（`probe.json` 是中间表示，归一化成 OpenAPI 才能进网关）<br>`docs/research/fastmcp-gateway-facts.md`（商业产品，非开源；已不采用）<br>`docs/research/openapi-acquisition-facts.md`（Dolibarr swagger 只有路径、字段层为空；字段必须来自 `rest-specs.json`；Metabase 可直取 OAS3）<br>`docs/specs/capability-schema-v0.md`（能力清单 schema 与 id 规则）<br>`docs/specs/console-authz-interaction-v1.md`（P8 矩阵交互）<br>`specs/dolibarr/24.0.2/{openapi.json,manifest.json,capabilities.json}`（派生 spec 与能力清单实例：267 功能点 → 98 个 MCP 工具 / 1048 个可授权字段） |
 | 状态 | 待 G1（自评：§1/§3/§4/§5/§6/§8/§9 齐；§7 有 4 行指向票号；§10 全部带票号） |
 
 ## 1. 目标与问题
@@ -37,7 +37,7 @@
 | M2 | 未授权字段外泄次数 | 0 | 验收 C1 越权用例（未授权字段 → `-32602`）+ 审计 `result=denied` 抽样 | 每次发布前回归 |
 | M3 | 吊销生效时延 | ≤ 60 s | 验收 E1 脚本：吊销后轮询 `tools/list`，记录首次不含该工具的时间戳 | M3 验时 |
 | M4 | `tools/call` 平台侧开销 P95 | ≤ 800 ms（不含上游耗时） | 边缘层审计的 `latency_ms` 减上游耗时，取 P95 | M3 验收 |
-| M5 | Dolibarr 可暴露工具覆盖率 | ≥ 118 / 267 | 能力清单实例里 `cover in (ok, partial)` 计数 | M1 验收 |
+| M5 | Dolibarr 可暴露工具覆盖率 | ≥ 98 / 267（REST 可映射 118，其中 20 条 `cover:partial` 无独立 path，暂不入工具目录） | `specs/dolibarr/24.0.2/capabilities.json` 里 `executable == true` 计数（当前 98：read 37 / write 50 / destructive 11，字段可授权 1048） | M1 验收 |
 
 > 指标缺数值/测量方式/时间点的任何一项都算 G1 不过——这是模板硬规则。
 
@@ -51,7 +51,7 @@
 | `cover: ui` 类功能点的自动化编排（73 条） | 这些功能点只有页面 POST + CSRF，无稳定 HTTP 契约；自动化编排 = 自建浏览器集群，风险与维护成本远超收益。清单里保留 `executable:false`，不做工具 | 上游开放对应 REST 接口时 |
 | 跨地域高可用、合规报表（SOC2 等） | 单机部署已满足内部使用；合规报表需要长期取证与审计员参与，与 MVP 相比是不同业务 | 对外提供服务时 |
 | 官方 MCP Registry 发布 | Registry 面向公开 server 生态；本系统是企业内部网关，发布反而要公开攻击面 | 有对外分享的只读 demo 时 |
-| 应用侧自动化网页探测（自动合并） | `web-probe-skill-facts.md` 结论：只能半自动 + 人工确认；自动合并会产生错误的工具描述，误伤比缺工具更贵 | v2，且要等 #14 结论 |
+| 应用侧自动化网页探测（自动合并） | `web-probe-skill-facts.md` 结论：只能半自动 + 人工确认；自动合并会产生错误的工具描述，误伤比缺工具更贵。`openapi-acquisition-facts.md` 复核：抓取必须人工确认后才入库 | v2 |
 
 ## 3. 角色与权限
 
@@ -108,7 +108,7 @@
 | `user` | id(uuid), email, role, is_active | email 唯一 | 模板自带；停用不删 |
 | `api_key` | id(`ak_` + 32 hex), user_id, name, prefix(8), hash(sha256), policy(readonly/direct/confirm), expires_at, revoked_at | id 唯一，hash 唯一 | 创建时显示一次明文；吊销软删（`revoked_at`） |
 | `app` | id(slug, `^[a-z][a-z0-9_]{2,31}$`), name, type, base_url, auth_ref, status(draft/active/disabled) | slug 唯一且**发布后不可改** | 停用不删；删除级联 |
-| `openapi_spec` | id, app_id, version(int 递增), source(upload/url/probe), sha256, fetched_at, status(draft/active/archived) | (app_id, version) 唯一 | 只增版本，不覆盖 |
+| `openapi_spec` | id, app_id, version(int 递增), source(upload/url/generated/probe), sha256, fetched_at, status(draft/active/archived) | (app_id, version) 唯一 | 只增版本，不覆盖；`generated` = 由 `scripts/gen-openapi.mjs` 从 `rest-specs.json` 派生（Dolibarr 用此路，见 `docs/research/openapi-acquisition-facts.md`） |
 | `capability` | id, app_id, code(B), name | (app_id, code) 唯一 | 随 spec 版本重建 |
 | `operation` | id, capability_id, code(B0012), risk(read/write/destructive), method, path, channel(rest/ui), cover(ok/partial/ui/none/out), executable(bool) | (app_id, code) 唯一；**code 删除不复用** | 随 spec 版本重建 |
 | `field` | id(`{code}.{field}`), operation_id, type, required, rule, label, grantable(bool) | (operation_id, name) 唯一 | 随 spec 版本重建 |
@@ -204,7 +204,7 @@ id 规则细节见 `docs/specs/capability-schema-v0.md`（工具名 `{app_slug}_
 
 | 风险 | 触发条件 | 影响面 | 缓解 | 回滚动作 |
 |---|---|---|---|---|
-| Dolibarr spec 覆盖不足，M1 只到 88 个 `cover:ok` | 票 #7 结论为"swagger 不含状态转换" | M1 工具数不达 M5 指标 | 用 doli_cli 的 `rest-specs.json` 打补丁；`cover` 如实标注 | 回滚到上一版 `openapi_spec`：控制面 `POST /apps/{id}/specs/{old}/activate` |
+| Dolibarr 运行时 swagger 字段层为空（`docs/research/openapi-acquisition-facts.md`：163 处 `@param array`、`required` 仅 17 处、枚举 0），M1 工具数按派生口径为 98/267 | 上游 swagger 只提供路径，字段必须来自 `rest-specs.json` + `corrections.mjs` | M1 工具数不达 M5 指标、创建类工具字段缺失 | 用 `scripts/gen-openapi.mjs` 派生 OAS3.1（`specs/dolibarr/24.0.2/openapi.json`，101 operations / 43 paths）并 `dry_run` 校验；`cover` 如实标注 | 回滚到上一版 `openapi_spec`：控制面 `POST /apps/{id}/specs/{old}/activate` |
 | 网关 fork 与上游漂移 | 上游发新版、patch 冲突 | 数据面不可升级 | `vendor/` 固定 tag + `patches/*.patch`，升级走单独 PR | `git checkout vendor/openapi-mcp-gateway@<pinned-tag>` 后重打 patch；`docker compose up -d --build gateway` |
 | 按 key 收窄 `inputSchema` 泄露字段名 | 攻击者枚举 key | 字段名信息泄露 | `cacheScope:private` + 必填未授权即工具不可见 | 吊销可疑 key：`POST /api-keys/{id}/revoke`；随后重发策略 |
 | 策略快照不可用 | PG 抖动 / 刷新任务挂 | 全部调用被拒（业务中断） | 失败语义 fail-open 于可用性、fail-closed 于授权 | 重启边缘层 `docker compose restart edge`；恢复后快照自动重载 |
@@ -220,7 +220,7 @@ id 规则细节见 `docs/specs/capability-schema-v0.md`（工具名 `{app_slug}_
 | 3 | 幂等键是否强制、`guard()` TOCTOU 处理、矩阵乐观锁、迁移可逆 | 需要人拍对"多建一条单据"的容忍度 | 并发与幂等（#11） | huangAkia | 2026-11-03（M2 开工前） |
 | 4 | 错误码细分、超时预算、脱敏规则、输入上限、金额精度 | 同上，属运维口径 | 错误面（#12） | huangAkia | 2026-11-03 |
 | 5 | key 存储形态（hash/明文）、凭据轮换、审计字段与保留期、限流阈值 | 同上 | 凭据与审计口径（#13） | huangAkia | 2026-11-03（M3 开工前） |
-| 6 | 各系统 OpenAPI 可得性与无 spec 时的手工下限 | 需取证；不影响 M1（Dolibarr 已知有运行时 swagger） | OpenAPI 获取路径（#14） | AI 研究 + huangAkia 复核 | 2026-11-04 |
+| 6 | 派生的 `openapi.json` 能否充当网关权威输入（上游 swagger 只有路径、字段层为空） | #14 已定"抓取→转 OAS3→dry_run→diff→人工确认"；残余是这份**派生** spec 是否满足网关 `parse_spec` 全部前置 | 确认派生 spec 可作权威输入（结论并在 #7 记录） | huangAkia | 2026-11-04 |
 | 7 | 官方 Registry 是否发布 | 已进 §2 非目标，若翻案需重新评估攻击面 | —（本表外，非目标） | huangAkia | 翻案时 |
 
 > 已关闭票对应的待定项不再列在此表：授权语义（#2）、能力清单 schema 与交互（#3）、交付工作流（#8）、控制面↔网关契约（#9）、边缘层形态（#10）。
