@@ -1,0 +1,5570 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Dolibarr REST (derived from doli_cli capability inventory)",
+  "version": "24.0.2",
+  "description": "由 scripts/gen-openapi.mjs 从 rest-specs.json 派生，**不是**上游官方文档。\n每个 operation 对应 doli_cli 的一个功能点编码（operationId = code）。\n仅覆盖 REST 可执行的条目；cover=ui/none 的功能点故意缺席。"
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:30080"
+  }
+ ],
+ "x-generator": "doli_cli/scripts/gen-openapi.mjs",
+ "x-source": "rest-specs.json",
+ "paths": {
+  "/api/index.php/thirdparties": {
+   "post": {
+    "operationId": "A0008",
+    "summary": "A0008 · thirdparties",
+    "tags": [
+     "thirdparties"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "A0008",
+    "x-dolibarr-coll": "thirdparties",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "name": {
+          "type": "string",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "name_alias": {
+          "type": "string",
+          "title": "合作方名称",
+          "x-dolibarr-required": true
+         },
+         "prospect": {
+          "type": "boolean",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "customer": {
+          "type": "boolean",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "supplier": {
+          "type": "boolean",
+          "title": "supplier",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "customer_code": {
+          "type": "string",
+          "title": "客户编码",
+          "x-dolibarr-rule": "最长 24 字符"
+         },
+         "supplier_code": {
+          "type": "string",
+          "title": "供应商编码",
+          "x-dolibarr-rule": "最长 24 字符"
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "电话"
+         },
+         "phone_mobile": {
+          "type": "string",
+          "title": "手机"
+         },
+         "fax": {
+          "type": "string",
+          "title": "传真"
+         },
+         "url": {
+          "type": "string",
+          "title": "网站"
+         },
+         "email": {
+          "type": "string",
+          "title": "邮箱"
+         },
+         "facebook": {
+          "type": "string",
+          "title": "Facebook",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "linkedin": {
+          "type": "string",
+          "title": "LinkedIn",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "mastodon": {
+          "type": "string",
+          "title": "Mastodon",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "twitter": {
+          "type": "string",
+          "title": "X-Twitter",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "whatsapp": {
+          "type": "string",
+          "title": "WhatsApp",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "youtube": {
+          "type": "string",
+          "title": "YouTube",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "idprof1": {
+          "type": "string",
+          "title": "统一社会信用代码",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "idprof2": {
+          "type": "string",
+          "title": "专业编号 2",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "assujtva_value": {
+          "type": "boolean",
+          "title": "是否作为增值税纳税主体",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "tva_intra": {
+          "type": "string",
+          "title": "增值税号",
+          "x-dolibarr-rule": "最长 20 字符"
+         },
+         "euid": {
+          "type": "string",
+          "title": "EUID 外部标识",
+          "x-dolibarr-rule": "最长 20 字符"
+         },
+         "birth": {
+          "type": "string",
+          "title": "公司成立日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "capital": {
+          "type": "string",
+          "title": "注册资本"
+         },
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "no_email": {
+          "type": "string",
+          "title": "拒绝群发邮件",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "typent_id": {
+          "type": "string",
+          "title": "合作方类型",
+          "x-dolibarr-rule": "7 个可选项"
+         },
+         "effectif_id": {
+          "type": "string",
+          "title": "员工人数",
+          "x-dolibarr-rule": "7 个可选项"
+         },
+         "forme_juridique_code": {
+          "type": "string",
+          "title": "企业类型",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "parent_company_id": {
+          "type": "string",
+          "title": "母公司",
+          "x-dolibarr-rule": "6 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "name_alias"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "A0007",
+    "summary": "A0007 · thirdparties",
+    "tags": [
+     "thirdparties"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "A0007",
+    "x-dolibarr-coll": "thirdparties",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/contacts": {
+   "post": {
+    "operationId": "H0021",
+    "summary": "H0021 · contacts",
+    "tags": [
+     "contacts"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0021",
+    "x-dolibarr-coll": "contacts",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lastname": {
+          "type": "string",
+          "title": "姓 / 名称",
+          "x-dolibarr-rule": "最长 80 字符",
+          "x-dolibarr-required": true
+         },
+         "firstname": {
+          "type": "string",
+          "title": "名",
+          "x-dolibarr-rule": "最长 80 字符",
+          "x-dolibarr-required": true
+         },
+         "poste": {
+          "type": "string",
+          "title": "职位",
+          "x-dolibarr-rule": "最长 255 字符"
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "email": {
+          "type": "string",
+          "title": "邮箱"
+         },
+         "facebook": {
+          "type": "string",
+          "title": "Facebook",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "linkedin": {
+          "type": "string",
+          "title": "LinkedIn",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "mastodon": {
+          "type": "string",
+          "title": "Mastodon",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "twitter": {
+          "type": "string",
+          "title": "X-Twitter",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "whatsapp": {
+          "type": "string",
+          "title": "WhatsApp",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "youtube": {
+          "type": "string",
+          "title": "YouTube",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "birthday": {
+          "type": "string",
+          "title": "出生日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "birthday_alert": {
+          "type": "boolean",
+          "title": "预警阈值",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "socid": {
+          "type": "string",
+          "title": "第三方（合作方）",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "phone_pro_code": {
+          "type": "string",
+          "title": "商务电话",
+          "x-dolibarr-rule": "234 个可选项"
+         },
+         "phone_perso_code": {
+          "type": "string",
+          "title": "私人电话",
+          "x-dolibarr-rule": "234 个可选项"
+         },
+         "phone_mobile_code": {
+          "type": "string",
+          "title": "手机",
+          "x-dolibarr-rule": "234 个可选项"
+         },
+         "fax_code": {
+          "type": "string",
+          "title": "传真",
+          "x-dolibarr-rule": "234 个可选项"
+         },
+         "no_email": {
+          "type": "string",
+          "title": "拒绝群发邮件",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "priv": {
+          "type": "string",
+          "title": "可见性",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "contcats[]": {
+          "type": "string",
+          "title": "标签/分类"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "lastname",
+         "firstname"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "A0014",
+    "summary": "A0014 · contacts",
+    "tags": [
+     "contacts"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "A0014",
+    "x-dolibarr-coll": "contacts",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/thirdparties/{id}": {
+   "put": {
+    "operationId": "A0017",
+    "summary": "A0017 · thirdparties",
+    "tags": [
+     "thirdparties"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "A0017",
+    "x-dolibarr-coll": "thirdparties",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "name": {
+          "type": "string",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "name_alias": {
+          "type": "string",
+          "title": "合作方名称",
+          "x-dolibarr-required": true
+         },
+         "prospect": {
+          "type": "boolean",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "customer": {
+          "type": "boolean",
+          "title": "合作方名称",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "supplier": {
+          "type": "boolean",
+          "title": "supplier",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "customer_code": {
+          "type": "string",
+          "title": "客户编码",
+          "x-dolibarr-rule": "最长 24 字符"
+         },
+         "supplier_code": {
+          "type": "string",
+          "title": "供应商编码",
+          "x-dolibarr-rule": "最长 24 字符"
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "电话"
+         },
+         "phone_mobile": {
+          "type": "string",
+          "title": "手机"
+         },
+         "fax": {
+          "type": "string",
+          "title": "传真"
+         },
+         "url": {
+          "type": "string",
+          "title": "网站"
+         },
+         "email": {
+          "type": "string",
+          "title": "邮箱"
+         },
+         "facebook": {
+          "type": "string",
+          "title": "Facebook",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "linkedin": {
+          "type": "string",
+          "title": "LinkedIn",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "mastodon": {
+          "type": "string",
+          "title": "Mastodon",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "twitter": {
+          "type": "string",
+          "title": "X-Twitter",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "whatsapp": {
+          "type": "string",
+          "title": "WhatsApp",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "youtube": {
+          "type": "string",
+          "title": "YouTube",
+          "x-dolibarr-rule": "最长 80 字符"
+         },
+         "idprof1": {
+          "type": "string",
+          "title": "统一社会信用代码",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "idprof2": {
+          "type": "string",
+          "title": "专业编号 2",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "assujtva_value": {
+          "type": "boolean",
+          "title": "是否作为增值税纳税主体",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "tva_intra": {
+          "type": "string",
+          "title": "增值税号",
+          "x-dolibarr-rule": "最长 20 字符"
+         },
+         "euid": {
+          "type": "string",
+          "title": "EUID 外部标识",
+          "x-dolibarr-rule": "最长 20 字符"
+         },
+         "birth": {
+          "type": "string",
+          "title": "公司成立日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "capital": {
+          "type": "string",
+          "title": "注册资本"
+         },
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "no_email": {
+          "type": "string",
+          "title": "拒绝群发邮件",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "typent_id": {
+          "type": "string",
+          "title": "合作方类型",
+          "x-dolibarr-rule": "7 个可选项"
+         },
+         "effectif_id": {
+          "type": "string",
+          "title": "员工人数",
+          "x-dolibarr-rule": "7 个可选项"
+         },
+         "forme_juridique_code": {
+          "type": "string",
+          "title": "企业类型",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "parent_company_id": {
+          "type": "string",
+          "title": "母公司",
+          "x-dolibarr-rule": "6 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "name",
+         "name_alias"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/supplierProposals": {
+   "post": {
+    "operationId": "H0017",
+    "summary": "H0017 · supplierProposals",
+    "tags": [
+     "supplierProposals"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0017",
+    "x-dolibarr-coll": "supplierProposals",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "liv_": {
+          "type": "string",
+          "title": "交付日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "socid": {
+          "type": "string",
+          "title": "供应商",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "shipping_method_id": {
+          "type": "string",
+          "title": "运输方式",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "model": {
+          "type": "string",
+          "title": "默认单据模板",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "socid"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/supplierOrders": {
+   "post": {
+    "operationId": "H0018",
+    "summary": "H0018 · supplierOrders",
+    "tags": [
+     "supplierOrders"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0018",
+    "x-dolibarr-coll": "supplierOrders",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "origin": {
+          "type": "string",
+          "title": "新建采购订单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "新建采购订单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "liv_": {
+          "type": "string",
+          "title": "计划交付日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "socid": {
+          "type": "string",
+          "title": "供应商",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "socid"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/supplierOrders/{id}/validate": {
+   "post": {
+    "operationId": "B0012_1",
+    "summary": "B0012 · supplierOrders · validate",
+    "tags": [
+     "supplierOrders"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0012",
+    "x-dolibarr-coll": "supplierOrders",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    },
+    "x-dolibarr-alt-paths": [
+     "/api/index.php/supplierOrders/{id}/approve"
+    ]
+   }
+  },
+  "/api/index.php/supplierOrders/{id}/approve": {
+   "post": {
+    "operationId": "B0012_2",
+    "summary": "B0012 · supplierOrders · validate",
+    "tags": [
+     "supplierOrders"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0012",
+    "x-dolibarr-coll": "supplierOrders",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    },
+    "x-dolibarr-alt-paths": [
+     "/api/index.php/supplierOrders/{id}/validate"
+    ]
+   }
+  },
+  "/api/index.php/supplierInvoices": {
+   "post": {
+    "operationId": "H0019",
+    "summary": "H0019 · supplierInvoices",
+    "tags": [
+     "supplierInvoices"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0019",
+    "x-dolibarr-coll": "supplierInvoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "origin": {
+          "type": "string",
+          "title": "新建供应商发票",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "新建供应商发票",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "type": {
+          "type": "string",
+          "title": "类型",
+          "x-dolibarr-required": true
+         },
+         "ref_supplier": {
+          "type": "string",
+          "title": "ref_supplier",
+          "x-dolibarr-required": true
+         },
+         "label": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-required": true
+         },
+         "re": {
+          "type": "string",
+          "title": "发票日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "ech": {
+          "type": "string",
+          "title": "付款到期日",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "socid": {
+          "type": "string",
+          "title": "供应商",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "fk_account": {
+          "type": "string",
+          "title": "银行账户",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "type",
+         "ref_supplier",
+         "label",
+         "re",
+         "socid"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/receptions": {
+   "post": {
+    "operationId": "B0021",
+    "summary": "B0021 · receptions",
+    "tags": [
+     "receptions"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0021",
+    "x-dolibarr-coll": "receptions",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "（必填业务字段）": {
+          "type": "string",
+          "title": "创建对象需要的字段",
+          "x-dolibarr-rule": "见 Dolibarr API 文档",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "（必填业务字段）"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/receptions/{id}/validate": {
+   "post": {
+    "operationId": "B0022",
+    "summary": "B0022 · receptions · validate",
+    "tags": [
+     "receptions"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0022",
+    "x-dolibarr-coll": "receptions",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/receptions/{id}/close": {
+   "post": {
+    "operationId": "B0023",
+    "summary": "B0023 · receptions · close",
+    "tags": [
+     "receptions"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0023",
+    "x-dolibarr-coll": "receptions",
+    "x-dolibarr-state-action": "close",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/supplierInvoices/{id}/validate": {
+   "post": {
+    "operationId": "B0032",
+    "summary": "B0032 · supplierInvoices · validate",
+    "tags": [
+     "supplierInvoices"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0032",
+    "x-dolibarr-coll": "supplierInvoices",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/supplierInvoices/{id}/payments": {
+   "post": {
+    "operationId": "B0041",
+    "summary": "B0041 · supplierInvoices",
+    "tags": [
+     "supplierInvoices"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "B0041",
+    "x-dolibarr-coll": "supplierInvoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "关联哪张发票",
+          "x-dolibarr-rule": "必须存在对应发票",
+          "x-dolibarr-required": true
+         },
+         "amount": {
+          "type": "string",
+          "title": "本次付款金额",
+          "x-dolibarr-rule": "> 0 且 <= 发票未付金额",
+          "x-dolibarr-required": true
+         },
+         "date_payment": {
+          "type": "string",
+          "title": "付款日期",
+          "format": "date",
+          "x-dolibarr-rule": "不晚于今天",
+          "x-dolibarr-required": true
+         },
+         "payment_mode": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "枚举：现金 / 转账 / 支票 / 信用卡",
+          "x-dolibarr-required": true
+         },
+         "payment_num": {
+          "type": "string",
+          "title": "支票/凭证号"
+         },
+         "fk_account": {
+          "type": "integer",
+          "title": "落到哪个银行账户",
+          "x-dolibarr-rule": "必须存在有效银行账户"
+         },
+         "comment": {
+          "type": "string",
+          "title": "备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "amount",
+         "date_payment",
+         "payment_mode"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/proposals": {
+   "post": {
+    "operationId": "C0001",
+    "summary": "C0001 · proposals",
+    "tags": [
+     "proposals"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0001",
+    "x-dolibarr-coll": "proposals",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "re": {
+          "type": "string",
+          "title": "re",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "duree_validite": {
+          "type": "string",
+          "title": "有效期时长",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "date_livraison": {
+          "type": "string",
+          "title": "交付日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "socid": {
+          "type": "string",
+          "title": "客户",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项",
+          "x-dolibarr-required": true
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "demand_reason_id": {
+          "type": "string",
+          "title": "来源",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "shipping_method_id": {
+          "type": "string",
+          "title": "运输方式",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "availability_id": {
+          "type": "string",
+          "title": "交付延迟（接单后）",
+          "x-dolibarr-rule": "18 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "model": {
+          "type": "string",
+          "title": "默认单据模板",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "re",
+         "duree_validite",
+         "socid",
+         "cond_reglement_id"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "C0002",
+    "summary": "C0002 · proposals",
+    "tags": [
+     "proposals"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0002",
+    "x-dolibarr-coll": "proposals",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/orders": {
+   "post": {
+    "operationId": "C0003",
+    "summary": "C0003 · orders",
+    "tags": [
+     "orders"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0003",
+    "x-dolibarr-coll": "orders",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "origin": {
+          "type": "string",
+          "title": "新建订单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "新建订单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "re": {
+          "type": "string",
+          "title": "re",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "liv_": {
+          "type": "string",
+          "title": "计划交付日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "cond_reglement_id_deposit_percent": {
+          "type": "string",
+          "title": "cond_reglement_id_deposit_percent"
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "socid": {
+          "type": "string",
+          "title": "客户",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "liv_hour": {
+          "type": "string",
+          "title": "计划交付日期",
+          "x-dolibarr-rule": "25 个可选项"
+         },
+         "liv_min": {
+          "type": "string",
+          "title": "liv_min",
+          "x-dolibarr-rule": "61 个可选项"
+         },
+         "availability_id": {
+          "type": "string",
+          "title": "交付延迟",
+          "x-dolibarr-rule": "18 个可选项"
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项"
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "shipping_method_id": {
+          "type": "string",
+          "title": "运输方式",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "demand_reason_id": {
+          "type": "string",
+          "title": "来源",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "model": {
+          "type": "string",
+          "title": "默认单据模板",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "re",
+         "socid"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "C0005",
+    "summary": "C0005 · orders",
+    "tags": [
+     "orders"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0005",
+    "x-dolibarr-coll": "orders",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/proposals/{id}/validate": {
+   "post": {
+    "operationId": "C0012",
+    "summary": "C0012 · proposals · validate",
+    "tags": [
+     "proposals"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0012",
+    "x-dolibarr-coll": "proposals",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/proposals/{id}": {
+   "delete": {
+    "operationId": "C0014",
+    "summary": "C0014 · proposals",
+    "tags": [
+     "proposals"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0014",
+    "x-dolibarr-coll": "proposals",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/orders/{id}": {
+   "delete": {
+    "operationId": "C0020",
+    "summary": "C0020 · orders",
+    "tags": [
+     "orders"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "C0020",
+    "x-dolibarr-coll": "orders",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/products": {
+   "post": {
+    "operationId": "D0007",
+    "summary": "D0007 · products",
+    "tags": [
+     "products"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0007",
+    "x-dolibarr-coll": "products",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "ref": {
+          "type": "string",
+          "title": "产品参考号",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "label": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-rule": "最长 255 字符",
+          "x-dolibarr-required": true
+         },
+         "barcode": {
+          "type": "string",
+          "title": "条码值",
+          "x-dolibarr-required": true
+         },
+         "url": {
+          "type": "string",
+          "title": "公开 URL"
+         },
+         "seuil_stock_alerte": {
+          "type": "string",
+          "title": "seuil_stock_alerte"
+         },
+         "desiredstock": {
+          "type": "string",
+          "title": "desiredstock"
+         },
+         "weight": {
+          "type": "string",
+          "title": "重量"
+         },
+         "size": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "sizewidth": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "sizeheight": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "surface": {
+          "type": "string",
+          "title": "面积"
+         },
+         "volume": {
+          "type": "string",
+          "title": "体积"
+         },
+         "customcode": {
+          "type": "string",
+          "title": "customcode"
+         },
+         "price": {
+          "type": "string",
+          "title": "销售价"
+         },
+         "price_min": {
+          "type": "string",
+          "title": "最低售价"
+         },
+         "accountancy_code_sell": {
+          "type": "string",
+          "title": "会计科目（销售）"
+         },
+         "accountancy_code_sell_export": {
+          "type": "string",
+          "title": "会计科目（销售导出）"
+         },
+         "accountancy_code_buy": {
+          "type": "string",
+          "title": "会计科目（采购）"
+         },
+         "accountancy_code_buy_export": {
+          "type": "string",
+          "title": "会计科目（采购导入）"
+         },
+         "statut": {
+          "type": "string",
+          "title": "状态（销售）",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "statut_buy": {
+          "type": "string",
+          "title": "状态（采购）",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "status_batch": {
+          "type": "string",
+          "title": "使用批次/序列号",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "sell_or_eat_by_mandatory": {
+          "type": "string",
+          "title": "到期日必填",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "fk_barcode_type": {
+          "type": "string",
+          "title": "条码类型",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "desc": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-required": true
+         },
+         "fk_default_warehouse": {
+          "type": "string",
+          "title": "fk_default_warehouse",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "finished": {
+          "type": "string",
+          "title": "finished",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "weight_units": {
+          "type": "string",
+          "title": "重量",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "size_units": {
+          "type": "string",
+          "title": "长 × 宽 × 高",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "surface_units": {
+          "type": "string",
+          "title": "面积",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "volume_units": {
+          "type": "string",
+          "title": "体积",
+          "x-dolibarr-rule": "9 个可选项"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "原产国",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "原产省/州",
+          "x-dolibarr-rule": "1064 个可选项"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "备注（不显示在发票/报价上）"
+         },
+         "price_base_type": {
+          "type": "string",
+          "title": "销售价",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "tva_tx": {
+          "type": "string",
+          "title": "税率",
+          "x-dolibarr-rule": "4 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "ref",
+         "label",
+         "barcode",
+         "statut",
+         "statut_buy",
+         "desc"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "D0008",
+    "summary": "D0008 · products",
+    "tags": [
+     "products"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0008",
+    "x-dolibarr-coll": "products",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/warehouses": {
+   "post": {
+    "operationId": "D0010",
+    "summary": "D0010 · warehouses",
+    "tags": [
+     "warehouses"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0010",
+    "x-dolibarr-coll": "warehouses",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "libelle": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "lieu": {
+          "type": "string",
+          "title": "位置简称",
+          "x-dolibarr-required": true
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "电话"
+         },
+         "fax": {
+          "type": "string",
+          "title": "传真"
+         },
+         "fk_parent": {
+          "type": "string",
+          "title": "fk_parent",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "desc": {
+          "type": "string",
+          "title": "描述"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "statut": {
+          "type": "string",
+          "title": "状态",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "libelle",
+         "lieu"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "D0011",
+    "summary": "D0011 · warehouses",
+    "tags": [
+     "warehouses"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0011",
+    "x-dolibarr-coll": "warehouses",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/stockmovements": {
+   "get": {
+    "operationId": "D0017",
+    "summary": "D0017 · stockmovements",
+    "tags": [
+     "stockmovements"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0017",
+    "x-dolibarr-coll": "stockmovements",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   },
+   "post": {
+    "operationId": "D0016",
+    "summary": "D0016 · stockmovements",
+    "tags": [
+     "stockmovements"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0016",
+    "x-dolibarr-coll": "stockmovements",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "（必填业务字段）": {
+          "type": "string",
+          "title": "创建对象需要的字段",
+          "x-dolibarr-rule": "见 Dolibarr API 文档",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "（必填业务字段）"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/products/{id}": {
+   "put": {
+    "operationId": "D0020",
+    "summary": "D0020 · products",
+    "tags": [
+     "products"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0020",
+    "x-dolibarr-coll": "products",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "ref": {
+          "type": "string",
+          "title": "产品参考号",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "label": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-rule": "最长 255 字符",
+          "x-dolibarr-required": true
+         },
+         "barcode": {
+          "type": "string",
+          "title": "条码值",
+          "x-dolibarr-required": true
+         },
+         "url": {
+          "type": "string",
+          "title": "公开 URL"
+         },
+         "seuil_stock_alerte": {
+          "type": "string",
+          "title": "seuil_stock_alerte"
+         },
+         "desiredstock": {
+          "type": "string",
+          "title": "desiredstock"
+         },
+         "weight": {
+          "type": "string",
+          "title": "重量"
+         },
+         "size": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "sizewidth": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "sizeheight": {
+          "type": "string",
+          "title": "长 × 宽 × 高"
+         },
+         "surface": {
+          "type": "string",
+          "title": "面积"
+         },
+         "volume": {
+          "type": "string",
+          "title": "体积"
+         },
+         "customcode": {
+          "type": "string",
+          "title": "customcode"
+         },
+         "price": {
+          "type": "string",
+          "title": "销售价"
+         },
+         "price_min": {
+          "type": "string",
+          "title": "最低售价"
+         },
+         "accountancy_code_sell": {
+          "type": "string",
+          "title": "会计科目（销售）"
+         },
+         "accountancy_code_sell_export": {
+          "type": "string",
+          "title": "会计科目（销售导出）"
+         },
+         "accountancy_code_buy": {
+          "type": "string",
+          "title": "会计科目（采购）"
+         },
+         "accountancy_code_buy_export": {
+          "type": "string",
+          "title": "会计科目（采购导入）"
+         },
+         "statut": {
+          "type": "string",
+          "title": "状态（销售）",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "statut_buy": {
+          "type": "string",
+          "title": "状态（采购）",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "status_batch": {
+          "type": "string",
+          "title": "使用批次/序列号",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "sell_or_eat_by_mandatory": {
+          "type": "string",
+          "title": "到期日必填",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "fk_barcode_type": {
+          "type": "string",
+          "title": "条码类型",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "desc": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-required": true
+         },
+         "fk_default_warehouse": {
+          "type": "string",
+          "title": "fk_default_warehouse",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "finished": {
+          "type": "string",
+          "title": "finished",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "weight_units": {
+          "type": "string",
+          "title": "重量",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "size_units": {
+          "type": "string",
+          "title": "长 × 宽 × 高",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "surface_units": {
+          "type": "string",
+          "title": "面积",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "volume_units": {
+          "type": "string",
+          "title": "体积",
+          "x-dolibarr-rule": "9 个可选项"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "原产国",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "原产省/州",
+          "x-dolibarr-rule": "1064 个可选项"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "备注（不显示在发票/报价上）"
+         },
+         "price_base_type": {
+          "type": "string",
+          "title": "销售价",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "tva_tx": {
+          "type": "string",
+          "title": "税率",
+          "x-dolibarr-rule": "4 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "ref",
+         "label",
+         "barcode",
+         "statut",
+         "statut_buy",
+         "desc"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/warehouses/{id}": {
+   "put": {
+    "operationId": "D0022",
+    "summary": "D0022 · warehouses",
+    "tags": [
+     "warehouses"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0022",
+    "x-dolibarr-coll": "warehouses",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "libelle": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "lieu": {
+          "type": "string",
+          "title": "位置简称",
+          "x-dolibarr-required": true
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "电话"
+         },
+         "fax": {
+          "type": "string",
+          "title": "传真"
+         },
+         "fk_parent": {
+          "type": "string",
+          "title": "fk_parent",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "desc": {
+          "type": "string",
+          "title": "描述"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "statut": {
+          "type": "string",
+          "title": "状态",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "libelle",
+         "lieu"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "D0023",
+    "summary": "D0023 · warehouses",
+    "tags": [
+     "warehouses"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "D0023",
+    "x-dolibarr-coll": "warehouses",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/invoices": {
+   "post": {
+    "operationId": "E0001",
+    "summary": "E0001 · invoices",
+    "tags": [
+     "invoices"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "E0001",
+    "x-dolibarr-coll": "invoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "force_cond_reglement_id": {
+          "type": "string",
+          "title": "force_cond_reglement_id",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "force_mode_reglement_id": {
+          "type": "string",
+          "title": "force_mode_reglement_id",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "origin": {
+          "type": "string",
+          "title": "origin",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "originid",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originentity": {
+          "type": "string",
+          "title": "originentity",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "type": {
+          "type": "string",
+          "title": "类型",
+          "x-dolibarr-required": true
+         },
+         "re": {
+          "type": "string",
+          "title": "发票日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "location_incoterms": {
+          "type": "string",
+          "title": "location_incoterms"
+         },
+         "socid": {
+          "type": "string",
+          "title": "客户",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "cond_reglement_id": {
+          "type": "string",
+          "title": "付款条件",
+          "x-dolibarr-rule": "14 个可选项",
+          "x-dolibarr-required": true
+         },
+         "mode_reglement_id": {
+          "type": "string",
+          "title": "付款方式",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "fk_account": {
+          "type": "string",
+          "title": "默认银行账户",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "input_reason_id": {
+          "type": "string",
+          "title": "来源",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         },
+         "incoterm_id": {
+          "type": "string",
+          "title": "国际贸易术语",
+          "x-dolibarr-rule": "12 个可选项"
+         },
+         "multicurrency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "type",
+         "re",
+         "socid",
+         "cond_reglement_id"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "O0009",
+    "summary": "O0009 · invoices",
+    "tags": [
+     "invoices"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "O0009",
+    "x-dolibarr-coll": "invoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/invoices/{id}": {
+   "delete": {
+    "operationId": "E0019",
+    "summary": "E0019 · invoices",
+    "tags": [
+     "invoices"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "E0019",
+    "x-dolibarr-coll": "invoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/bankaccounts/{id}": {
+   "put": {
+    "operationId": "E0024",
+    "summary": "E0024 · bankaccounts",
+    "tags": [
+     "bankaccounts"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "E0024",
+    "x-dolibarr-coll": "bankaccounts",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "ref": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-rule": "最长 12 字符",
+          "x-dolibarr-required": true
+         },
+         "label": {
+          "type": "string",
+          "title": "银行/现金账户标签",
+          "x-dolibarr-required": true
+         },
+         "url": {
+          "type": "string",
+          "title": "网站"
+         },
+         "solde": {
+          "type": "string",
+          "title": "初始余额"
+         },
+         "re": {
+          "type": "string",
+          "title": "初始余额",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "account_min_allowed": {
+          "type": "string",
+          "title": "最低允许余额"
+         },
+         "account_min_desired": {
+          "type": "string",
+          "title": "最低期望余额"
+         },
+         "bank": {
+          "type": "string",
+          "title": "银行名称"
+         },
+         "iban": {
+          "type": "string",
+          "title": "IBAN 账号",
+          "x-dolibarr-rule": "最长 34 字符"
+         },
+         "bic": {
+          "type": "string",
+          "title": "BIC/SWIFT 代码",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "number": {
+          "type": "string",
+          "title": "账号"
+         },
+         "proprio": {
+          "type": "string",
+          "title": "账户持有人姓名"
+         },
+         "owner_zip": {
+          "type": "string",
+          "title": "账户持有人邮编"
+         },
+         "owner_town": {
+          "type": "string",
+          "title": "账户持有人城市"
+         },
+         "account_number": {
+          "type": "string",
+          "title": "会计科目"
+         },
+         "type": {
+          "type": "string",
+          "title": "账户类型",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "account_currency_code": {
+          "type": "string",
+          "title": "币种",
+          "x-dolibarr-rule": "134 个可选项",
+          "x-dolibarr-required": true
+         },
+         "account_country_id": {
+          "type": "string",
+          "title": "账户所在国家",
+          "x-dolibarr-rule": "244 个可选项",
+          "x-dolibarr-required": true
+         },
+         "account_state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "account_address": {
+          "type": "string",
+          "title": "银行地址"
+         },
+         "account_comment": {
+          "type": "string",
+          "title": "备注"
+         },
+         "owner_address": {
+          "type": "string",
+          "title": "账户持有人地址"
+         },
+         "owner_country_id": {
+          "type": "string",
+          "title": "账户持有人国家",
+          "x-dolibarr-rule": "244 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "ref",
+         "label",
+         "type",
+         "account_currency_code",
+         "account_country_id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/members": {
+   "post": {
+    "operationId": "F0001",
+    "summary": "F0001 · members",
+    "tags": [
+     "members"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "F0001",
+    "x-dolibarr-coll": "members",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "socid": {
+          "type": "string",
+          "title": "socid",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "morphy": {
+          "type": "string",
+          "title": "会员性质",
+          "x-dolibarr-required": true
+         },
+         "societe": {
+          "type": "string",
+          "title": "公司/机构",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "lastname": {
+          "type": "string",
+          "title": "姓",
+          "x-dolibarr-rule": "最长 50 字符"
+         },
+         "firstname": {
+          "type": "string",
+          "title": "名",
+          "x-dolibarr-rule": "最长 50 字符"
+         },
+         "member_email": {
+          "type": "string",
+          "title": "邮箱",
+          "x-dolibarr-rule": "最长 255 字符"
+         },
+         "member_url": {
+          "type": "string",
+          "title": "网站"
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "商务电话"
+         },
+         "phone_perso": {
+          "type": "string",
+          "title": "私人电话"
+         },
+         "phone_mobile": {
+          "type": "string",
+          "title": "手机"
+         },
+         "birth": {
+          "type": "string",
+          "title": "出生日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "typeid": {
+          "type": "string",
+          "title": "会员类型",
+          "x-dolibarr-rule": "1 个可选项",
+          "x-dolibarr-required": true
+         },
+         "gender": {
+          "type": "string",
+          "title": "性别",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "public": {
+          "type": "string",
+          "title": "public",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "morphy",
+         "typeid"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "F0011",
+    "summary": "F0011 · members",
+    "tags": [
+     "members"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "F0011",
+    "x-dolibarr-coll": "members",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/members/{id}": {
+   "put": {
+    "operationId": "F0015",
+    "summary": "F0015 · members",
+    "tags": [
+     "members"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "F0015",
+    "x-dolibarr-coll": "members",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "socid": {
+          "type": "string",
+          "title": "socid",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "morphy": {
+          "type": "string",
+          "title": "会员性质",
+          "x-dolibarr-required": true
+         },
+         "societe": {
+          "type": "string",
+          "title": "公司/机构",
+          "x-dolibarr-rule": "最长 128 字符"
+         },
+         "lastname": {
+          "type": "string",
+          "title": "姓",
+          "x-dolibarr-rule": "最长 50 字符"
+         },
+         "firstname": {
+          "type": "string",
+          "title": "名",
+          "x-dolibarr-rule": "最长 50 字符"
+         },
+         "member_email": {
+          "type": "string",
+          "title": "邮箱",
+          "x-dolibarr-rule": "最长 255 字符"
+         },
+         "member_url": {
+          "type": "string",
+          "title": "网站"
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "phone": {
+          "type": "string",
+          "title": "商务电话"
+         },
+         "phone_perso": {
+          "type": "string",
+          "title": "私人电话"
+         },
+         "phone_mobile": {
+          "type": "string",
+          "title": "手机"
+         },
+         "birth": {
+          "type": "string",
+          "title": "出生日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "typeid": {
+          "type": "string",
+          "title": "会员类型",
+          "x-dolibarr-rule": "1 个可选项",
+          "x-dolibarr-required": true
+         },
+         "gender": {
+          "type": "string",
+          "title": "性别",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "public": {
+          "type": "string",
+          "title": "public",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "morphy",
+         "typeid"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "F0018",
+    "summary": "F0018 · members",
+    "tags": [
+     "members"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "F0018",
+    "x-dolibarr-coll": "members",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/boms": {
+   "post": {
+    "operationId": "G0001",
+    "summary": "G0001 · boms",
+    "tags": [
+     "boms"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "G0001",
+    "x-dolibarr-coll": "boms",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-rule": "最长 255 字符",
+          "x-dolibarr-required": true
+         },
+         "qty": {
+          "type": "string",
+          "title": "数量",
+          "x-dolibarr-required": true
+         },
+         "durationhour": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-rule": "数值"
+         },
+         "durationmin": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-rule": "数值"
+         },
+         "bomtype": {
+          "type": "string",
+          "title": "bomtype",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "fk_product": {
+          "type": "string",
+          "title": "产品",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "description": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-required": true
+         },
+         "fk_warehouse": {
+          "type": "string",
+          "title": "生产仓库",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "label",
+         "qty",
+         "fk_product",
+         "description"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "G0002",
+    "summary": "G0002 · boms",
+    "tags": [
+     "boms"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "G0002",
+    "x-dolibarr-coll": "boms",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/boms/{id}": {
+   "put": {
+    "operationId": "G0007",
+    "summary": "G0007 · boms",
+    "tags": [
+     "boms"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "G0007",
+    "x-dolibarr-coll": "boms",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "label": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-rule": "最长 255 字符",
+          "x-dolibarr-required": true
+         },
+         "qty": {
+          "type": "string",
+          "title": "数量",
+          "x-dolibarr-required": true
+         },
+         "durationhour": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-rule": "数值"
+         },
+         "durationmin": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-rule": "数值"
+         },
+         "bomtype": {
+          "type": "string",
+          "title": "bomtype",
+          "x-dolibarr-rule": "3 个可选项"
+         },
+         "fk_product": {
+          "type": "string",
+          "title": "产品",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "description": {
+          "type": "string",
+          "title": "描述",
+          "x-dolibarr-required": true
+         },
+         "fk_warehouse": {
+          "type": "string",
+          "title": "生产仓库",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "label",
+         "qty",
+         "fk_product",
+         "description"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "G0009",
+    "summary": "G0009 · boms",
+    "tags": [
+     "boms"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "G0009",
+    "x-dolibarr-coll": "boms",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/projects": {
+   "post": {
+    "operationId": "H0008",
+    "summary": "H0008 · projects",
+    "tags": [
+     "projects"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0008",
+    "x-dolibarr-coll": "projects",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "ref": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "title": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-required": true
+         },
+         "usage_opportunity": {
+          "type": "boolean",
+          "title": "用途",
+          "x-dolibarr-rule": "勾选=是",
+          "x-dolibarr-required": true
+         },
+         "usage_task": {
+          "type": "boolean",
+          "title": "用途",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "usage_bill_time": {
+          "type": "boolean",
+          "title": "usage_bill_time",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "usage_organize_event": {
+          "type": "boolean",
+          "title": "usage_organize_event",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "opp_percent": {
+          "type": "string",
+          "title": "opp_percent"
+         },
+         "opp_amount": {
+          "type": "string",
+          "title": "商机金额"
+         },
+         "budget_amount": {
+          "type": "string",
+          "title": "预算"
+         },
+         "projectstart": {
+          "type": "string",
+          "title": "日期（项目）",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "projectend": {
+          "type": "string",
+          "title": "projectend",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_start_event": {
+          "type": "string",
+          "title": "日期（事件）",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_end_event": {
+          "type": "string",
+          "title": "date_end_event",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "location": {
+          "type": "string",
+          "title": "位置"
+         },
+         "socid": {
+          "type": "string",
+          "title": "第三方（合作方）",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "opp_status": {
+          "type": "string",
+          "title": "商机状态",
+          "x-dolibarr-rule": "8 个可选项",
+          "x-dolibarr-required": true
+         },
+         "date_start_eventhour": {
+          "type": "string",
+          "title": "日期（事件）",
+          "x-dolibarr-rule": "25 个可选项"
+         },
+         "date_start_eventmin": {
+          "type": "string",
+          "title": "date_start_eventmin",
+          "x-dolibarr-rule": "61 个可选项"
+         },
+         "date_end_eventhour": {
+          "type": "string",
+          "title": "date_end_eventhour",
+          "x-dolibarr-rule": "25 个可选项"
+         },
+         "date_end_eventmin": {
+          "type": "string",
+          "title": "date_end_eventmin",
+          "x-dolibarr-rule": "61 个可选项"
+         },
+         "description": {
+          "type": "string",
+          "title": "描述"
+         },
+         "public": {
+          "type": "string",
+          "title": "可见性",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "typeofcontact": {
+          "type": "string",
+          "title": "将本人设为该类型联系人",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "ref",
+         "title",
+         "usage_opportunity",
+         "opp_status"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "H0009",
+    "summary": "H0009 · projects",
+    "tags": [
+     "projects"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0009",
+    "x-dolibarr-coll": "projects",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/projects/{id}": {
+   "put": {
+    "operationId": "H0014",
+    "summary": "H0014 · projects",
+    "tags": [
+     "projects"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0014",
+    "x-dolibarr-coll": "projects",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "ref": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "title": {
+          "type": "string",
+          "title": "标签/名称",
+          "x-dolibarr-required": true
+         },
+         "usage_opportunity": {
+          "type": "boolean",
+          "title": "用途",
+          "x-dolibarr-rule": "勾选=是",
+          "x-dolibarr-required": true
+         },
+         "usage_task": {
+          "type": "boolean",
+          "title": "用途",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "usage_bill_time": {
+          "type": "boolean",
+          "title": "usage_bill_time",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "usage_organize_event": {
+          "type": "boolean",
+          "title": "usage_organize_event",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "opp_percent": {
+          "type": "string",
+          "title": "opp_percent"
+         },
+         "opp_amount": {
+          "type": "string",
+          "title": "商机金额"
+         },
+         "budget_amount": {
+          "type": "string",
+          "title": "预算"
+         },
+         "projectstart": {
+          "type": "string",
+          "title": "日期（项目）",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "projectend": {
+          "type": "string",
+          "title": "projectend",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_start_event": {
+          "type": "string",
+          "title": "日期（事件）",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_end_event": {
+          "type": "string",
+          "title": "date_end_event",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "location": {
+          "type": "string",
+          "title": "位置"
+         },
+         "socid": {
+          "type": "string",
+          "title": "第三方（合作方）",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "opp_status": {
+          "type": "string",
+          "title": "商机状态",
+          "x-dolibarr-rule": "8 个可选项",
+          "x-dolibarr-required": true
+         },
+         "date_start_eventhour": {
+          "type": "string",
+          "title": "日期（事件）",
+          "x-dolibarr-rule": "25 个可选项"
+         },
+         "date_start_eventmin": {
+          "type": "string",
+          "title": "date_start_eventmin",
+          "x-dolibarr-rule": "61 个可选项"
+         },
+         "date_end_eventhour": {
+          "type": "string",
+          "title": "date_end_eventhour",
+          "x-dolibarr-rule": "25 个可选项"
+         },
+         "date_end_eventmin": {
+          "type": "string",
+          "title": "date_end_eventmin",
+          "x-dolibarr-rule": "61 个可选项"
+         },
+         "description": {
+          "type": "string",
+          "title": "描述"
+         },
+         "public": {
+          "type": "string",
+          "title": "可见性",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "typeofcontact": {
+          "type": "string",
+          "title": "将本人设为该类型联系人",
+          "x-dolibarr-rule": "2 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "ref",
+         "title",
+         "usage_opportunity",
+         "opp_status"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "H0025",
+    "summary": "H0025 · projects",
+    "tags": [
+     "projects"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0025",
+    "x-dolibarr-coll": "projects",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/projects/{id}/validate": {
+   "post": {
+    "operationId": "H0015",
+    "summary": "H0015 · projects · validate",
+    "tags": [
+     "projects"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0015",
+    "x-dolibarr-coll": "projects",
+    "x-dolibarr-state-action": "validate",
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象，且处于允许该转换的状态",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/tickets": {
+   "post": {
+    "operationId": "L0001",
+    "summary": "L0001 · tickets",
+    "tags": [
+     "tickets"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "L0001",
+    "x-dolibarr-coll": "tickets",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "origin": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "fk_user_create": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "ref": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "subject": {
+          "type": "string",
+          "title": "主题",
+          "x-dolibarr-required": true
+         },
+         "addedfile": {
+          "type": "string",
+          "title": "关联文件与文档"
+         },
+         "addfile": {
+          "type": "string",
+          "title": "关联文件与文档"
+         },
+         "notify_tiers_at_create": {
+          "type": "boolean",
+          "title": "创建时通知第三方",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "type_code": {
+          "type": "string",
+          "title": "请求类型",
+          "x-dolibarr-rule": "6 个可选项",
+          "x-dolibarr-required": true
+         },
+         "category_code": {
+          "type": "string",
+          "title": "工单分组",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "severity_code": {
+          "type": "string",
+          "title": "严重程度",
+          "x-dolibarr-rule": "5 个可选项",
+          "x-dolibarr-required": true
+         },
+         "message": {
+          "type": "string",
+          "title": "消息",
+          "x-dolibarr-required": true
+         },
+         "socid": {
+          "type": "string",
+          "title": "第三方（合作方）",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "contactid": {
+          "type": "string",
+          "title": "联系人/地址",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "fk_user_assign": {
+          "type": "string",
+          "title": "负责人",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "ref",
+         "subject",
+         "type_code",
+         "category_code",
+         "severity_code",
+         "message"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "L0003",
+    "summary": "L0003 · tickets",
+    "tags": [
+     "tickets"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "L0003",
+    "x-dolibarr-coll": "tickets",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/expensereports": {
+   "post": {
+    "operationId": "I0014",
+    "summary": "I0014 · expensereports",
+    "tags": [
+     "expensereports"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0014",
+    "x-dolibarr-coll": "expensereports",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "date_debut": {
+          "type": "string",
+          "title": "开始日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "date_fin": {
+          "type": "string",
+          "title": "结束日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "fk_user_author": {
+          "type": "string",
+          "title": "用户",
+          "x-dolibarr-rule": "1 个可选项",
+          "x-dolibarr-required": true
+         },
+         "fk_user_validator": {
+          "type": "string",
+          "title": "审批人",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "date_debut",
+         "date_fin",
+         "fk_user_author"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "I0015",
+    "summary": "I0015 · expensereports",
+    "tags": [
+     "expensereports"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0015",
+    "x-dolibarr-coll": "expensereports",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/donations": {
+   "post": {
+    "operationId": "H0023",
+    "summary": "H0023 · donations",
+    "tags": [
+     "donations"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "H0023",
+    "x-dolibarr-coll": "donations",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "（必填业务字段）": {
+          "type": "string",
+          "title": "创建对象需要的字段",
+          "x-dolibarr-rule": "见 Dolibarr API 文档",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "（必填业务字段）"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/users": {
+   "post": {
+    "operationId": "I0001",
+    "summary": "I0001 · users",
+    "tags": [
+     "users"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0001",
+    "x-dolibarr-coll": "users",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lastname": {
+          "type": "string",
+          "title": "姓",
+          "x-dolibarr-required": true
+         },
+         "firstname": {
+          "type": "string",
+          "title": "名",
+          "x-dolibarr-required": true
+         },
+         "login": {
+          "type": "string",
+          "title": "登录名",
+          "x-dolibarr-required": true
+         },
+         "employee": {
+          "type": "boolean",
+          "title": "员工",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "datestartvalidity": {
+          "type": "string",
+          "title": "权限有效期区间",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "dateendvalidity": {
+          "type": "string",
+          "title": "dateendvalidity",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "password": {
+          "type": "string",
+          "title": "密码",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "forcepasswordchange": {
+          "type": "boolean",
+          "title": "密码",
+          "x-dolibarr-rule": "勾选=是",
+          "x-dolibarr-required": true
+         },
+         "api_key": {
+          "type": "string",
+          "title": "API 密钥",
+          "x-dolibarr-rule": "最长 128 字符",
+          "x-dolibarr-required": true
+         },
+         "zipcode": {
+          "type": "string",
+          "title": "zipcode"
+         },
+         "town": {
+          "type": "string",
+          "title": "town"
+         },
+         "office_phone": {
+          "type": "string",
+          "title": "商务电话"
+         },
+         "user_mobile": {
+          "type": "string",
+          "title": "手机"
+         },
+         "office_fax": {
+          "type": "string",
+          "title": "传真"
+         },
+         "email": {
+          "type": "string",
+          "title": "邮箱"
+         },
+         "facebook": {
+          "type": "string",
+          "title": "Facebook"
+         },
+         "linkedin": {
+          "type": "string",
+          "title": "LinkedIn"
+         },
+         "mastodon": {
+          "type": "string",
+          "title": "Mastodon"
+         },
+         "twitter": {
+          "type": "string",
+          "title": "X-Twitter"
+         },
+         "whatsapp": {
+          "type": "string",
+          "title": "WhatsApp"
+         },
+         "youtube": {
+          "type": "string",
+          "title": "YouTube"
+         },
+         "color": {
+          "type": "string",
+          "title": "color",
+          "x-dolibarr-rule": "最长 7 字符"
+         },
+         "job": {
+          "type": "string",
+          "title": "职位"
+         },
+         "thm": {
+          "type": "string",
+          "title": "职位"
+         },
+         "tjm": {
+          "type": "string",
+          "title": "金额"
+         },
+         "salary": {
+          "type": "string",
+          "title": "薪资"
+         },
+         "weeklyhours": {
+          "type": "string",
+          "title": "每周工时"
+         },
+         "dateemployment": {
+          "type": "string",
+          "title": "入职日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "dateemploymentend": {
+          "type": "string",
+          "title": "dateemploymentend",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "dateofbirth": {
+          "type": "string",
+          "title": "出生日期",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "admin": {
+          "type": "string",
+          "title": "登录名",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "gender": {
+          "type": "string",
+          "title": "性别",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "fk_user": {
+          "type": "string",
+          "title": "上级主管",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "fk_user_expense_validator": {
+          "type": "string",
+          "title": "fk_user_expense_validator",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "fk_user_holiday_validator": {
+          "type": "string",
+          "title": "fk_user_holiday_validator",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "address": {
+          "type": "string",
+          "title": "地址"
+         },
+         "country_id": {
+          "type": "string",
+          "title": "国家/地区",
+          "x-dolibarr-rule": "244 个可选项"
+         },
+         "state_id": {
+          "type": "string",
+          "title": "省/州",
+          "x-dolibarr-rule": "1064 个可选项"
+         },
+         "usercats[]": {
+          "type": "string",
+          "title": "标签/分类"
+         },
+         "signature": {
+          "type": "string",
+          "title": "签名"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "lastname",
+         "firstname",
+         "login",
+         "password",
+         "forcepasswordchange",
+         "api_key"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "I0002",
+    "summary": "I0002 · users",
+    "tags": [
+     "users"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0002",
+    "x-dolibarr-coll": "users",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/holidays": {
+   "post": {
+    "operationId": "I0008",
+    "summary": "I0008 · holidays",
+    "tags": [
+     "holidays"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0008",
+    "x-dolibarr-coll": "holidays",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "date_debut_": {
+          "type": "string",
+          "title": "date_debut_",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_fin_": {
+          "type": "string",
+          "title": "date_fin_",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "fuserid": {
+          "type": "string",
+          "title": "用户",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "type": {
+          "type": "string",
+          "title": "类型",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "starthalfday": {
+          "type": "string",
+          "title": "starthalfday",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "endhalfday": {
+          "type": "string",
+          "title": "endhalfday",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "valideur": {
+          "type": "string",
+          "title": "审批人",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "description": {
+          "type": "string",
+          "title": "描述"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "fuserid",
+         "type",
+         "valideur"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "operationId": "I0010",
+    "summary": "I0010 · holidays",
+    "tags": [
+     "holidays"
+    ],
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0010",
+    "x-dolibarr-coll": "holidays",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/holidays/{id}": {
+   "put": {
+    "operationId": "I0021",
+    "summary": "I0021 · holidays",
+    "tags": [
+     "holidays"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0021",
+    "x-dolibarr-coll": "holidays",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "date_debut_": {
+          "type": "string",
+          "title": "date_debut_",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "date_fin_": {
+          "type": "string",
+          "title": "date_fin_",
+          "x-dolibarr-rule": "最长 11 字符"
+         },
+         "fuserid": {
+          "type": "string",
+          "title": "用户",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "type": {
+          "type": "string",
+          "title": "类型",
+          "x-dolibarr-rule": "3 个可选项",
+          "x-dolibarr-required": true
+         },
+         "starthalfday": {
+          "type": "string",
+          "title": "starthalfday",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "endhalfday": {
+          "type": "string",
+          "title": "endhalfday",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "valideur": {
+          "type": "string",
+          "title": "审批人",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "description": {
+          "type": "string",
+          "title": "描述"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "fuserid",
+         "type",
+         "valideur"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "I0023",
+    "summary": "I0023 · holidays",
+    "tags": [
+     "holidays"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0023",
+    "x-dolibarr-coll": "holidays",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/expensereports/{id}": {
+   "put": {
+    "operationId": "I0024",
+    "summary": "I0024 · expensereports",
+    "tags": [
+     "expensereports"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0024",
+    "x-dolibarr-coll": "expensereports",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "date_debut": {
+          "type": "string",
+          "title": "开始日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "date_fin": {
+          "type": "string",
+          "title": "结束日期",
+          "x-dolibarr-rule": "最长 11 字符",
+          "x-dolibarr-required": true
+         },
+         "fk_user_author": {
+          "type": "string",
+          "title": "用户",
+          "x-dolibarr-rule": "1 个可选项",
+          "x-dolibarr-required": true
+         },
+         "fk_user_validator": {
+          "type": "string",
+          "title": "审批人",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "note_public": {
+          "type": "string",
+          "title": "公开备注"
+         },
+         "note_private": {
+          "type": "string",
+          "title": "内部备注"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "date_debut",
+         "date_fin",
+         "fk_user_author"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "I0026",
+    "summary": "I0026 · expensereports",
+    "tags": [
+     "expensereports"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "I0026",
+    "x-dolibarr-coll": "expensereports",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/agendaevents/{id}": {
+   "put": {
+    "operationId": "K0015",
+    "summary": "K0015 · agendaevents",
+    "tags": [
+     "agendaevents"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "K0015",
+    "x-dolibarr-coll": "agendaevents",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/index.php/tickets/{id}": {
+   "put": {
+    "operationId": "L0014",
+    "summary": "L0014 · tickets",
+    "tags": [
+     "tickets"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "L0014",
+    "x-dolibarr-coll": "tickets",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "integer",
+          "title": "目标对象 id",
+          "x-dolibarr-rule": "必须存在对应对象",
+          "x-dolibarr-required": true
+         },
+         "origin": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "originid": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "fk_user_create": {
+          "type": "string",
+          "title": "新建服务工单",
+          "x-dolibarr-rule": "隐藏字段"
+         },
+         "ref": {
+          "type": "string",
+          "title": "编号 Ref.",
+          "x-dolibarr-required": true
+         },
+         "subject": {
+          "type": "string",
+          "title": "主题",
+          "x-dolibarr-required": true
+         },
+         "addedfile": {
+          "type": "string",
+          "title": "关联文件与文档"
+         },
+         "addfile": {
+          "type": "string",
+          "title": "关联文件与文档"
+         },
+         "notify_tiers_at_create": {
+          "type": "boolean",
+          "title": "创建时通知第三方",
+          "x-dolibarr-rule": "勾选=是"
+         },
+         "type_code": {
+          "type": "string",
+          "title": "请求类型",
+          "x-dolibarr-rule": "6 个可选项",
+          "x-dolibarr-required": true
+         },
+         "category_code": {
+          "type": "string",
+          "title": "工单分组",
+          "x-dolibarr-rule": "2 个可选项",
+          "x-dolibarr-required": true
+         },
+         "severity_code": {
+          "type": "string",
+          "title": "严重程度",
+          "x-dolibarr-rule": "5 个可选项",
+          "x-dolibarr-required": true
+         },
+         "message": {
+          "type": "string",
+          "title": "消息",
+          "x-dolibarr-required": true
+         },
+         "socid": {
+          "type": "string",
+          "title": "第三方（合作方）",
+          "x-dolibarr-rule": "6 个可选项"
+         },
+         "contactid": {
+          "type": "string",
+          "title": "联系人/地址",
+          "x-dolibarr-rule": "1 个可选项"
+         },
+         "type": {
+          "type": "string",
+          "title": "type",
+          "x-dolibarr-rule": "2 个可选项"
+         },
+         "fk_user_assign": {
+          "type": "string",
+          "title": "负责人",
+          "x-dolibarr-rule": "4 个可选项"
+         },
+         "projectid": {
+          "type": "string",
+          "title": "项目",
+          "x-dolibarr-rule": "8 个可选项"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "ref",
+         "subject",
+         "type_code",
+         "category_code",
+         "severity_code",
+         "message"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "operationId": "L0016",
+    "summary": "L0016 · tickets",
+    "tags": [
+     "tickets"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "L0016",
+    "x-dolibarr-coll": "tickets",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  },
+  "/api/index.php/invoices/{id}/payments": {
+   "get": {
+    "operationId": "O0013",
+    "summary": "O0013 · invoices",
+    "tags": [
+     "invoices"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "Dolibarr rowid"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "上游返回（结构宽松，字段裁剪在边缘层）",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "对象不存在（映射为 -32602 resource_not_found）"
+     }
+    },
+    "x-dolibarr-code": "O0013",
+    "x-dolibarr-coll": "invoices",
+    "x-dolibarr-state-action": null,
+    "x-dolibarr-auth": "DOLAPIKEY"
+   }
+  }
+ }
+}

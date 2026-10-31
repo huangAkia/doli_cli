@@ -1,0 +1,38 @@
+{
+ "app": "dolibarr",
+ "version": "24.0.2",
+ "source": "rest-specs.json (doli_cli, 实机测绘 2026-10-29)",
+ "sourceSha256": "d54a9efa526149377da979ae1fdebf6b15ed1257eee529e9b2c2b8ebc7711071",
+ "openapiSha256": "0ae109556132ade131e31ad3285f6bf7a82d920713f5edef00dd004a1d262c79",
+ "generator": "scripts/gen-openapi.mjs",
+ "generatedAt": "2026-10-31T11:50:25.869Z",
+ "baseUrl": "http://127.0.0.1:30080",
+ "counts": {
+  "codes": 100,
+  "operations": 101,
+  "paths": 43,
+  "actionMapTotal": 267,
+  "actionMapCover": {
+   "ok": 88,
+   "ui": 73,
+   "none": 74,
+   "partial": 30,
+   "out": 2
+  },
+  "restCapable": 118,
+  "snapshotCoverage": {
+   "none": 111,
+   "ok": 29,
+   "ui": 108,
+   "partial": 31
+  }
+ },
+ "diagnostics": [
+  "未覆盖 cover=ui 与 cover=none 的功能点：它们无法用纯 HTTP 表达（频道 = UI 脚本）。",
+  "响应 schema 故意宽松（type=object）：字段级裁剪由边缘层在运行时做，塞进 OpenAPI 会让裁剪退化到网关层。",
+  "枚举未展开（x-dolibarr-options 留空）：选项值随上游配置变化，写死会漂移。",
+  "上游 OpenAPI（explorer/swagger.json）本次未取到：本机 Dolibarr 未运行（curl 000）。",
+  "本文件覆盖 100 个 rest-specs 编码；action-map 的 REST 可执行面是 118（ok 88 + partial 30），差的 18 条无独立 REST 规格（复用同集合端点或仅 UI）。",
+  "snapshotCoverage 来自 coverage-*.json 的早期浏览器快照（279 行、含 stage 级行），与 actionMapCover（267 功能点终版）口径不同——以 actionMapCover 为准。"
+ ]
+}
