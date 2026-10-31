@@ -129,3 +129,29 @@ G2 的 6 件产物里已落 2 件，都是**可施工但带 provisional 标记**
 **遗留**：`docs/` 与 `.agents/skills/delivery-workflow` 尚未平移（新仓 `docs/README.md` 写明真源暂在 doli_cli）；`vendor/openapi-mcp-gateway` 尚未 fork pin；`gen-contracts.sh --write` 首次真实导出待 python 环境。
 
 **对 #7 的影响**：#7 剩下的不可替代产出仍是「派生 spec 能否充当网关权威输入」，但**前置条件（仓与契约脚本）已具备**，等网关 fork 落地后即可跑 `PUT /admin/config?dry_run=true` 实证。
+
+## #7 残余实证：派生 spec 直接喂 vendor 网关（2026-10-31 20:15）
+
+**问**：这份派生的 `openapi.json` 能否充当网关的权威输入？
+**答**：**能，但必须先修三处真实缺陷**（三处都是「不修就静默丢能力/直接拒载」，不是风格问题）。
+
+**做法**：`mcp-hub` 里 vendored `mroops0111/openapi-mcp-gateway` v0.8.0（pin `ba3a7e65`，未打补丁），用上游自带的 CLI `--dry-run` 跑 `config/gateway/m1.yml`，不触网（Dolibarr 未运行）。
+
+| 轮次 | 结果 | 暴露的缺陷 |
+|---|---|---|
+| 1 | ✗ `Invalid / Parameter ________ of upstream_callable cannot start with '_'` | **D1 字段名不是合法 Python 标识符**：`contcats[]`、`usercats[]`、3 个占位名「（必填业务字段）」。网关用 pydantic `create_model` 逐 operation 造参数模型 ⇒ 整份配置被拒 |
+| 2 | ✓ 但 `Registered 65 MCP tool(s)`（预期 101） | **D2 端点被静默覆盖**：生成器按编码逐条写 `pathItem[method]`，同一 `(method, path)` 被多条编码共享时后写覆盖前写（36 条编码被吃掉） |
+| 3 | ✓ 65 工具，但日志 `WARNING: Tool already exists: b0012` | **D3 operationId 重名**：B0012 一个编码两个端点（`/validate`、`/approve`），复用 code 导致工具互相覆盖 |
+| 4 | ✓ **65 工具 / 65 唯一名 / 0 警告** | — |
+
+**修法**（`scripts/gen-openapi.mjs`，doli_cli `cd04d96`）：
+
+1. 数组后缀归一成 `type=array`；非标识符名**丢弃并计数**（`manifest.droppedFields=3`：B0021 / D0016 / H0023），不做静默改写。
+2. 按 `(method, path)` **分组**：`properties` 取各意图并集、`required` 取交集；被折叠的 36 条编码进 `x-dolibarr-codes` 与 `manifest.collapsed`（授权仍按编码登记，别名挂主编码生效）。
+3. `operationId` 全局唯一：`stateAction` 匹配的端点拿基名，其余加路径尾段后缀（`B0012` = `/validate`，`B0012_APPROVE` = `/approve`）。
+
+**口径变化（已回写 PRD v1 §1.3 M5）**：**98 个可执行能力 → 65 个 MCP 工具**（多对一：能力是「意图」，工具是「端点」）；`GET` 类工具目前只有 path 参数，列表筛选（`sqlfilters`/`limit`/`page`）未测绘，进 M2。
+
+**证据**：`mcp-hub` 的 `specs/dolibarr/24.0.2/gateway-dryrun.json`（配置与 spec 的 sha256、65 工具、方法分布 get 16 / post 28 / put 11 / delete 10、三处缺陷的修法与验证状态、4 条已知缺口）。
+
+**仍未验证**：真实启动（`just up`）时 `${DOLI_BASE}` 是否展开、上游鉴权、响应投影与字段裁剪；`PUT /admin/config?dry_run=true` 是**我方补丁**，上游只有 CLI 形态，补丁尚未落（`vendor/UPSTREAM.md` 的补丁纪律已写好）。
