@@ -163,15 +163,6 @@ export async function uiAction({ path, action, fields = {}, method = 'POST', con
   return { status: r.status, redirected: r.headers.get('location'), loggedOut: !isAuthed(html), html, sent };
 }
 
-/**
- * One-shot business-field submission — no page rendering involved.
- * POSTs the business fields straight to the controller, the way the form would.
- * opts: { path, action, values={}, confirm=false, extra={} }
- */
-export async function submitFields({ path, action, values = {}, confirm = false, extra = {} }) {
-  return await uiAction({ path, action, fields: { ...values, ...extra }, method: 'POST', confirm });
-}
-
 /** Authenticated page read (no state change). Returns { status, html }. */
 export async function getPage(path) {
   await login();

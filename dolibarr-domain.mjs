@@ -186,5 +186,3 @@ export async function guard({ coll, action, id, strict = false }) {
   }
   return { ...base, skip: false, reason: `状态 ${status} → 目标 ${plan.target ?? '?'}，可执行` };
 }
-
-export const _stateMachine = stateMachine;
