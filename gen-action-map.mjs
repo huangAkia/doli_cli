@@ -136,7 +136,7 @@ const header = `// action-map.mjs  (AUTO-GENERATED from dolibarr-coverage-202610
 // live status first, skips when the action was already applied, refuses when a
 // precondition fails, and re-reads the status afterwards to confirm the move.
 import { rest, uiAction, getPage } from './dolibarr-actions.mjs';
-import { guard, targetFor, readStatus, STEM_TO_COLL } from './dolibarr-domain.mjs';
+import { guard, targetFor, readStatus } from './dolibarr-domain.mjs';
 
 /** Collections whose REST create endpoint silently drops fields that PUT accepts. */
 const POST_CREATE_PATCH = ${JSON.stringify(POST_CREATE_PATCH, null, 2)};

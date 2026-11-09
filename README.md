@@ -97,7 +97,6 @@ $ node doli.mjs plan B0012 3
 ```
 doli.mjs              CLI 入口
 env.mjs               凭据加载（唯一入口）
-env-store.mjs         往 .env 写值
 dolibarr-actions.mjs  REST / UI 双通道的底层实现
 dolibarr-domain.mjs   领域层：集合映射、状态机、守卫判定
 action-map.mjs        267 个功能点 → 可调用入口（自动生成）
